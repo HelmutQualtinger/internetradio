@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internet Radio</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 1rem; }
+  h1 { font-size: 1.4rem; }
+  button { font: inherit; color: inherit; background: transparent; cursor: pointer; }
+  #toggle { padding: .5rem 1rem; border: 1px solid #8886; border-radius: .4rem; }
+  .wrapper { position: relative; display: inline-block; }
+  .menu { list-style: none; margin: 0; padding: .3rem; width: 14rem; box-sizing: border-box;
+          position: absolute; z-index: 1; background: Canvas; border: 1px solid #8886; border-radius: .5rem; }
+  .menu[hidden] { display: none; }
+  .wrapper > .menu { top: calc(100% + .3rem); left: 0; }
+  .menu li { position: relative; }
+  .menu .menu { top: -.35rem; left: 100%; }
+  .menu button { display: flex; justify-content: space-between; gap: .5rem; width: 100%; text-align: left;
+                 padding: .45rem .7rem; border: 0; border-radius: .3rem; }
+  .menu button:hover, .menu button[aria-expanded="true"] { background: #8883; }
+  .menu button[aria-haspopup]::after { content: "▸"; }
+  .menu button[aria-pressed="true"] { background: #2563eb; color: #fff; }
+  #player { max-width: 26rem; margin-top: 1rem; }
+  #player input { vertical-align: middle; }
+  #player button { padding: .4rem .9rem; border: 1px solid #8886; border-radius: .4rem; }
+  #coding[aria-pressed="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }
+  #analysis { max-width: 56rem; margin-top: 1.5rem; }
+  #bars { width: 100%; height: 12rem; border: 1px solid #8886; border-radius: .4rem; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .8rem; font-variant-numeric: tabular-nums; }
+  td small { opacity: .6; }
+  th { white-space: nowrap; }
+  th, td { border: 1px solid #8884; padding: .2rem .3rem; text-align: right; }
+  /* Narrow screens: submenus open below their entry instead of to the side */
+  @media (max-width: 45rem) {
+    .menu .menu { position: static; width: auto; border: 0; padding: 0 0 0 1rem; }
+  }
+</style>
+</head>
+<body>
+<h1>Internet Radio</h1>
+<div class="wrapper">
+  <button id="toggle" type="button" aria-haspopup="true" aria-expanded="false">Choose station ▾</button>
+</div>
+<div id="player">
+  <p id="status" role="status">Select a station.</p>
+  <button id="stop" type="button">Stop</button>
+  <button id="coding" type="button" aria-pressed="false">Band coding: off</button>
+  <label>Volume <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8"></label>
+  <audio id="audio" crossorigin="anonymous" preload="none"></audio>
+</div>
+
+<section id="analysis">
+  <h2>Spectrum (L+R)</h2>
+  <p>168 quarter-tone bands (24 per octave), C2 to B8, 100 frames per second. Per band 8 bit each: amplitude logarithmic (255 = full scale, 0.38 dB per step, 1 = -96 dB, 0 = silence) and phase (0 to 255 = 0° to 360°). In the table the phase is the small number below the amplitude. With band coding on, you hear the signal rebuilt from these values.</p>
+  <canvas id="bars" width="1176" height="256"></canvas>
+  <div class="scroll"><table id="values"></table></div>
+</section>
+
+<!-- Runs on the audio thread, so frames are timed by the sample clock -->
+<script id="analyzer" type="text/js-worklet">
+const STEPS = 24;                         // bands per octave (quarter tones)
+const BANDS = 7 * STEPS;                  // 7 octaves
+const F0 = 65.40639;                      // C2 in Hz
+const Q = 1 / (Math.pow(2, 1 / STEPS) - 1);  // one band of resolution
+const RATE = 100;                         // frames per second
+const TURN = 2 * Math.PI;
+// Above this frequency a band centre is too coarse to count the cycles between
+// two frames, so the frequency is estimated from the spectral peak instead
+const PEAK_FROM = 800;
+// Amplitude: 8 bit logarithmic. Code 255 = full scale, one step = DB_STEP,
+// code 1 = -96 dB, code 0 = silence
+const DB_STEP = 96 / 254;
+const encodeAmplitude = a =>
+  a > 0 ? Math.max(0, Math.min(255, Math.round(255 + 20 * Math.log10(a) / DB_STEP))) : 0;
+const decodeAmplitude = c => c > 0 ? Math.pow(10, (c - 255) * DB_STEP / 20) : 0;
+const MIN_HOPS = 0;                       // shortest window in frame intervals, 0 = no limit
+
+// Response of a Hann window x bins away from its centre frequency
+function hannResponse(x) {
+  if (Math.abs(x) < 1e-9) return 1;
+  if (Math.abs(Math.abs(x) - 1) < 1e-9) return 0.5;
+  return Math.sin(Math.PI * x) / (Math.PI * x * (1 - x * x));
+}
+
+class BandAnalyzer extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    this.hop = Math.round(sampleRate / RATE);
+    // Per band: Hann-windowed cosine and sine, longer for lower frequencies
+    this.kernels = Array.from({ length: BANDS }, (_, k) => {
+      const f = F0 * Math.pow(2, k / STEPS);
+      const n = Math.max(Math.round(Q * sampleRate / f), MIN_HOPS * this.hop);
+      const cos = new Float32Array(n), sin = new Float32Array(n);
+      let sum = 0;
+      for (let i = 0; i < n; i++) {
+        const w = 0.5 - 0.5 * Math.cos(TURN * i / n);
+        const phase = TURN * f * i / sampleRate;
+        cos[i] = w * Math.cos(phase);
+        sin[i] = w * Math.sin(phase);
+        sum += w;
+      }
+      const step = TURN * f / sampleRate;   // phase advance per sample
+      return { f, n, cos, sin, step, scale: 2 / sum };  // full-scale sine gives 1.0
+    });
+    // A tone also shows in the neighbouring bands, and with correct phases
+    // these add up. Divide by the sum of all responses to restore the level.
+    this.norm = this.kernels.map(({ f }) => 1 / this.kernels.reduce((sum, other) => {
+      const x = (other.f - f) * other.n / sampleRate;
+      return Math.abs(x) < 4 ? sum + hannResponse(x) : sum;
+    }, 0));
+    let size = 1;
+    while (size < this.kernels[0].n + this.hop) size *= 2;
+    this.ring = new Float32Array(size);
+    // All windows are centred this far in the past, so their phases belong together
+    this.delay = Math.ceil(this.kernels[0].n / 2);
+    this.pos = 0;
+    this.clock = 0;
+    // A frame is too much work for one block of 128 samples, so it is split in three
+    this.budget = this.kernels.reduce((sum, { n }) => sum + n, 0) / 3;
+    this.band = BANDS;                      // next band to compute; BANDS = idle
+    this.frame = null;                      // amplitudes, then phases
+
+    this.amp = new Float64Array(BANDS);
+    this.slope = new Float64Array(BANDS);   // amplitude change per sample
+    this.phase = new Float64Array(BANDS);
+    this.inc = Float64Array.from(this.kernels, k => k.step);
+    this.left = 0;                          // samples left in the current ramp
+    this.acc = new Float64Array(BANDS);     // first and second change of inc
+    this.jerk = new Float64Array(BANDS);
+    this.freq = Float64Array.from(this.kernels, k => k.step);  // frequency at the ramp end
+  }
+
+  process(inputs, outputs) {
+    const input = inputs[0][0];           // already mixed down to (L+R)/2
+    const mask = this.ring.length - 1;
+    for (let i = 0; i < 128; i++) {
+      this.ring[this.pos] = input ? input[i] : 0;
+      this.pos = (this.pos + 1) & mask;
+      this.clock += RATE;
+      if (this.clock >= sampleRate) {
+        this.clock -= sampleRate;
+        this.work(Infinity);              // finish a late frame first
+        // The previous frame starts to sound at this fixed point, so phases stay exact
+        if (this.frame) this.setTargets(this.frame);
+        this.frame = new Uint8Array(2 * BANDS);
+        this.end = this.pos;              // the new frame refers to this moment
+        this.band = 0;
+      }
+      outputs[0][0][i] = this.synthesize();
+    }
+    this.work(this.budget);
+    return true;
+  }
+
+  // Computes bands of the current frame until the budget is used up
+  work(budget) {
+    if (this.band >= BANDS) return;
+    for (let done = 0; this.band < BANDS && done < budget; this.band++) {
+      const { n, cos, sin, step, scale } = this.kernels[this.band];
+      const ring = this.ring, mask = ring.length - 1;
+      const start = this.end - this.delay - (n >> 1) + ring.length;
+      let re = 0, im = 0;
+      for (let i = 0; i < n; i++) {
+        const x = ring[(start + i) & mask];
+        re += x * cos[i];
+        im += x * sin[i];
+      }
+      // Phase of the band at the centre of the window, as a cosine
+      const phase = Math.atan2(-im, re) + step * (n >> 1);
+      this.frame[this.band] = encodeAmplitude(Math.hypot(re, im) * scale);
+      // 8 bit for a full turn; the typed array wraps 256 back to 0
+      this.frame[BANDS + this.band] = Math.round((phase / TURN % 1 + 1) * 256);
+      done += n;
+    }
+    if (this.band === BANDS) this.port.postMessage(this.frame.slice());
+  }
+
+  // Frequency (radians per sample) of the spectral peak each band belongs to,
+  // interpolated between bands from the logarithmic amplitude codes
+  peakSteps(frame) {
+    return this.kernels.map((kernel, k) => {
+      let p = k;
+      for (;;) {
+        if (p + 1 < BANDS && frame[p + 1] > frame[p]) p++;
+        else if (p > 0 && frame[p - 1] > frame[p]) p--;
+        else break;
+      }
+      if (kernel.f < PEAK_FROM || Math.abs(p - k) > 1 || frame[p] === 0) return kernel.step;
+      let shift = 0;
+      if (p > 0 && p < BANDS - 1) {
+        const curve = frame[p - 1] - 2 * frame[p] + frame[p + 1];
+        if (curve < 0) shift = 0.5 * (frame[p - 1] - frame[p + 1]) / curve;
+      }
+      return this.kernels[p].step * Math.pow(2, shift / STEPS);
+    });
+  }
+
+  // The reconstruction uses only the 8-bit codes. Over one frame interval each
+  // oscillator follows a cubic phase curve to the coded phase and frequency.
+  setTargets(frame) {
+    const T = this.hop;
+    this.left = T;
+    const steps = this.peakSteps(frame);
+    for (let k = 0; k < BANDS; k++) {
+      const w0 = this.freq[k], w1 = steps[k];
+      const target = frame[BANDS + k] / 256 * TURN;
+      let d = (target - this.phase[k] - (w0 + w1) * T / 2) % TURN;
+      if (d > Math.PI) d -= TURN;
+      if (d < -Math.PI) d += TURN;
+      d += (w1 - w0) * T / 2;               // phase left after advancing with w0
+      const a = 3 * d / (T * T) - (w1 - w0) / T;
+      const b = -2 * d / (T * T * T) + (w1 - w0) / (T * T);
+      this.inc[k] = w0 + a + b;
+      this.acc[k] = 2 * a + 6 * b;
+      this.jerk[k] = 6 * b;
+      this.freq[k] = w1;
+      this.slope[k] = (decodeAmplitude(frame[k]) * this.norm[k] - this.amp[k]) / T;
+    }
+  }
+
+  synthesize() {
+    const ramp = this.left > 0;
+    if (ramp) this.left--;
+    let y = 0;
+    for (let k = 0; k < BANDS; k++) {
+      this.phase[k] += this.inc[k];
+      if (ramp) {
+        this.amp[k] += this.slope[k];
+        this.inc[k] += this.acc[k];
+        this.acc[k] += this.jerk[k];
+      }
+      y += this.amp[k] * Math.cos(this.phase[k]);
+    }
+    return y;
+  }
+}
+registerProcessor("band-analyzer", BandAnalyzer);
+</script>
+
+<script>
+const srg = id => `https://stream.srg-ssr.ch/m/${id}/mp3_128`;
+const orf = id => `https://orf-live.ors-shoutcast.at/${id}-q2a`;
+const br  = path => `https://dispatcher.rndfnk.com/br/${path}/mp3/mid`;
+// Direct host: the redirect of icestreaming.rai.it lacks the CORS header the analyzer needs
+const rai = n => `https://icestr-9511ff7r45b03c2.rai.it/${n}.mp3`;
+
+// A node is either a station {name, url} or a group {name, items}.
+const MENU = [
+  { name: "Switzerland", items: [
+    { name: "SRF (German)", items: [
+      { name: "SRF 1",     url: srg("drs1") },
+      { name: "SRF 2 Kultur", url: srg("drs2") },
+      { name: "SRF 3",     url: srg("drs3") },
+    ]},
+    { name: "RSI (Italian)", items: [
+      { name: "RSI Rete Uno", url: srg("reteuno") },
+      { name: "RSI Rete Due", url: srg("retedue") },
+      { name: "RSI Rete Tre", url: srg("retetre") },
+    ]},
+  ]},
+  { name: "Austria", items: [
+    { name: "Ö1", url: orf("oe1") },
+    // Ö2 is broadcast as nine regional stations
+    { name: "Ö2 (regional)", items: [
+      { name: "Radio Burgenland",        url: orf("bgl") },
+      { name: "Radio Kärnten",           url: orf("ktn") },
+      { name: "Radio Niederösterreich",  url: orf("noe") },
+      { name: "Radio Oberösterreich",    url: orf("ooe") },
+      { name: "Radio Salzburg",          url: orf("sbg") },
+      { name: "Radio Steiermark",        url: orf("stm") },
+      { name: "Radio Tirol",             url: orf("tir") },
+      { name: "Radio Vorarlberg",        url: orf("vbg") },
+      { name: "Radio Wien",              url: orf("wie") },
+    ]},
+    { name: "Ö3", url: orf("oe3") },
+  ]},
+  { name: "Germany (Bavaria)", items: [
+    { name: "Bayern 1 (Oberbayern)", url: br("br1/obb") },
+    { name: "Bayern 2",              url: br("br2/live") },
+    { name: "Bayern 3",              url: br("br3/live") },
+  ]},
+  { name: "Italy", items: [
+    { name: "Rai Radio 1", url: rai(1) },
+    { name: "Rai Radio 2", url: rai(2) },
+    { name: "Rai Radio 3", url: rai(3) },
+  ]},
+];
+
+const audio = document.getElementById("audio");
+const status = document.getElementById("status");
+let current = null;   // { station, button }
+
+function buildMenu(nodes) {
+  const ul = document.createElement("ul");
+  ul.className = "menu";
+  ul.hidden = true;
+  for (const node of nodes) {
+    const li = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = node.name;
+    li.append(button);
+    if (node.items) {
+      const submenu = buildMenu(node.items);
+      button.setAttribute("aria-haspopup", "true");
+      button.setAttribute("aria-expanded", "false");
+      // Mouse opens on hover; click covers touch and keyboard
+      li.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") open(button, submenu); });
+      button.addEventListener("click", () => open(button, submenu));
+      li.append(submenu);
+    } else {
+      button.setAttribute("aria-pressed", "false");
+      li.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") closeSubmenus(ul); });
+      button.addEventListener("click", () => { play(node, button); closeMenu(); });
+    }
+    ul.append(li);
+  }
+  return ul;
+}
+
+function closeSubmenus(menu) {
+  menu.querySelectorAll(".menu").forEach(m => m.hidden = true);
+  menu.querySelectorAll("[aria-expanded]").forEach(b => b.setAttribute("aria-expanded", "false"));
+}
+
+// Open one submenu and close its siblings
+function open(button, submenu) {
+  if (!submenu.hidden) return;
+  closeSubmenus(button.closest(".menu"));
+  submenu.hidden = false;
+  button.setAttribute("aria-expanded", "true");
+}
+
+function closeMenu() {
+  closeSubmenus(root);
+  root.hidden = true;
+  toggle.setAttribute("aria-expanded", "false");
+}
+
+function play(station, button) {
+  current?.button.setAttribute("aria-pressed", "false");
+  button.setAttribute("aria-pressed", "true");
+  current = { station, button };
+  status.textContent = `Connecting: ${station.name} …`;
+  startAudio();
+  audio.src = station.url;
+  audio.play().catch(err => {
+    // AbortError only means another station was selected meanwhile
+    if (err.name !== "AbortError") status.textContent = `Cannot play ${station.name}: ${err.message}`;
+  });
+}
+
+audio.addEventListener("playing", () => status.textContent = `Now playing: ${current.station.name}`);
+audio.addEventListener("waiting", () => status.textContent = `Buffering: ${current.station.name} …`);
+audio.addEventListener("pause",   () => { if (current) status.textContent = `Stopped: ${current.station.name}`; });
+audio.addEventListener("error",   () => status.textContent = `Stream unavailable: ${current.station.name}`);
+
+// --- Audio graph (the analyzer taps the stream before the volume control)
+// stream -> dry -------------------+
+//                                  +-> volume -> speakers
+// stream -> analyzer/synth -> wet -+
+const NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+const volume = document.getElementById("volume");
+const coding = document.getElementById("coding");
+let context, gain, dry, wet;
+let codingOn = false;
+// Delay of the reconstruction in seconds: half of the longest analysis window
+// (Q / F0) plus two frame intervals
+const ALIGN = 0.5 / (65.40639 * (Math.pow(2, 1 / 24) - 1)) + 0.02;
+
+// Play either the original (dry) or the reconstructed signal (wet)
+function applyCoding() {
+  if (!context) return;
+  dry.gain.setTargetAtTime(codingOn ? 0 : 1, context.currentTime, 0.01);
+  wet.gain.setTargetAtTime(codingOn ? 1 : 0, context.currentTime, 0.01);
+}
+
+function showCoding() {
+  coding.setAttribute("aria-pressed", codingOn);
+  coding.textContent = `Band coding: ${codingOn ? "on" : "off"}`;
+}
+
+coding.addEventListener("click", () => {
+  codingOn = !codingOn;
+  showCoding();
+  applyCoding();
+});
+let latest = new Uint8Array(336);
+
+function startAudio() {
+  if (context) return context.resume();
+  context = new AudioContext();
+  const source = context.createMediaElementSource(audio);
+  gain = context.createGain();
+  gain.gain.value = volume.value;
+  gain.connect(context.destination);
+  dry = context.createGain();
+  wet = context.createGain();
+  dry.gain.value = codingOn ? 0 : 1;
+  wet.gain.value = codingOn ? 1 : 0;
+  // Delay the original by the analysis delay, so switching does not jump in time
+  const align = context.createDelay(1);
+  align.delayTime.value = ALIGN;
+  source.connect(align).connect(dry).connect(gain);
+  wet.connect(gain);
+  addAnalyzer(source).catch(err => {
+    // Without the analyzer only the original signal can be played
+    codingOn = false;
+    showCoding();
+    applyCoding();
+    coding.disabled = true;
+    status.textContent = `Analysis not available: ${err.message}`;
+  });
+}
+
+async function addAnalyzer(source) {
+  const code = document.getElementById("analyzer").textContent;
+  const url = "data:text/javascript;charset=utf-8," + encodeURIComponent(code);
+  await context.audioWorklet.addModule(url);
+  const node = new AudioWorkletNode(context, "band-analyzer",
+    { channelCount: 1, channelCountMode: "explicit", channelInterpretation: "speakers",
+      outputChannelCount: [1] });
+  node.port.onmessage = e => onFrame(e.data);
+  source.connect(node).connect(wet);  // node output is the reconstructed signal
+}
+
+volume.addEventListener("input", () => { if (gain) gain.gain.value = volume.value; });
+document.getElementById("stop").addEventListener("click", () => audio.pause());
+
+function onFrame(frame) {
+  latest = frame;   // 168 amplitudes followed by 168 phases
+}
+
+// --- Display
+const canvas = document.getElementById("bars");
+const draw = canvas.getContext("2d");
+const table = document.getElementById("values");
+table.createTHead().innerHTML = "<tr><th></th>" + NOTES.map(n => `<th>${n}</th>`).join("") + "</tr>";
+const body = table.createTBody();
+const cells = [];
+// Two rows per octave: the semitones and the quarter tones above them
+for (let octave = 0; octave < 7; octave++) {
+  for (let quarter = 0; quarter < 2; quarter++) {
+    const row = body.insertRow();
+    const label = `${2 + octave}${quarter ? " +¼" : ""}`;
+    row.append(Object.assign(document.createElement("th"), { textContent: label }));
+    for (let n = 0; n < 12; n++) cells[octave * 24 + 2 * n + quarter] = row.insertCell();
+  }
+}
+
+let shown;
+let lastTable = 0;
+function render(time) {
+  if (latest !== shown) {
+    shown = latest;
+    draw.clearRect(0, 0, canvas.width, canvas.height);
+    draw.fillStyle = "#2563eb";
+    // Bar height in dB (-60 to 0), otherwise quiet bands are invisible
+    latest.subarray(0, 168).forEach((v, k) => {
+      // The code is already logarithmic: 96 dB over 254 steps
+      const h = v ? Math.max(0, 1 + (v - 255) * (96 / 254) / 60) * canvas.height : 0;
+      draw.fillRect(k * 7 + 1, canvas.height - h, 5, h);
+    });
+    // Numbers at 10 Hz so they stay readable
+    if (time - lastTable > 100) {
+      lastTable = time;
+      cells.forEach((cell, k) => cell.innerHTML = `${latest[k]}<br><small>${latest[168 + k]}</small>`);
+    }
+  }
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+
+// --- Popup menu
+const toggle = document.getElementById("toggle");
+const root = buildMenu(MENU);
+toggle.after(root);
+
+toggle.addEventListener("click", () => {
+  if (!root.hidden) return closeMenu();
+  root.hidden = false;
+  toggle.setAttribute("aria-expanded", "true");
+});
+document.addEventListener("pointerdown", e => { if (!e.target.closest(".wrapper")) closeMenu(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !root.hidden) { closeMenu(); toggle.focus(); }
+});
+</script>
+</body>
+</html>
