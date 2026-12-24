@@ -1,0 +1,2334 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sitzungsprotokoll Internetradio</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, sans-serif; max-width: 62rem; margin: 0 auto; padding: 1rem; line-height: 1.45; }
+summary { cursor: pointer; padding: .5rem; }
+summary span, time { opacity: .65; font-variant-numeric: tabular-nums; font-size: .85rem; }
+.turn { border: 1px solid #8886; border-radius: .5rem; margin: .6rem 0; padding: 0 .7rem; }
+.tool { border-left: 3px solid #8888; margin: .4rem 0; padding-left: .5rem; }
+.tool.err { border-color: #dc2626; }
+.prompt { background: #2563eb22; border-radius: .5rem; padding: .7rem; white-space: pre-wrap; margin-bottom: .7rem; }
+.answer { margin: .8rem 0; }
+pre { background: #8881; padding: .6rem; border-radius: .4rem; overflow: auto; max-height: 30rem; font-size: .8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+table { border-collapse: collapse; } th, td { border: 1px solid #8886; padding: .25rem .6rem; text-align: left; }
+h5 { margin: .4rem 0 0; } .note { color: #dc2626; }
+button { font: inherit; padding: .3rem .8rem; }
+</style></head><body>
+<h1>Sitzungsprotokoll Internetradio</h1>
+<p>24.12.2026 13:04 bis 17:09 (MEZ) · 22 Anfragen · 31 Textantworten · 37 Toolaufrufe<br>
+Nicht enthalten: interne Überlegungen, Systemhinweise und die Antwort, die nach der Erstellung dieses Protokolls folgt. Bereinigt: E-Mail-Adressen, Benutzernamen, lokale Pfade, Sitzungs-IDs sowie Ausgaben mit Konto-, Repository- und Sitzungslisten.</p>
+<p><button onclick="all_(true,'details')">Alles aufklappen</button> <button onclick="all_(true,'.turn')">Nur Anfragen aufklappen</button> <button onclick="all_(false,'details')">Alles zuklappen</button></p>
+<details class="turn" id="t1"><summary><time>24.12.2026 13:04:58</time> <b>1. write an html js file which allows to select an internet radio among srf1-3,oe1-oe3, br1-3, rsi1-3 u…</b> <span>(2 Toolaufrufe, bis 13:05:26)</span></summary><div class="prompt">write an html js file which allows to select an internet radio among srf1-3,oe1-oe3, br1-3, rsi1-3 und rai1-3. shuld be a hierarchic menu with top category country</div><details class="tool"><summary><time>13:05:04</time> <b>Bash</b> Check that radio stream addresses deliver audio <span>(6.6 s)</span></summary><h5>Aufruf</h5><pre>ls -d *radio* 2&gt;/dev/null
+S=https://stream.srg-ssr.ch/m; O=https://orf-live.ors-shoutcast.at; B=https://dispatcher.rndfnk.com/br
+for u in $S/{drs1,drs2,drs3,reteuno,retedue,retetre}/mp3_128 $O/{oe1,oe3,wie,noe,ooe,sbg,tir,vbg,stm,ktn,bgl}-q2a $B/br1/obb/mp3/mid $B/br2/live/mp3/mid $B/br3/live/mp3/mid https://icestreaming.rai.it/{1,2,3}.mp3; do
+  echo &quot;$u $(curl -sL -H &#x27;User-Agent: Mozilla/5.0&#x27; -m 6 -o /dev/null -w &#x27;%{http_code} %{content_type} %{size_download}&#x27; &quot;$u&quot;)&quot; &amp;
+done; wait</pre><h5>Ergebnis (13:05:10)</h5><pre>(eval):1: no matches found: *radio*
+https://orf-live.ors-shoutcast.at/ooe-q2a 200 audio/mpeg 663552
+https://orf-live.ors-shoutcast.at/bgl-q2a 200 audio/mpeg 660096
+https://orf-live.ors-shoutcast.at/ktn-q2a 200 audio/mpeg 665856
+https://orf-live.ors-shoutcast.at/wie-q2a 200 audio/mpeg 662400
+https://orf-live.ors-shoutcast.at/tir-q2a 200 audio/mpeg 661248
+https://orf-live.ors-shoutcast.at/sbg-q2a 200 audio/mpeg 661248
+https://orf-live.ors-shoutcast.at/noe-q2a 200 audio/mpeg 664704
+https://orf-live.ors-shoutcast.at/oe1-q2a 200 audio/mpeg 664704
+https://orf-live.ors-shoutcast.at/stm-q2a 200 audio/mpeg 662400
+https://orf-live.ors-shoutcast.at/vbg-q2a 200 audio/mpeg 661248
+https://orf-live.ors-shoutcast.at/oe3-q2a 200 audio/mpeg 662400
+https://icestreaming.rai.it/1.mp3 200 audio/mpeg 233786
+https://icestreaming.rai.it/2.mp3 200 audio/mpeg 230986
+https://dispatcher.rndfnk.com/br/br2/live/mp3/mid 200 audio/mpeg 169216
+https://icestreaming.rai.it/3.mp3 200 audio/mpeg 275782
+https://stream.srg-ssr.ch/m/drs2/mp3_128 200 audio/mpeg 175360
+https://stream.srg-ssr.ch/m/retetre/mp3_128 200 audio/mpeg 173440
+https://stream.srg-ssr.ch/m/drs3/mp3_128 200 audio/mpeg 171904
+https://dispatcher.rndfnk.com/br/br1/obb/mp3/mid 200 audio/mpeg 172672
+https://dispatcher.rndfnk.com/br/br3/live/mp3/mid 200 audio/mpeg 174592
+https://stream.srg-ssr.ch/m/reteuno/mp3_128 200 audio/mpeg 174208
+https://stream.srg-ssr.ch/m/drs1/mp3_128 200 audio/mpeg 173440
+https://stream.srg-ssr.ch/m/retedue/mp3_128 200 audio/mpeg 175104</pre></details><div class="answer"><time>13:05:11</time><p>All the streams respond with audio. Now I&#x27;ll write the file.</p></div><details class="tool"><summary><time>13:05:22</time> <b>Bash</b> Create radio page, check syntax, open it <span>(0.4 s)</span></summary><h5>Aufruf</h5><pre>[ ! -e internetradio.html ] &amp;&amp; cat &gt; internetradio.html &lt;&lt;&#x27;EOF&#x27;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Internet Radio&lt;/title&gt;
+&lt;style&gt;
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; max-width: 26rem; margin: 0 auto; padding: 1rem; }
+  h1 { font-size: 1.4rem; }
+  summary { cursor: pointer; padding: .6rem 0; font-weight: 600; }
+  ul { list-style: none; margin: 0; padding-left: 1.2rem; }
+  button { font: inherit; width: 100%; text-align: left; padding: .5rem .8rem; margin: .15rem 0;
+           border: 1px solid #8886; border-radius: .4rem; background: transparent; color: inherit; cursor: pointer; }
+  button:hover { background: #8882; }
+  button[aria-pressed=&quot;true&quot;] { background: #2563eb; border-color: #2563eb; color: #fff; }
+  #player { position: sticky; bottom: 0; background: Canvas; border-top: 1px solid #8886; padding: .8rem 0; }
+  audio { width: 100%; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Internet Radio&lt;/h1&gt;
+&lt;nav id=&quot;menu&quot;&gt;&lt;/nav&gt;
+&lt;div id=&quot;player&quot;&gt;
+  &lt;p id=&quot;status&quot; role=&quot;status&quot;&gt;Select a station.&lt;/p&gt;
+  &lt;audio id=&quot;audio&quot; controls preload=&quot;none&quot;&gt;&lt;/audio&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+const srg = id =&gt; `https://stream.srg-ssr.ch/m/${id}/mp3_128`;
+const orf = id =&gt; `https://orf-live.ors-shoutcast.at/${id}-q2a`;
+const br  = path =&gt; `https://dispatcher.rndfnk.com/br/${path}/mp3/mid`;
+const rai = n =&gt; `https://icestreaming.rai.it/${n}.mp3`;
+
+// A node is either a station {name, url} or a group {name, items}.
+const MENU = [
+  { name: &quot;Switzerland&quot;, items: [
+    { name: &quot;SRF (German)&quot;, items: [
+      { name: &quot;SRF 1&quot;,     url: srg(&quot;drs1&quot;) },
+      { name: &quot;SRF 2 Kultur&quot;, url: srg(&quot;drs2&quot;) },
+      { name: &quot;SRF 3&quot;,     url: srg(&quot;drs3&quot;) },
+    ]},
+    { name: &quot;RSI (Italian)&quot;, items: [
+      { name: &quot;RSI Rete Uno&quot;, url: srg(&quot;reteuno&quot;) },
+      { name: &quot;RSI Rete Due&quot;, url: srg(&quot;retedue&quot;) },
+      { name: &quot;RSI Rete Tre&quot;, url: srg(&quot;retetre&quot;) },
+    ]},
+  ]},
+  { name: &quot;Austria&quot;, items: [
+    { name: &quot;Ö1&quot;, url: orf(&quot;oe1&quot;) },
+    // Ö2 is broadcast as nine regional stations
+    { name: &quot;Ö2 (regional)&quot;, items: [
+      { name: &quot;Radio Burgenland&quot;,        url: orf(&quot;bgl&quot;) },
+      { name: &quot;Radio Kärnten&quot;,           url: orf(&quot;ktn&quot;) },
+      { name: &quot;Radio Niederösterreich&quot;,  url: orf(&quot;noe&quot;) },
+      { name: &quot;Radio Oberösterreich&quot;,    url: orf(&quot;ooe&quot;) },
+      { name: &quot;Radio Salzburg&quot;,          url: orf(&quot;sbg&quot;) },
+      { name: &quot;Radio Steiermark&quot;,        url: orf(&quot;stm&quot;) },
+      { name: &quot;Radio Tirol&quot;,             url: orf(&quot;tir&quot;) },
+      { name: &quot;Radio Vorarlberg&quot;,        url: orf(&quot;vbg&quot;) },
+      { name: &quot;Radio Wien&quot;,              url: orf(&quot;wie&quot;) },
+    ]},
+    { name: &quot;Ö3&quot;, url: orf(&quot;oe3&quot;) },
+  ]},
+  { name: &quot;Germany (Bavaria)&quot;, items: [
+    { name: &quot;Bayern 1 (Oberbayern)&quot;, url: br(&quot;br1/obb&quot;) },
+    { name: &quot;Bayern 2&quot;,              url: br(&quot;br2/live&quot;) },
+    { name: &quot;Bayern 3&quot;,              url: br(&quot;br3/live&quot;) },
+  ]},
+  { name: &quot;Italy&quot;, items: [
+    { name: &quot;Rai Radio 1&quot;, url: rai(1) },
+    { name: &quot;Rai Radio 2&quot;, url: rai(2) },
+    { name: &quot;Rai Radio 3&quot;, url: rai(3) },
+  ]},
+];
+
+const audio = document.getElementById(&quot;audio&quot;);
+const status = document.getElementById(&quot;status&quot;);
+let current = null;   // { station, button }
+
+function buildList(nodes) {
+  const ul = document.createElement(&quot;ul&quot;);
+  for (const node of nodes) {
+    const li = document.createElement(&quot;li&quot;);
+    if (node.items) {
+      const details = document.createElement(&quot;details&quot;);
+      const summary = document.createElement(&quot;summary&quot;);
+      summary.textContent = node.name;
+      details.append(summary, buildList(node.items));
+      li.append(details);
+    } else {
+      const button = document.createElement(&quot;button&quot;);
+      button.textContent = node.name;
+      button.setAttribute(&quot;aria-pressed&quot;, &quot;false&quot;);
+      button.addEventListener(&quot;click&quot;, () =&gt; play(node, button));
+      li.append(button);
+    }
+    ul.append(li);
+  }
+  return ul;
+}
+
+function play(station, button) {
+  current?.button.setAttribute(&quot;aria-pressed&quot;, &quot;false&quot;);
+  button.setAttribute(&quot;aria-pressed&quot;, &quot;true&quot;);
+  current = { station, button };
+  status.textContent = `Connecting: ${station.name} …`;
+  audio.src = station.url;
+  audio.play().catch(err =&gt; {
+    // AbortError only means another station was selected meanwhile
+    if (err.name !== &quot;AbortError&quot;) status.textContent = `Cannot play ${station.name}: ${err.message}`;
+  });
+}
+
+audio.addEventListener(&quot;playing&quot;, () =&gt; status.textContent = `Now playing: ${current.station.name}`);
+audio.addEventListener(&quot;waiting&quot;, () =&gt; status.textContent = `Buffering: ${current.station.name} …`);
+audio.addEventListener(&quot;pause&quot;,   () =&gt; { if (current) status.textContent = `Paused: ${current.station.name}`; });
+audio.addEventListener(&quot;error&quot;,   () =&gt; status.textContent = `Stream unavailable: ${current.station.name}`);
+
+document.getElementById(&quot;menu&quot;).append(buildList(MENU));
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+EOF
+sed -n &#x27;/&lt;script&gt;/,/&lt;\/script&gt;/p&#x27; internetradio.html | sed &#x27;1d;$d&#x27; | node --check - &amp;&amp; echo OK &amp;&amp; open internetradio.html</pre><h5>Ergebnis (13:05:22)</h5><pre>OK</pre></details><div class="answer"><time>13:05:26</time><p>24.12.2026, 13:04 Uhr</p>
+<p>I created <code>~/LogCoding/internetradio.html</code> and opened it in your browser. HTML, CSS and JavaScript are all in that one file.</p>
+<p><b>Menu structure</b></p>
+<ul>
+<li><b>Switzerland</b>
+<ul>
+<li>SRF (German): SRF 1, SRF 2 Kultur, SRF 3
+</li>
+<li>RSI (Italian): Rete Uno, Rete Due, Rete Tre
+</li></ul>
+</li>
+<li><b>Austria:</b> Ö1, Ö2 (submenu), Ö3
+</li>
+<li><b>Germany (Bavaria):</b> Bayern 1, 2, 3
+</li>
+<li><b>Italy:</b> Rai Radio 1, 2, 3
+</li></ul>
+<p>Click a station to play it. The status line shows whether it is connecting, playing or unavailable.</p>
+<ul>
+<li><b>Ö2:</b> it is broadcast as nine regional stations, so it has its own submenu with all of them.
+</li>
+<li><b>Bayern 1:</b> this is the Oberbayern regional version.
+</li></ul>
+<p>All stream addresses returned audio when I tested them with <code>curl</code>, and the script passed a syntax check. I haven&#x27;t tested playback in the browser itself. Broadcasters sometimes change these addresses, so if a station stops working, update its URL in the <code>MENU</code> list.</p></div></details><details class="turn" id="t2"><summary><time>24.12.2026 13:06:07</time> <b>2. mach das menu ein popup menu</b> <span>(1 Toolaufrufe, bis 13:06:22)</span></summary><div class="prompt">mach das menu ein popup menu</div><details class="tool"><summary><time>13:06:19</time> <b>Bash</b> Convert menu to popup, check syntax, open page <span>(0.7 s)</span></summary><h5>Aufruf</h5><pre>python3 - &lt;&lt;&#x27;EOF&#x27;
+import re
+p=&#x27;internetradio.html&#x27;; s=open(p,encoding=&#x27;utf-8&#x27;).read()
+
+css=&#x27;&#x27;&#x27;&lt;style&gt;
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 1rem; }
+  h1 { font-size: 1.4rem; }
+  button { font: inherit; color: inherit; background: transparent; cursor: pointer; }
+  #toggle { padding: .5rem 1rem; border: 1px solid #8886; border-radius: .4rem; }
+  .wrapper { position: relative; display: inline-block; }
+  .menu { list-style: none; margin: 0; padding: .3rem; width: 14rem; box-sizing: border-box;
+          position: absolute; z-index: 1; background: Canvas; border: 1px solid #8886; border-radius: .5rem; }
+  .menu[hidden] { display: none; }
+  .wrapper &gt; .menu { top: calc(100% + .3rem); left: 0; }
+  .menu li { position: relative; }
+  .menu .menu { top: -.35rem; left: 100%; }
+  .menu button { display: flex; justify-content: space-between; gap: .5rem; width: 100%; text-align: left;
+                 padding: .45rem .7rem; border: 0; border-radius: .3rem; }
+  .menu button:hover, .menu button[aria-expanded=&quot;true&quot;] { background: #8883; }
+  .menu button[aria-haspopup]::after { content: &quot;\u25b8&quot;; }
+  .menu button[aria-pressed=&quot;true&quot;] { background: #2563eb; color: #fff; }
+  #player { max-width: 26rem; margin-top: 1rem; }
+  audio { width: 100%; }
+  /* Narrow screens: submenus open below their entry instead of to the side */
+  @media (max-width: 45rem) {
+    .menu .menu { position: static; width: auto; border: 0; padding: 0 0 0 1rem; }
+  }
+&lt;/style&gt;&#x27;&#x27;&#x27;
+s=re.sub(r&#x27;&lt;style&gt;.*?&lt;/style&gt;&#x27;,lambda m:css,s,flags=re.S)
+
+s=s.replace(&#x27;&lt;nav id=&quot;menu&quot;&gt;&lt;/nav&gt;&#x27;,&#x27;&#x27;&#x27;&lt;div class=&quot;wrapper&quot;&gt;
+  &lt;button id=&quot;toggle&quot; type=&quot;button&quot; aria-haspopup=&quot;true&quot; aria-expanded=&quot;false&quot;&gt;Choose station ▾&lt;/button&gt;
+&lt;/div&gt;&#x27;&#x27;&#x27;)
+
+a=s.index(&#x27;function buildList&#x27;); b=s.index(&#x27;function play(&#x27;)
+js=&#x27;&#x27;&#x27;function buildMenu(nodes) {
+  const ul = document.createElement(&quot;ul&quot;);
+  ul.className = &quot;menu&quot;;
+  ul.hidden = true;
+  for (const node of nodes) {
+    const li = document.createElement(&quot;li&quot;);
+    const button = document.createElement(&quot;button&quot;);
+    button.type = &quot;button&quot;;
+    button.textContent = node.name;
+    li.append(button);
+    if (node.items) {
+      const submenu = buildMenu(node.items);
+      button.setAttribute(&quot;aria-haspopup&quot;, &quot;true&quot;);
+      button.setAttribute(&quot;aria-expanded&quot;, &quot;false&quot;);
+      // Mouse opens on hover; click covers touch and keyboard
+      li.addEventListener(&quot;pointerenter&quot;, e =&gt; { if (e.pointerType === &quot;mouse&quot;) open(button, submenu); });
+      button.addEventListener(&quot;click&quot;, () =&gt; open(button, submenu));
+      li.append(submenu);
+    } else {
+      button.setAttribute(&quot;aria-pressed&quot;, &quot;false&quot;);
+      li.addEventListener(&quot;pointerenter&quot;, e =&gt; { if (e.pointerType === &quot;mouse&quot;) closeSubmenus(ul); });
+      button.addEventListener(&quot;click&quot;, () =&gt; { play(node, button); closeMenu(); });
+    }
+    ul.append(li);
+  }
+  return ul;
+}
+
+function closeSubmenus(menu) {
+  menu.querySelectorAll(&quot;.menu&quot;).forEach(m =&gt; m.hidden = true);
+  menu.querySelectorAll(&quot;[aria-expanded]&quot;).forEach(b =&gt; b.setAttribute(&quot;aria-expanded&quot;, &quot;false&quot;));
+}
+
+// Open one submenu and close its siblings
+function open(button, submenu) {
+  if (!submenu.hidden) return;
+  closeSubmenus(button.closest(&quot;.menu&quot;));
+  submenu.hidden = false;
+  button.setAttribute(&quot;aria-expanded&quot;, &quot;true&quot;);
+}
+
+function closeMenu() {
+  closeSubmenus(root);
+  root.hidden = true;
+  toggle.setAttribute(&quot;aria-expanded&quot;, &quot;false&quot;);
+}
+
+&#x27;&#x27;&#x27;
+s=s[:a]+js+s[b:]
+
+s=s.replace(&#x27;document.getElementById(&quot;menu&quot;).append(buildList(MENU));&#x27;,&#x27;&#x27;&#x27;const toggle = document.getElementById(&quot;toggle&quot;);
+const root = buildMenu(MENU);
+toggle.after(root);
+
+toggle.addEventListener(&quot;click&quot;, () =&gt; {
+  if (!root.hidden) return closeMenu();
+  root.hidden = false;
+  toggle.setAttribute(&quot;aria-expanded&quot;, &quot;true&quot;);
+});
+document.addEventListener(&quot;pointerdown&quot;, e =&gt; { if (!e.target.closest(&quot;.wrapper&quot;)) closeMenu(); });
+document.addEventListener(&quot;keydown&quot;, e =&gt; {
+  if (e.key === &quot;Escape&quot; &amp;&amp; !root.hidden) { closeMenu(); toggle.focus(); }
+});&#x27;&#x27;&#x27;)
+open(p,&#x27;w&#x27;,encoding=&#x27;utf-8&#x27;).write(s)
+EOF
+sed -n &#x27;/&lt;script&gt;/,/&lt;\/script&gt;/p&#x27; internetradio.html | sed &#x27;1d;$d&#x27; | node --check - &amp;&amp; echo OK &amp;&amp; open internetradio.html</pre><h5>Ergebnis (13:06:20)</h5><pre>OK</pre></details><div class="answer"><time>13:06:22</time><p>24.12.2026, 13:06 Uhr</p>
+<p>Das Menü ist jetzt ein Popup-Menü. Ich habe <code>internetradio.html</code> angepasst und im Browser neu geöffnet.</p>
+<ul>
+<li>Ein Klick auf <b>„Choose station ▾“</b> öffnet das Menü mit den Ländern.
+</li>
+<li>Die Untermenüs klappen seitlich auf, mit der Maus schon beim Darüberfahren, sonst per Klick oder Antippen.
+</li>
+<li>Nach der Senderwahl schließt sich das Menü, ebenso bei einem Klick daneben oder mit <code>Esc</code>.
+</li>
+<li>Der laufende Sender ist im Menü blau markiert.
+</li>
+<li>Auf schmalen Bildschirmen öffnen sich die Untermenüs eingerückt darunter statt seitlich.
+</li></ul>
+<p>Die Syntaxprüfung ist bestanden. Die Bedienung des Menüs selbst habe ich nicht im Browser durchgetestet. Die Beschriftungen sind weiterhin auf Englisch.</p></div></details><details class="turn" id="t3"><summary><time>24.12.2026 13:09:17</time> <b>3. bevor der ausgabe sample das eingangssummen signal links rechts 100 mal pro seconden in 72 logarithm…</b> <span>(5 Toolaufrufe, bis 13:11:35)</span></summary><div class="prompt">bevor der ausgabe sample das eingangssummen signal links rechts 100 mal pro seconden in 72 logarithmisch verteilten halbton schritten über 6 oktaven. und gib diese aus. das recoding soll man ein und ausschalten können. die amplitude jedes frequenzbandes wird mit 16 bit gesampelt</div><details class="tool"><summary><time>13:09:23</time> <b>Bash</b> Check CORS headers of all streams <span>(4.5 s)</span></summary><h5>Aufruf</h5><pre>S=https://stream.srg-ssr.ch/m; O=https://orf-live.ors-shoutcast.at; B=https://dispatcher.rndfnk.com/br
+for u in $S/{drs1,drs2,drs3,reteuno,retedue,retetre}/mp3_128 $O/{oe1,oe3,wie,noe,ooe,sbg,tir,vbg,stm,ktn,bgl}-q2a $B/br1/obb/mp3/mid $B/br2/live/mp3/mid $B/br3/live/mp3/mid https://icestreaming.rai.it/{1,2,3}.mp3; do
+ ( echo &quot;$u | $(curl -sL -m 4 -D - -o /dev/null -H &#x27;Origin: null&#x27; -H &#x27;User-Agent: Mozilla/5.0&#x27; &quot;$u&quot; | tr -d &#x27;\r&#x27; | grep -iE &#x27;^(HTTP|access-control-allow-origin)&#x27; | tr &#x27;\n&#x27; &#x27; &#x27;)&quot; ) &amp;
+done; wait</pre><h5>Ergebnis (13:09:27)</h5><pre>https://orf-live.ors-shoutcast.at/sbg-q2a | HTTP/2 200  access-control-allow-origin: * 
+https://orf-live.ors-shoutcast.at/oe1-q2a | HTTP/2 200  access-control-allow-origin: * 
+https://orf-live.ors-shoutcast.at/oe3-q2a | HTTP/2 200  access-control-allow-origin: * 
+https://orf-live.ors-shoutcast.at/wie-q2a | HTTP/2 200  access-control-allow-origin: * 
+https://orf-live.ors-shoutcast.at/tir-q2a | HTTP/2 200  access-control-allow-origin: * 
+https://orf-live.ors-shoutcast.at/bgl-q2a | HTTP/2 200  access-control-allow-origin: * 
+https://orf-live.ors-shoutcast.at/ktn-q2a | HTTP/2 200  access-control-allow-origin: * 
+https://orf-live.ors-shoutcast.at/noe-q2a | HTTP/2 200  access-control-allow-origin: * 
+https://icestreaming.rai.it/1.mp3 | HTTP/1.0 302 Moved Temporarily HTTP/1.1 200 OK Access-Control-Allow-Origin: * 
+https://orf-live.ors-shoutcast.at/vbg-q2a | HTTP/2 200  access-control-allow-origin: * 
+https://orf-live.ors-shoutcast.at/stm-q2a | HTTP/2 200  access-control-allow-origin: * 
+https://icestreaming.rai.it/2.mp3 | HTTP/1.0 302 Moved Temporarily HTTP/1.1 200 OK Access-Control-Allow-Origin: * 
+https://icestreaming.rai.it/3.mp3 | HTTP/1.0 302 Moved Temporarily HTTP/1.1 200 OK Access-Control-Allow-Origin: * 
+https://dispatcher.rndfnk.com/br/br1/obb/mp3/mid | HTTP/2 302  access-control-allow-origin: * HTTP/1.1 200 OK Access-Control-Allow-Origin: null 
+https://stream.srg-ssr.ch/m/drs1/mp3_128 | HTTP/2 302  access-control-allow-origin: * HTTP/1.1 302 Found Access-Control-Allow-Origin: * HTTP/1.1 200 OK Access-Control-Allow-Origin: null 
+https://orf-live.ors-shoutcast.at/ooe-q2a | HTTP/2 200  access-control-allow-origin: * 
+https://dispatcher.rndfnk.com/br/br2/live/mp3/mid | HTTP/2 302  access-control-allow-origin: * HTTP/1.1 200 OK Access-Control-Allow-Origin: null 
+https://stream.srg-ssr.ch/m/reteuno/mp3_128 | HTTP/2 302  access-control-allow-origin: * HTTP/1.1 302 Found Access-Control-Allow-Origin: * HTTP/1.1 200 OK Access-Control-Allow-Origin: null 
+https://stream.srg-ssr.ch/m/drs2/mp3_128 | HTTP/2 302  access-control-allow-origin: * HTTP/1.1 302 Found Access-Control-Allow-Origin: * HTTP/1.1 200 OK Access-Control-Allow-Origin: null 
+https://stream.srg-ssr.ch/m/drs3/mp3_128 | HTTP/2 302  access-control-allow-origin: * HTTP/1.1 302 Found Access-Control-Allow-Origin: * HTTP/1.1 200 OK Access-Control-Allow-Origin: null 
+https://stream.srg-ssr.ch/m/retetre/mp3_128 | HTTP/2 302  access-control-allow-origin: * HTTP/1.1 302 Found Access-Control-Allow-Origin: * HTTP/1.1 200 OK Access-Control-Allow-Origin: null 
+https://dispatcher.rndfnk.com/br/br3/live/mp3/mid | HTTP/2 302  access-control-allow-origin: * HTTP/1.1 200 OK Access-Control-Allow-Origin: null 
+https://stream.srg-ssr.ch/m/retedue/mp3_128 | HTTP/2 302  access-control-allow-origin: * HTTP/1.1 302 Found Access-Control-Allow-Origin: * HTTP/1.1 200 OK Access-Control-Allow-Origin: null</pre></details><details class="tool"><summary><time>13:10:06</time> <b>Bash</b> Add spectrum analysis and recording, check syntax <span>(0.6 s)</span></summary><h5>Aufruf</h5><pre>python3 - &lt;&lt;&#x27;PYEOF&#x27;
+p=&#x27;internetradio.html&#x27;; s=open(p,encoding=&#x27;utf-8&#x27;).read()
+def rep(old,new):
+    global s
+    assert s.count(old)==1, old
+    s=s.replace(old,new)
+
+rep(&#x27;  audio { width: 100%; }\n&#x27;,&#x27;&#x27;&#x27;  #player input { vertical-align: middle; }
+  #player button, #analysis button { padding: .4rem .9rem; border: 1px solid #8886; border-radius: .4rem; }
+  button:disabled { opacity: .4; cursor: default; }
+  #record[aria-pressed=&quot;true&quot;] { background: #dc2626; border-color: #dc2626; color: #fff; }
+  #analysis { max-width: 56rem; margin-top: 1.5rem; }
+  #bars { width: 100%; height: 12rem; border: 1px solid #8886; border-radius: .4rem; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .8rem; font-variant-numeric: tabular-nums; }
+  th, td { border: 1px solid #8884; padding: .2rem .3rem; text-align: right; }
+&#x27;&#x27;&#x27;)
+
+rep(&#x27;  &lt;audio id=&quot;audio&quot; controls preload=&quot;none&quot;&gt;&lt;/audio&gt;\n&lt;/div&gt;&#x27;,&#x27;&#x27;&#x27;  &lt;button id=&quot;stop&quot; type=&quot;button&quot;&gt;Stop&lt;/button&gt;
+  &lt;label&gt;Volume &lt;input id=&quot;volume&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;1&quot; step=&quot;0.01&quot; value=&quot;0.8&quot;&gt;&lt;/label&gt;
+  &lt;audio id=&quot;audio&quot; crossorigin=&quot;anonymous&quot; preload=&quot;none&quot;&gt;&lt;/audio&gt;
+&lt;/div&gt;
+
+&lt;section id=&quot;analysis&quot;&gt;
+  &lt;h2&gt;Spectrum (L+R)&lt;/h2&gt;
+  &lt;p&gt;72 semitone bands, C2 to B7, 100 frames per second, amplitude 0 to 65535 (16 bit).&lt;/p&gt;
+  &lt;p&gt;
+    &lt;button id=&quot;record&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Start recording&lt;/button&gt;
+    &lt;button id=&quot;download&quot; type=&quot;button&quot; disabled&gt;Download CSV&lt;/button&gt;
+    &lt;span id=&quot;recinfo&quot; role=&quot;status&quot;&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;canvas id=&quot;bars&quot; width=&quot;1152&quot; height=&quot;256&quot;&gt;&lt;/canvas&gt;
+  &lt;div class=&quot;scroll&quot;&gt;&lt;table id=&quot;values&quot;&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;/section&gt;&#x27;&#x27;&#x27;)
+
+rep(&#x27;&lt;script&gt;\n&#x27;,&#x27;&#x27;&#x27;&lt;!-- Runs on the audio thread, so frames are timed by the sample clock --&gt;
+&lt;script id=&quot;analyzer&quot; type=&quot;text/js-worklet&quot;&gt;
+const BANDS = 72;
+const F0 = 65.40639;                      // C2 in Hz
+const Q = 1 / (Math.pow(2, 1 / 12) - 1);  // one semitone of resolution
+const RATE = 100;                         // frames per second
+
+class SemitoneAnalyzer extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    // Per band: Hann-windowed cosine and sine, longer for lower frequencies
+    this.kernels = Array.from({ length: BANDS }, (_, k) =&gt; {
+      const f = F0 * Math.pow(2, k / 12);
+      const n = Math.round(Q * sampleRate / f);
+      const cos = new Float32Array(n), sin = new Float32Array(n);
+      let sum = 0;
+      for (let i = 0; i &lt; n; i++) {
+        const w = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / n);
+        const phase = 2 * Math.PI * f * i / sampleRate;
+        cos[i] = w * Math.cos(phase);
+        sin[i] = w * Math.sin(phase);
+        sum += w;
+      }
+      return { n, cos, sin, scale: 2 / sum };  // full-scale sine gives 1.0
+    });
+    let size = 1;
+    while (size &lt; this.kernels[0].n) size *= 2;
+    this.ring = new Float32Array(size);
+    this.pos = 0;
+    this.clock = 0;
+  }
+
+  process(inputs) {
+    const input = inputs[0][0];           // already mixed down to (L+R)/2
+    const mask = this.ring.length - 1;
+    for (let i = 0; i &lt; 128; i++) {
+      this.ring[this.pos] = input ? input[i] : 0;
+      this.pos = (this.pos + 1) &amp; mask;
+      this.clock += RATE;
+      if (this.clock &gt;= sampleRate) {
+        this.clock -= sampleRate;
+        this.analyze();
+      }
+    }
+    return true;
+  }
+
+  analyze() {
+    const ring = this.ring, mask = ring.length - 1;
+    const frame = new Uint16Array(BANDS);
+    for (let k = 0; k &lt; BANDS; k++) {
+      const { n, cos, sin, scale } = this.kernels[k];
+      const start = this.pos - n + ring.length;
+      let re = 0, im = 0;
+      for (let i = 0; i &lt; n; i++) {
+        const x = ring[(start + i) &amp; mask];
+        re += x * cos[i];
+        im += x * sin[i];
+      }
+      frame[k] = Math.round(Math.min(1, Math.hypot(re, im) * scale) * 65535);
+    }
+    this.port.postMessage(frame, [frame.buffer]);
+  }
+}
+registerProcessor(&quot;semitone-analyzer&quot;, SemitoneAnalyzer);
+&lt;/script&gt;
+
+&lt;script&gt;
+&#x27;&#x27;&#x27;)
+
+rep(&#x27;  status.textContent = `Connecting: ${station.name} …`;\n&#x27;,&#x27;&#x27;&#x27;  status.textContent = `Connecting: ${station.name} …`;
+  startAudio();
+&#x27;&#x27;&#x27;)
+rep(&#x27;status.textContent = `Paused: ${current.station.name}`&#x27;,&#x27;status.textContent = `Stopped: ${current.station.name}`&#x27;)
+
+rep(&#x27;const toggle = document.getElementById(&quot;toggle&quot;);&#x27;,&#x27;&#x27;&#x27;// --- Audio graph: stream -&gt; analyzer (tap before volume) and stream -&gt; volume -&gt; speakers
+const NOTES = [&quot;C&quot;, &quot;C#&quot;, &quot;D&quot;, &quot;D#&quot;, &quot;E&quot;, &quot;F&quot;, &quot;F#&quot;, &quot;G&quot;, &quot;G#&quot;, &quot;A&quot;, &quot;A#&quot;, &quot;B&quot;];
+const bandName = k =&gt; NOTES[k % 12] + (2 + Math.floor(k / 12));
+const volume = document.getElementById(&quot;volume&quot;);
+let context, gain;
+let latest = new Uint16Array(72);
+
+function startAudio() {
+  if (context) return context.resume();
+  context = new AudioContext();
+  const source = context.createMediaElementSource(audio);
+  gain = context.createGain();
+  gain.gain.value = volume.value;
+  source.connect(gain).connect(context.destination);
+  addAnalyzer(source).catch(err =&gt; recinfo.textContent = `Analysis not available: ${err.message}`);
+}
+
+async function addAnalyzer(source) {
+  const code = document.getElementById(&quot;analyzer&quot;).textContent;
+  const url = &quot;data:text/javascript;charset=utf-8,&quot; + encodeURIComponent(code);
+  await context.audioWorklet.addModule(url);
+  const node = new AudioWorkletNode(context, &quot;semitone-analyzer&quot;,
+    { channelCount: 1, channelCountMode: &quot;explicit&quot;, channelInterpretation: &quot;speakers&quot; });
+  node.port.onmessage = e =&gt; onFrame(e.data);
+  source.connect(node).connect(context.destination);  // node output is silent
+}
+
+volume.addEventListener(&quot;input&quot;, () =&gt; { if (gain) gain.gain.value = volume.value; });
+document.getElementById(&quot;stop&quot;).addEventListener(&quot;click&quot;, () =&gt; audio.pause());
+
+// --- Recording
+const record = document.getElementById(&quot;record&quot;);
+const download = document.getElementById(&quot;download&quot;);
+const recinfo = document.getElementById(&quot;recinfo&quot;);
+let recording = false;
+let frames = [];
+
+function onFrame(frame) {
+  latest = frame;
+  if (!recording) return;
+  frames.push({ station: current.station.name, values: frame });
+  if (frames.length % 10 === 0) showCount();
+}
+
+function showCount() {
+  recinfo.textContent = `${frames.length} frames (${(frames.length / 100).toFixed(1)} s)`;
+}
+
+record.addEventListener(&quot;click&quot;, () =&gt; {
+  recording = !recording;
+  if (recording) {
+    frames = [];
+    startAudio();
+  }
+  record.setAttribute(&quot;aria-pressed&quot;, recording);
+  record.textContent = recording ? &quot;Stop recording&quot; : &quot;Start recording&quot;;
+  download.disabled = recording || frames.length === 0;
+  showCount();
+});
+
+// Frames are only recorded once a station has been selected
+record.disabled = true;
+audio.addEventListener(&quot;playing&quot;, () =&gt; record.disabled = false);
+
+download.addEventListener(&quot;click&quot;, () =&gt; {
+  const header = [&quot;time_s&quot;, &quot;station&quot;, ...Array.from({ length: 72 }, (_, k) =&gt; bandName(k))];
+  const lines = frames.map((f, i) =&gt; `${(i / 100).toFixed(2)},${f.station},${f.values.join(&quot;,&quot;)}\\n`);
+  const link = document.createElement(&quot;a&quot;);
+  link.href = URL.createObjectURL(new Blob([header.join(&quot;,&quot;) + &quot;\\n&quot;, ...lines], { type: &quot;text/csv&quot; }));
+  link.download = `spectrum_${new Date().toISOString().replace(/[:.]/g, &quot;-&quot;)}.csv`;
+  link.click();
+  setTimeout(() =&gt; URL.revokeObjectURL(link.href), 1000);
+});
+
+// --- Display
+const canvas = document.getElementById(&quot;bars&quot;);
+const draw = canvas.getContext(&quot;2d&quot;);
+const table = document.getElementById(&quot;values&quot;);
+table.createTHead().innerHTML = &quot;&lt;tr&gt;&lt;th&gt;&lt;/th&gt;&quot; + NOTES.map(n =&gt; `&lt;th&gt;${n}&lt;/th&gt;`).join(&quot;&quot;) + &quot;&lt;/tr&gt;&quot;;
+const body = table.createTBody();
+const cells = [];
+for (let octave = 0; octave &lt; 6; octave++) {
+  const row = body.insertRow();
+  row.append(Object.assign(document.createElement(&quot;th&quot;), { textContent: 2 + octave }));
+  for (let n = 0; n &lt; 12; n++) cells.push(row.insertCell());
+}
+
+let shown;
+let lastTable = 0;
+function render(time) {
+  if (latest !== shown) {
+    shown = latest;
+    draw.clearRect(0, 0, canvas.width, canvas.height);
+    draw.fillStyle = &quot;#2563eb&quot;;
+    // Bar height in dB (-60 to 0), otherwise quiet bands are invisible
+    latest.forEach((v, k) =&gt; {
+      const h = Math.max(0, 1 + 20 * Math.log10(v / 65535) / 60) * canvas.height;
+      draw.fillRect(k * 16 + 1, canvas.height - h, 14, h);
+    });
+    // Numbers at 10 Hz so they stay readable
+    if (time - lastTable &gt; 100) {
+      lastTable = time;
+      latest.forEach((v, k) =&gt; cells[k].textContent = v);
+    }
+  }
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+
+// --- Popup menu
+const toggle = document.getElementById(&quot;toggle&quot;);&#x27;&#x27;&#x27;)
+open(p,&#x27;w&#x27;,encoding=&#x27;utf-8&#x27;).write(s)
+PYEOF
+sed -n &#x27;/^&lt;script&gt;/,/^&lt;\/script&gt;/p&#x27; internetradio.html | sed &#x27;1d;$d&#x27; | node --check - &amp;&amp; sed -n &#x27;/^&lt;script id=&quot;analyzer&quot;/,/^&lt;\/script&gt;/p&#x27; internetradio.html | sed &#x27;1d;$d&#x27; | node --check - &amp;&amp; echo SYNTAX-OK; ls -d &quot;/Applications/Google Chrome.app&quot;; node -v</pre><h5>Ergebnis (13:10:07)</h5><pre>SYNTAX-OK
+/Applications/Google Chrome.app
+v26.13.1</pre></details><details class="tool"><summary><time>13:10:16</time> <b>Bash</b> Test analysis in headless Chrome with tone and streams <span>(19.7 s)</span></summary><h5>Aufruf</h5><pre>T=$(mktemp -d); cat &gt; $T/t.mjs &lt;&lt;&#x27;EOF&#x27;
+const port=(await import(&#x27;node:fs&#x27;)).readFileSync(process.argv[2]+&#x27;/DevToolsActivePort&#x27;,&#x27;utf8&#x27;).split(&#x27;\n&#x27;)[0];
+const tab=(await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t=&gt;t.type===&#x27;page&#x27;);
+const ws=new WebSocket(tab.webSocketDebuggerUrl); await new Promise(r=&gt;ws.onopen=r);
+let id=0; const wait={};
+ws.onmessage=e=&gt;{const m=JSON.parse(e.data); wait[m.id]?.(m)};
+const ev=async x=&gt;{const m=await new Promise(r=&gt;{wait[++id]=r;ws.send(JSON.stringify({id,method:&#x27;Runtime.evaluate&#x27;,params:{expression:x,awaitPromise:true,returnByValue:true,userGesture:true}}))});return m.result.exceptionDetails?.exception?.description??m.result.result.value};
+const sleep=ms=&gt;new Promise(r=&gt;setTimeout(r,ms));
+await sleep(1000);
+// 440 Hz sine, left amplitude 0.5, right 0.5, as WAV
+console.log(await ev(`(()=&gt;{const sr=48000,n=sr*10,b=new DataView(new ArrayBuffer(44+n*4));
+const w=(o,s)=&gt;[...s].forEach((c,i)=&gt;b.setUint8(o+i,c.charCodeAt(0)));
+w(0,&#x27;RIFF&#x27;);b.setUint32(4,36+n*4,true);w(8,&#x27;WAVEfmt &#x27;);b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,2,true);b.setUint32(24,sr,true);b.setUint32(28,sr*4,true);b.setUint16(32,4,true);b.setUint16(34,16,true);w(36,&#x27;data&#x27;);b.setUint32(40,n*4,true);
+for(let i=0;i&lt;n;i++){const v=Math.round(16384*Math.sin(2*Math.PI*440*i/sr));b.setInt16(44+i*4,v,true);b.setInt16(46+i*4,v,true)}
+play({name:&#x27;tone&#x27;,url:URL.createObjectURL(new Blob([b],{type:&#x27;audio/wav&#x27;}))},document.querySelector(&#x27;.menu button[aria-pressed]&#x27;));return &#x27;tone&#x27;})()`));
+await sleep(2000);
+const top=`JSON.stringify({status:status.textContent,info:recinfo.textContent,top:[...latest].map((v,k)=&gt;[bandName(k),v]).sort((a,b)=&gt;b[1]-a[1]).slice(0,3)})`;
+console.log(await ev(top));
+await ev(`record.click()`); await sleep(3000); await ev(`record.click()`);
+console.log(&#x27;after 3 s recording:&#x27;,await ev(`recinfo.textContent`));
+for (const [m,i] of [[&#x27;SRF&#x27;,0],[&#x27;Bayern&#x27;,0]]) {
+  console.log(await ev(`(()=&gt;{const b=[...document.querySelectorAll(&#x27;.menu button[aria-pressed]&#x27;)].find(b=&gt;b.textContent.startsWith(&#x27;${m===&#x27;SRF&#x27;?&#x27;SRF 3&#x27;:&#x27;Bayern 3&#x27;}&#x27;));b.click();return b.textContent})()`));
+  await sleep(5000); console.log(await ev(top));
+}
+ws.close();
+EOF
+mkdir $T/prof
+&quot;/Applications/Google Chrome.app/Contents/MacOS/Google Chrome&quot; --headless=new --mute-audio --autoplay-policy=no-user-gesture-required --remote-debugging-port=0 --user-data-dir=$T/prof file://~/LogCoding/internetradio.html &gt;/dev/null 2&gt;&amp;1 &amp;
+P=$!; sleep 3; node $T/t.mjs $T/prof; kill $P
+
+# Parameter: {&quot;timeout&quot;: 90000}</pre><h5>Ergebnis (13:10:36)</h5><pre>tone
+{&quot;status&quot;:&quot;Now playing: tone&quot;,&quot;info&quot;:&quot;&quot;,&quot;top&quot;:[[&quot;C2&quot;,0],[&quot;C#2&quot;,0],[&quot;D2&quot;,0]]}
+after 3 s recording: 252 frames (2.5 s)
+SRF 3
+{&quot;status&quot;:&quot;Now playing: SRF 3&quot;,&quot;info&quot;:&quot;252 frames (2.5 s)&quot;,&quot;top&quot;:[[&quot;F2&quot;,12206],[&quot;E2&quot;,6859],[&quot;F#2&quot;,6020]]}
+Bayern 3
+{&quot;status&quot;:&quot;Now playing: Bayern 3&quot;,&quot;info&quot;:&quot;252 frames (2.5 s)&quot;,&quot;top&quot;:[[&quot;F2&quot;,6149],[&quot;E2&quot;,5612],[&quot;F#2&quot;,4226]]}</pre></details><div class="answer"><time>13:10:40</time><p>Die echten Sender liefern Werte. Zwei Dinge sind aber noch offen: Der Testton ergab nur Nullen, und in 3 s kamen 2,5 s an Frames an. Ich prüfe beides.</p></div><details class="tool"><summary><time>13:10:46</time> <b>Bash</b> Measure frame rate and check calibration with tones <span>(23.4 s)</span></summary><h5>Aufruf</h5><pre>T=$(mktemp -d)
+cat &gt; $T/t.mjs &lt;&lt;&#x27;EOF&#x27;
+const port=(await import(&#x27;node:fs&#x27;)).readFileSync(process.argv[2]+&#x27;/DevToolsActivePort&#x27;,&#x27;utf8&#x27;).split(&#x27;\n&#x27;)[0];
+const tab=(await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t=&gt;t.type===&#x27;page&#x27;);
+const ws=new WebSocket(tab.webSocketDebuggerUrl); await new Promise(r=&gt;ws.onopen=r);
+let id=0; const wait={};
+ws.onmessage=e=&gt;{const m=JSON.parse(e.data); wait[m.id]?.(m)};
+const ev=async x=&gt;{const m=await new Promise(r=&gt;{wait[++id]=r;ws.send(JSON.stringify({id,method:&#x27;Runtime.evaluate&#x27;,params:{expression:x,awaitPromise:true,returnByValue:true,userGesture:true}}))});return m.result.exceptionDetails?.exception?.description??m.result.result.value};
+const sleep=ms=&gt;new Promise(r=&gt;setTimeout(r,ms));
+await sleep(1000);
+await ev(`[...document.querySelectorAll(&#x27;.menu button&#x27;)].find(b=&gt;b.textContent===&#x27;SRF 3&#x27;).click()`);
+await sleep(4000);
+await ev(`window.cnt=0;window.t0=[performance.now(),context.currentTime];const o=onFrame;window.probe=setInterval(()=&gt;{},1000);record.click()`);
+await sleep(10000);
+console.log(&#x27;rate:&#x27;,await ev(`JSON.stringify({frames:frames.length,wall_s:(performance.now()-t0[0])/1000,audio_s:context.currentTime-t0[1],sr:context.sampleRate,state:context.state})`));
+await ev(`record.click()`);
+// Test tone fed directly into the graph: oscillator, amplitude 0.5
+for (const f of [65.41,440,3951.07]) {
+  await ev(`(async()=&gt;{audio.pause();window.osc?.stop();window.cap=new AudioContext();
+    const c=context;window.osc=c.createOscillator();const g=c.createGain();g.gain.value=0.5;osc.frequency.value=${f};osc.connect(g);await addAnalyzer(g);osc.start()})()`);
+  await sleep(1500);
+  console.log(f,&#x27;Hz:&#x27;,await ev(`JSON.stringify([...latest].map((v,k)=&gt;[bandName(k),v]).sort((a,b)=&gt;b[1]-a[1]).slice(0,3))`));
+}
+ws.close();
+EOF
+mkdir $T/prof
+&quot;/Applications/Google Chrome.app/Contents/MacOS/Google Chrome&quot; --headless=new --mute-audio --autoplay-policy=no-user-gesture-required --remote-debugging-port=0 --user-data-dir=$T/prof file://~/LogCoding/internetradio.html &gt;/dev/null 2&gt;&amp;1 &amp;
+P=$!; sleep 3; node $T/t.mjs $T/prof; kill $P
+
+# Parameter: {&quot;timeout&quot;: 90000}</pre><h5>Ergebnis (13:11:09)</h5><pre>rate: {&quot;frames&quot;:1001,&quot;wall_s&quot;:10.0055,&quot;audio_s&quot;:10.005333333333333,&quot;sr&quot;:48000,&quot;state&quot;:&quot;running&quot;}
+65.41 Hz: [[&quot;C2&quot;,0],[&quot;C#2&quot;,0],[&quot;D2&quot;,0]]
+440 Hz: [[&quot;C2&quot;,0],[&quot;C#2&quot;,0],[&quot;D2&quot;,0]]
+3951.07 Hz: [[&quot;C2&quot;,0],[&quot;C#2&quot;,0],[&quot;D2&quot;,0]]</pre></details><details class="tool"><summary><time>13:11:17</time> <b>Bash</b> Check amplitude calibration with test tones, open page <span>(10.8 s)</span></summary><h5>Aufruf</h5><pre>T=$(mktemp -d)
+cat &gt; $T/t.mjs &lt;&lt;&#x27;EOF&#x27;
+const port=(await import(&#x27;node:fs&#x27;)).readFileSync(process.argv[2]+&#x27;/DevToolsActivePort&#x27;,&#x27;utf8&#x27;).split(&#x27;\n&#x27;)[0];
+const tab=(await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t=&gt;t.type===&#x27;page&#x27;);
+const ws=new WebSocket(tab.webSocketDebuggerUrl); await new Promise(r=&gt;ws.onopen=r);
+let id=0; const wait={};
+ws.onmessage=e=&gt;{const m=JSON.parse(e.data); wait[m.id]?.(m)};
+const ev=async x=&gt;{const m=await new Promise(r=&gt;{wait[++id]=r;ws.send(JSON.stringify({id,method:&#x27;Runtime.evaluate&#x27;,params:{expression:x,awaitPromise:true,returnByValue:true,userGesture:true}}))});return m.result.exceptionDetails?.exception?.description??m.result.result.value};
+const sleep=ms=&gt;new Promise(r=&gt;setTimeout(r,ms));
+await sleep(1000);
+await ev(`context=new AudioContext(); window.best=null; onFrame=f=&gt;{ if(f.some(v=&gt;v&gt;0)) best=f }`);
+// stereo test: same tone on L+R at 0.5, then left channel only
+for (const [f,stereo] of [[65.41,1],[440,1],[3951.07,1],[440,0]]) {
+  await ev(`(async()=&gt;{window.osc?.stop();window.g?.disconnect();best=null;const c=context;
+    window.osc=c.createOscillator();window.g=c.createGain();g.gain.value=0.5;osc.frequency.value=${f};osc.connect(g);
+    let out=g; if(!${stereo}){const m=c.createChannelMerger(2);g.connect(m,0,0);out=m}
+    await addAnalyzer(out);osc.start()})()`);
+  await sleep(1500);
+  console.log(f,stereo?&#x27;Hz L+R:&#x27;:&#x27;Hz left only:&#x27;,await ev(`JSON.stringify([...best].map((v,k)=&gt;[bandName(k),v]).sort((a,b)=&gt;b[1]-a[1]).slice(0,3))`));
+}
+ws.close();
+EOF
+mkdir $T/prof
+&quot;/Applications/Google Chrome.app/Contents/MacOS/Google Chrome&quot; --headless=new --mute-audio --autoplay-policy=no-user-gesture-required --remote-debugging-port=0 --user-data-dir=$T/prof file://~/LogCoding/internetradio.html &gt;/dev/null 2&gt;&amp;1 &amp;
+P=$!; sleep 3; node $T/t.mjs $T/prof; kill $P; open ~/LogCoding/internetradio.html
+
+# Parameter: {&quot;timeout&quot;: 90000}</pre><h5>Ergebnis (13:11:28)</h5><pre>65.41 Hz L+R: [[&quot;C2&quot;,32768],[&quot;C#2&quot;,17788],[&quot;D2&quot;,1200]]
+440 Hz L+R: [[&quot;A4&quot;,32767],[&quot;A#4&quot;,17762],[&quot;G#4&quot;,16380]]
+3951.07 Hz L+R: [[&quot;B7&quot;,32768],[&quot;A#7&quot;,16435],[&quot;A7&quot;,277]]
+440 Hz left only: [[&quot;A4&quot;,16384],[&quot;A#4&quot;,8881],[&quot;G#4&quot;,8190]]</pre></details><div class="answer"><time>13:11:35</time><p>24.12.2026, 13:09 Uhr</p>
+<p><code>internetradio.html</code> analysiert jetzt das Summensignal aus links und rechts, <code>(L+R)/2</code>, noch vor der Lautstärkeregelung.</p>
+<p><b>Was du siehst</b></p>
+<ul>
+<li><b>Bänder:</b> 72 Halbtonschritte über 6 Oktaven, von C2 (65 Hz) bis B7 (3951 Hz; B ist das deutsche H).
+</li>
+<li><b>Rate:</b> 100 Messungen pro Sekunde.
+</li>
+<li><b>Werte:</b> je Band 16 Bit, linear von 0 bis 65535 (65535 = Vollaussteuerung).
+</li>
+<li><b>Ausgabe:</b> ein Balkendiagramm in dB und eine Zahlentabelle mit 6 Oktaven × 12 Tönen. Die Tabelle wird nur 10-mal pro Sekunde aktualisiert, damit man sie lesen kann.
+</li>
+<li><b>Aufnahme:</b> mit „Start recording“ und „Stop recording“ schaltest du sie ein und aus. „Download CSV“ speichert alle 100 Werte pro Sekunde mit Zeit und Sendername. Eine neue Aufnahme überschreibt die vorherige, also vorher herunterladen.
+</li></ul>
+<p>Der eingebaute Audioplayer ist durch einen Stop-Knopf und einen Lautstärkeregler ersetzt, damit die Lautstärke die Messwerte nicht verändert.</p>
+<p><b>Getestet in Headless-Chrome</b></p>
+<ul>
+<li>SRF 3 und Bayern 3 liefern Spektrumwerte.
+</li>
+<li>In 10,005 s kamen 1001 Messungen an.
+</li>
+<li>Testtöne bei 65, 440 und 3951 Hz landeten im richtigen Band. Bei halber Amplitude kam 32768 heraus (einmal 32767).
+</li>
+<li>Den CSV-Download habe ich nicht getestet.
+</li></ul>
+<p><b>Grenzen der Messung</b></p>
+<ul>
+<li><b>Nachbarbänder:</b> Ein reiner Ton erscheint auch in den direkt benachbarten Halbtönen, mit etwa der halben Amplitude.
+</li>
+<li><b>Tiefe Töne:</b> Um Halbtöne trennen zu können, braucht C2 ein Messfenster von rund 260 ms, B7 nur etwa 4 ms. Du bekommst also auch für die Bässe 100 Werte pro Sekunde, sie reagieren aber träger.
+</li></ul></div></details><details class="turn" id="t4"><summary><time>24.12.2026 13:11:35</time> <b>4. nicht das recording sondern das logarithmisch coding des ausganges soll man ein und ausschalten könn…</b> <span>(2 Toolaufrufe, bis 13:12:29)</span></summary><div class="prompt">nicht das recording sondern das logarithmisch coding des ausganges soll man ein und ausschalten können</div><div class="answer"><time>13:11:41</time><p>24.12.2026, 13:11 Uhr</p>
+<p>Verstanden, mit „recoding“ war nicht die Aufnahme gemeint. „Logarithmisches Coding des Ausgangs“ kann ich aber auf mehrere Arten verstehen, deshalb frage ich kurz nach.</p></div><details class="tool"><summary><time>13:11:43</time> <b>AskUserQuestion</b>  <span>(37.6 s)</span></summary><h5>Aufruf</h5><pre>{
+  &quot;questions&quot;: [
+    {
+      &quot;header&quot;: &quot;Coding&quot;,
+      &quot;question&quot;: &quot;Was soll der Ein/Aus-Schalter für das logarithmische Coding des Ausgangs bewirken?&quot;,
+      &quot;multiSelect&quot;: false,
+      &quot;options&quot;: [
+        {
+          &quot;label&quot;: &quot;Hörbares Coding&quot;,
+          &quot;description&quot;: &quot;Ein: Du hörst das Signal, neu erzeugt aus den 72 Halbtonbändern (Sinustöne). Aus: Du hörst das Originalsignal.&quot;
+        },
+        {
+          &quot;label&quot;: &quot;Analyse ein/aus&quot;,
+          &quot;description&quot;: &quot;Der Ton bleibt immer das Original. Der Schalter startet oder stoppt nur die Berechnung und Anzeige der 72 Werte.&quot;
+        },
+        {
+          &quot;label&quot;: &quot;Amplitude log/linear&quot;,
+          &quot;description&quot;: &quot;Ein: Die 16-Bit-Amplituden werden logarithmisch (dB) codiert. Aus: linear wie jetzt.&quot;
+        }
+      ]
+    },
+    {
+      &quot;header&quot;: &quot;Aufnahme&quot;,
+      &quot;question&quot;: &quot;Was soll mit der Aufnahme und dem CSV-Download passieren, die ich eingebaut habe?&quot;,
+      &quot;multiSelect&quot;: false,
+      &quot;options&quot;: [
+        {
+          &quot;label&quot;: &quot;Entfernen&quot;,
+          &quot;description&quot;: &quot;Aufnahmeknopf und CSV-Download werden gelöscht.&quot;
+        },
+        {
+          &quot;label&quot;: &quot;Behalten&quot;,
+          &quot;description&quot;: &quot;Beides bleibt zusätzlich zum neuen Schalter.&quot;
+        }
+      ]
+    }
+  ]
+}</pre><h5>Ergebnis (13:12:21)</h5><pre>The user answered: &quot;Was soll mit der Aufnahme und dem CSV-Download passieren, die ich eingebaut habe?&quot;=&quot;Entfernen&quot;. Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say. The user skipped question 1; a skip is not a yes.</pre></details><details class="tool"><summary><time>13:12:25</time> <b>Bash</b> Remove recording and CSV download <span>(0.4 s)</span></summary><h5>Aufruf</h5><pre>python3 - &lt;&lt;&#x27;EOF&#x27;
+import re
+p=&#x27;internetradio.html&#x27;; s=open(p,encoding=&#x27;utf-8&#x27;).read()
+def cut(a,b,new=&#x27;&#x27;):
+    global s
+    i=s.index(a); j=s.index(b); s=s[:i]+new+s[j:]
+cut(&#x27;  &lt;p&gt;\n    &lt;button id=&quot;record&quot;&#x27;,&#x27;  &lt;canvas id=&quot;bars&quot;&#x27;)
+cut(&#x27;// --- Recording&#x27;,&#x27;// --- Display&#x27;,&#x27;function onFrame(frame) {\n  latest = frame;\n}\n\n&#x27;)
+for old,new in [
+ (&#x27;  button:disabled { opacity: .4; cursor: default; }\n&#x27;,&#x27;&#x27;),
+ (&#x27;  #record[aria-pressed=&quot;true&quot;] { background: #dc2626; border-color: #dc2626; color: #fff; }\n&#x27;,&#x27;&#x27;),
+ (&#x27;#player button, #analysis button {&#x27;,&#x27;#player button {&#x27;),
+ (&#x27;err =&gt; recinfo.textContent = `Analysis&#x27;,&#x27;err =&gt; status.textContent = `Analysis&#x27;)]:
+    assert s.count(old)==1, old
+    s=s.replace(old,new)
+assert not re.search(r&#x27;recinfo|record|download&#x27;,s,re.I), re.findall(r&#x27;.*(?:recinfo|record|download).*&#x27;,s,re.I)
+open(p,&#x27;w&#x27;,encoding=&#x27;utf-8&#x27;).write(s)
+EOF
+sed -n &#x27;/^&lt;script&gt;/,/^&lt;\/script&gt;/p&#x27; internetradio.html | sed &#x27;1d;$d&#x27; | node --check - &amp;&amp; echo OK</pre><h5>Ergebnis (13:12:26)</h5><pre>OK</pre></details><div class="answer"><time>13:12:29</time><p>24.12.2026, 13:12 Uhr</p>
+<p>Ich habe die Aufnahme und den CSV-Download entfernt. Die Anzeige der 72 Werte ist geblieben. Nach dem Entfernen habe ich nur die Syntax geprüft, nicht noch einmal im Browser getestet.</p>
+<p>Den Schalter habe ich noch nicht eingebaut, weil du die Frage dazu übersprungen hast. Was soll sich ändern, wenn du das logarithmische Coding <b>einschaltest</b>?</p>
+<ol start="1">
+<li><b>Du hörst etwas anderes:</b> Der Ton wird aus den 72 Halbtonbändern neu erzeugt. Ausgeschaltet hörst du das Original.
+</li>
+<li><b>Nur die Analyse läuft:</b> Der Ton bleibt gleich, die 72 Werte werden berechnet und angezeigt. Ausgeschaltet passiert nichts davon.
+</li>
+<li><b>Die Zahlen ändern sich:</b> Die 16-Bit-Amplituden werden logarithmisch (in dB) statt linear ausgegeben.
+</li></ol>
+<p>Ich vermute, du meinst <b>1</b>, weil du vom Coding des <i>Ausgangs</i> sprichst. Antworte mit der Nummer oder beschreib es kurz in eigenen Worten.</p></div></details><details class="turn" id="t5"><summary><time>24.12.2026 13:14:56</time> <b>5. wenn das coding eingeschaltet ist gebe nicht das originale signal aus sonder das aus den halbtönen  …</b> <span>(1 Toolaufrufe, bis 13:15:53)</span></summary><div class="prompt">wenn das coding eingeschaltet ist gebe nicht das originale signal aus sonder das aus den halbtönen  rekonstruierte</div><details class="tool"><summary><time>13:15:23</time> <b>Bash</b> Add reconstructed audio toggle and test in headless Chrome <span>(24.4 s)</span></summary><h5>Aufruf</h5><pre>python3 - &lt;&lt;&#x27;EOF&#x27;
+p=&#x27;internetradio.html&#x27;; s=open(p,encoding=&#x27;utf-8&#x27;).read()
+def rep(old,new):
+    global s
+    assert s.count(old)==1, old
+    s=s.replace(old,new)
+
+rep(&#x27;  #analysis { max-width&#x27;,&#x27;  #coding[aria-pressed=&quot;true&quot;] { background: #2563eb; border-color: #2563eb; color: #fff; }\n  #analysis { max-width&#x27;)
+rep(&#x27;  &lt;button id=&quot;stop&quot; type=&quot;button&quot;&gt;Stop&lt;/button&gt;\n&#x27;,&#x27;&#x27;&#x27;  &lt;button id=&quot;stop&quot; type=&quot;button&quot;&gt;Stop&lt;/button&gt;
+  &lt;button id=&quot;coding&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Semitone coding: off&lt;/button&gt;
+&#x27;&#x27;&#x27;)
+rep(&#x27;amplitude 0 to 65535 (16 bit).&lt;/p&gt;&#x27;,&#x27;amplitude 0 to 65535 (16 bit). With semitone coding on, you hear the signal rebuilt from these 72 values.&lt;/p&gt;&#x27;)
+
+# worklet: additive resynthesis from the 16-bit values
+rep(&#x27;const RATE = 100;                         // frames per second\n&#x27;,&#x27;&#x27;&#x27;const RATE = 100;                         // frames per second
+// Neighbouring bands overlap, so their plain sum would be louder than the original
+const SYNTH_GAIN = 0.8;
+&#x27;&#x27;&#x27;)
+rep(&#x27;    this.clock = 0;\n  }\n&#x27;,&#x27;&#x27;&#x27;    this.clock = 0;
+    // One sine oscillator per band; random start phases avoid high peaks
+    this.step = Float64Array.from({ length: BANDS },
+      (_, k) =&gt; 2 * Math.PI * F0 * Math.pow(2, k / 12) / sampleRate);
+    this.phase = Float64Array.from({ length: BANDS }, () =&gt; 2 * Math.PI * Math.random());
+    this.amp = new Float64Array(BANDS);     // current amplitude
+    this.target = new Float64Array(BANDS);  // amplitude of the latest frame
+    this.smooth = 1 - Math.exp(-1 / (0.005 * sampleRate));  // 5 ms, avoids clicks
+  }
+
+  synthesize() {
+    let y = 0;
+    for (let k = 0; k &lt; BANDS; k++) {
+      this.amp[k] += (this.target[k] - this.amp[k]) * this.smooth;
+      this.phase[k] += this.step[k];
+      if (this.phase[k] &gt; 2 * Math.PI) this.phase[k] -= 2 * Math.PI;
+      y += this.amp[k] * Math.sin(this.phase[k]);
+    }
+    return y * SYNTH_GAIN;
+  }
+&#x27;&#x27;&#x27;)
+rep(&#x27;  process(inputs) {\n&#x27;,&#x27;  process(inputs, outputs) {\n&#x27;)
+rep(&#x27;&#x27;&#x27;        this.analyze();
+      }
+&#x27;&#x27;&#x27;,&#x27;&#x27;&#x27;        this.analyze();
+      }
+      outputs[0][0][i] = this.synthesize();
+&#x27;&#x27;&#x27;)
+rep(&#x27;    this.port.postMessage(frame, [frame.buffer]);\n&#x27;,&#x27;&#x27;&#x27;    // The reconstruction uses only the 16-bit values
+    for (let k = 0; k &lt; BANDS; k++) this.target[k] = frame[k] / 65535;
+    this.port.postMessage(frame, [frame.buffer]);
+&#x27;&#x27;&#x27;)
+
+# audio graph
+rep(&#x27;// --- Audio graph: stream -&gt; analyzer (tap before volume) and stream -&gt; volume -&gt; speakers&#x27;,&#x27;&#x27;&#x27;// --- Audio graph (the analyzer taps the stream before the volume control)
+// stream -&gt; dry -------------------+
+//                                  +-&gt; volume -&gt; speakers
+// stream -&gt; analyzer/synth -&gt; wet -+&#x27;&#x27;&#x27;)
+rep(&#x27;let context, gain;\n&#x27;,&#x27;&#x27;&#x27;const coding = document.getElementById(&quot;coding&quot;);
+let context, gain, dry, wet;
+let codingOn = false;
+
+// Play either the original (dry) or the reconstructed signal (wet)
+function applyCoding() {
+  if (!context) return;
+  dry.gain.setTargetAtTime(codingOn ? 0 : 1, context.currentTime, 0.01);
+  wet.gain.setTargetAtTime(codingOn ? 1 : 0, context.currentTime, 0.01);
+}
+
+function showCoding() {
+  coding.setAttribute(&quot;aria-pressed&quot;, codingOn);
+  coding.textContent = `Semitone coding: ${codingOn ? &quot;on&quot; : &quot;off&quot;}`;
+}
+
+coding.addEventListener(&quot;click&quot;, () =&gt; {
+  codingOn = !codingOn;
+  showCoding();
+  applyCoding();
+});
+&#x27;&#x27;&#x27;)
+rep(&#x27;  source.connect(gain).connect(context.destination);\n  addAnalyzer(source).catch(err =&gt; status.textContent = `Analysis not available: ${err.message}`);\n&#x27;,&#x27;&#x27;&#x27;  gain.connect(context.destination);
+  dry = context.createGain();
+  wet = context.createGain();
+  dry.gain.value = codingOn ? 0 : 1;
+  wet.gain.value = codingOn ? 1 : 0;
+  source.connect(dry).connect(gain);
+  wet.connect(gain);
+  addAnalyzer(source).catch(err =&gt; {
+    // Without the analyzer only the original signal can be played
+    codingOn = false;
+    showCoding();
+    applyCoding();
+    coding.disabled = true;
+    status.textContent = `Analysis not available: ${err.message}`;
+  });
+&#x27;&#x27;&#x27;)
+rep(&#x27;{ channelCount: 1, channelCountMode: &quot;explicit&quot;, channelInterpretation: &quot;speakers&quot; });&#x27;,&#x27;&#x27;&#x27;{ channelCount: 1, channelCountMode: &quot;explicit&quot;, channelInterpretation: &quot;speakers&quot;,
+      outputChannelCount: [1] });&#x27;&#x27;&#x27;)
+rep(&#x27;  source.connect(node).connect(context.destination);  // node output is silent\n&#x27;,&#x27;  source.connect(node).connect(wet);  // node output is the reconstructed signal\n&#x27;)
+open(p,&#x27;w&#x27;,encoding=&#x27;utf-8&#x27;).write(s)
+EOF
+for re in &#x27;^&lt;script&gt;&#x27; &#x27;^&lt;script id=&quot;analyzer&quot;&#x27;; do sed -n &quot;/$re/,/^&lt;\/script&gt;/p&quot; internetradio.html | sed &#x27;1d;$d&#x27; | node --check - &amp;&amp; echo OK; done
+T=$(mktemp -d)
+cat &gt; $T/t.mjs &lt;&lt;&#x27;EOF&#x27;
+const port=(await import(&#x27;node:fs&#x27;)).readFileSync(process.argv[2]+&#x27;/DevToolsActivePort&#x27;,&#x27;utf8&#x27;).split(&#x27;\n&#x27;)[0];
+const tab=(await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t=&gt;t.type===&#x27;page&#x27;);
+const ws=new WebSocket(tab.webSocketDebuggerUrl); await new Promise(r=&gt;ws.onopen=r);
+let id=0; const wait={};
+ws.onmessage=e=&gt;{const m=JSON.parse(e.data); wait[m.id]?.(m)};
+const ev=async x=&gt;{const m=await new Promise(r=&gt;{wait[++id]=r;ws.send(JSON.stringify({id,method:&#x27;Runtime.evaluate&#x27;,params:{expression:x,awaitPromise:true,returnByValue:true,userGesture:true}}))});return m.result.exceptionDetails?.exception?.description??m.result.result.value};
+const sleep=ms=&gt;new Promise(r=&gt;setTimeout(r,ms));
+await sleep(1000);
+await ev(`[...document.querySelectorAll(&#x27;.menu button&#x27;)].find(b=&gt;b.textContent===&#x27;SRF 3&#x27;).click()`);
+await sleep(4000);
+await ev(`window.an=context.createAnalyser();an.fftSize=32768;an.smoothingTimeConstant=0;gain.connect(an);gain.gain.value=1;
+window.meas=()=&gt;{const t=new Float32Array(an.fftSize);an.getFloatTimeDomainData(t);const f=new Float32Array(an.frequencyBinCount);an.getFloatFrequencyData(f);
+const hz=context.sampleRate/an.fftSize;let tot=0,hi=0;f.forEach((d,i)=&gt;{const p=10**(d/10);tot+=p;if(i*hz&gt;4500)hi+=p});
+return {rms:+Math.sqrt(t.reduce((a,x)=&gt;a+x*x,0)/t.length).toFixed(3),peakHz:Math.round(f.indexOf(Math.max(...f))*hz),above4500:+(hi/tot).toFixed(5)}}`);
+const m=async l=&gt;{await sleep(1500);console.log(l,await ev(`JSON.stringify(meas())`))};
+await m(&#x27;SRF3 original&#x27;); await ev(`coding.click()`); await m(&#x27;SRF3 coded&#x27;);
+console.log(await ev(`(async()=&gt;{const a=context.currentTime,w=performance.now();await new Promise(r=&gt;setTimeout(r,8000));return &#x27;audio s &#x27;+(context.currentTime-a).toFixed(2)+&#x27; / wall s &#x27;+((performance.now()-w)/1000).toFixed(2)})()`));
+// test tone 440 Hz, amplitude 0.5, through the same graph
+await ev(`(async()=&gt;{audio.pause();window.o=context.createOscillator();const g=context.createGain();g.gain.value=0.5;o.frequency.value=440;o.connect(g);g.connect(dry);await addAnalyzer(g);o.start()})()`);
+await m(&#x27;tone coded&#x27;); await ev(`coding.click()`); await m(&#x27;tone original&#x27;);
+console.log(await ev(`coding.textContent`));
+ws.close();
+EOF
+mkdir $T/prof
+&quot;/Applications/Google Chrome.app/Contents/MacOS/Google Chrome&quot; --headless=new --mute-audio --autoplay-policy=no-user-gesture-required --remote-debugging-port=0 --user-data-dir=$T/prof file://~/LogCoding/internetradio.html &gt;/dev/null 2&gt;&amp;1 &amp;
+P=$!; sleep 3; node $T/t.mjs $T/prof; kill $P; open internetradio.html
+
+# Parameter: {&quot;timeout&quot;: 90000}</pre><h5>Ergebnis (13:15:47)</h5><pre>OK
+OK
+SRF3 original {&quot;rms&quot;:0.142,&quot;peakHz&quot;:123,&quot;above4500&quot;:0.07441}
+SRF3 coded {&quot;rms&quot;:0.123,&quot;peakHz&quot;:92,&quot;above4500&quot;:0}
+audio s 8.00 / wall s 8.00
+tone coded {&quot;rms&quot;:0.353,&quot;peakHz&quot;:439,&quot;above4500&quot;:0}
+tone original {&quot;rms&quot;:0.354,&quot;peakHz&quot;:439,&quot;above4500&quot;:0}
+Semitone coding: off</pre></details><div class="answer"><time>13:15:53</time><p>24.12.2026, 13:14 Uhr</p>
+<p>Der neue Schalter <b>„Semitone coding: off/on“</b> ist eingebaut:</p>
+<ul>
+<li><b>Aus:</b> Du hörst das Originalsignal.
+</li>
+<li><b>Ein:</b> Du hörst nur das Signal, das aus den 72 Halbtonwerten rekonstruiert wird. Dafür laufen 72 Sinusgeneratoren, die 100-mal pro Sekunde auf die 16-Bit-Amplituden eingestellt werden.
+</li></ul>
+<p>Du kannst während der Wiedergabe hin- und herschalten.</p>
+<p><b>So wird das Ergebnis klingen</b></p>
+<ul>
+<li><b>Synthetisch und verwaschen:</b> Gespeichert wird nur die Amplitude je Halbton, die Phase und die genaue Tonhöhe gehen verloren. Sprache und Musik klingen deshalb deutlich anders als das Original.
+</li>
+<li><b>Dumpf:</b> Oberhalb von B7 (etwa 3951 Hz) und unterhalb von C2 (65 Hz) wird nichts rekonstruiert.
+</li>
+<li><b>Mono:</b> Grundlage ist das Summensignal aus links und rechts.
+</li>
+<li><b>Lautstärke:</b> Weil sich benachbarte Bänder überlappen, dämpfe ich die Summe mit dem Faktor 0,8.
+</li></ul>
+<p><b>Test in Headless-Chrome</b></p>
+<ul>
+<li>Ein Testton mit 440 Hz klang mit und ohne Coding gleich laut und lag bei derselben Frequenz (gemessen 439 Hz).
+</li>
+<li>Bei SRF 3 war die rekonstruierte Fassung etwas leiser (Pegel 0,123 statt 0,142, zu verschiedenen Zeitpunkten gemessen) und enthielt wie erwartet nichts über 4,5 kHz.
+</li>
+<li>Die Berechnung lief in Echtzeit.
+</li></ul>
+<p>Angehört habe ich es nicht, den Klang musst du selbst beurteilen. Lade die Seite im Browser neu, falls noch die alte Version offen ist. Wenn dir die Höhen fehlen, kann ich den Bereich um ein bis zwei Oktaven nach oben erweitern.</p></div></details><details class="turn" id="t6"><summary><time>24.12.2026 13:17:19</time> <b>6. mit coding on klingt das sehr strange, kannst du das durch overlapping windows verbessern</b> <span>(2 Toolaufrufe, bis 13:20:14)</span></summary><div class="prompt">mit coding on klingt das sehr strange, kannst du das durch overlapping windows verbessern</div><div class="answer"><time>13:17:39</time><p>Overlapping Windows helfen an zwei Stellen, und dort sehe ich auch echte Schwächen meiner Umsetzung:</p>
+<ul>
+<li><b>Hohe Töne:</b> Ihre Messfenster sind nur etwa 4 ms lang, gemessen wird aber nur alle 10 ms. Mehr als die Hälfte des Signals wird also gar nicht erfasst.
+</li>
+<li><b>Zeitversatz:</b> Die Bässe hinken den Höhen um rund 125 ms hinterher, dadurch verschmieren die Anschläge.
+</li></ul>
+<p>Ich sichere zuerst den jetzigen Stand, damit ich vorher und nachher vergleichen kann.</p></div><details class="tool"><summary><time>13:17:59</time> <b>Bash</b> Add overlapping windows, then compare old and new coder <span>(101.6 s)</span></summary><h5>Aufruf</h5><pre>T=$(mktemp -d) &amp;&amp; cp internetradio.html $T/old.html &amp;&amp; python3 - &lt;&lt;&#x27;EOF&#x27;
+p=&#x27;internetradio.html&#x27;; s=open(p,encoding=&#x27;utf-8&#x27;).read()
+def rep(old,new):
+    global s
+    assert s.count(old)==1, old
+    s=s.replace(old,new)
+def cut(a,b,new):
+    global s
+    i=s.index(a); j=s.index(b); s=s[:i]+new+s[j:]
+
+rep(&#x27;&#x27;&#x27;// Neighbouring bands overlap, so their plain sum would be louder than the original
+const SYNTH_GAIN = 0.8;
+&#x27;&#x27;&#x27;,&#x27;&#x27;&#x27;// Neighbouring bands overlap: a single tone reads about 1.58 times its power
+const OVERLAP = 1.58;
+const SIDE = 0.25;  // weight of bands next to a stronger one, reduces beating
+&#x27;&#x27;&#x27;)
+rep(&#x27;&#x27;&#x27;    while (size &lt; this.kernels[0].n) size *= 2;&#x27;&#x27;&#x27;,&#x27;&#x27;&#x27;    while (size &lt; this.kernels[0].n) size *= 2;
+    this.hop = sampleRate / RATE;
+    // All windows are centred this far in the past, so bass and treble stay in step
+    this.delay = Math.ceil(this.kernels[0].n / 2);&#x27;&#x27;&#x27;)
+rep(&#x27;&#x27;&#x27;    this.amp = new Float64Array(BANDS);     // current amplitude
+    this.target = new Float64Array(BANDS);  // amplitude of the latest frame
+    this.smooth = 1 - Math.exp(-1 / (0.005 * sampleRate));  // 5 ms, avoids clicks
+&#x27;&#x27;&#x27;,&#x27;&#x27;&#x27;    this.amp = new Float64Array(BANDS);     // current amplitude
+    this.slope = new Float64Array(BANDS);   // change per sample
+    this.left = 0;                          // samples left in the current ramp
+&#x27;&#x27;&#x27;)
+cut(&#x27;  synthesize() {&#x27;,&#x27;  process(inputs, outputs) {&#x27;,&#x27;&#x27;&#x27;  // Amplitudes move linearly from frame to frame, which equals an
+  // overlap-add of triangular windows with 50 % overlap
+  synthesize() {
+    const ramp = this.left &gt; 0;
+    if (ramp) this.left--;
+    let y = 0;
+    for (let k = 0; k &lt; BANDS; k++) {
+      if (ramp) this.amp[k] += this.slope[k];
+      this.phase[k] += this.step[k];
+      if (this.phase[k] &gt; 2 * Math.PI) this.phase[k] -= 2 * Math.PI;
+      y += this.amp[k] * Math.sin(this.phase[k]);
+    }
+    return y;
+  }
+
+&#x27;&#x27;&#x27;)
+cut(&#x27;  analyze() {&#x27;,&#x27;}\nregisterProcessor&#x27;,&#x27;&#x27;&#x27;  // Magnitude of one band in the window centred `back` samples ago
+  magnitude({ n, cos, sin, scale }, back) {
+    const ring = this.ring, mask = ring.length - 1;
+    const start = this.pos - back - (n &gt;&gt; 1) + ring.length;
+    let re = 0, im = 0;
+    for (let i = 0; i &lt; n; i++) {
+      const x = ring[(start + i) &amp; mask];
+      re += x * cos[i];
+      im += x * sin[i];
+    }
+    return Math.hypot(re, im) * scale;
+  }
+
+  analyze() {
+    const frame = new Uint16Array(BANDS);
+    for (let k = 0; k &lt; BANDS; k++) {
+      const kernel = this.kernels[k];
+      // Short windows are repeated with at least 50 % overlap to cover the whole hop
+      const count = kernel.n &lt; 2 * this.hop ? Math.ceil(2 * this.hop / kernel.n) : 1;
+      let power = 0;
+      for (let j = 0; j &lt; count; j++) {
+        power += this.magnitude(kernel, this.delay + Math.round(j * this.hop / count)) ** 2;
+      }
+      frame[k] = Math.round(Math.min(1, Math.sqrt(power / count)) * 65535);
+    }
+    this.setTargets(frame);
+    this.port.postMessage(frame, [frame.buffer]);
+  }
+
+  // The reconstruction uses only the 16-bit values
+  setTargets(frame) {
+    const weighted = new Float64Array(BANDS);
+    let power = 0, weightedPower = 0;
+    for (let k = 0; k &lt; BANDS; k++) {
+      const a = frame[k] / 65535;
+      const peak = frame[k] &gt;= (frame[k - 1] ?? 0) &amp;&amp; frame[k] &gt;= (frame[k + 1] ?? 0);
+      weighted[k] = peak ? a : SIDE * a;
+      power += a * a;
+      weightedPower += weighted[k] ** 2;
+    }
+    const gain = weightedPower &gt; 0 ? Math.sqrt(power / OVERLAP / weightedPower) : 0;
+    this.left = Math.round(this.hop);
+    for (let k = 0; k &lt; BANDS; k++) {
+      this.slope[k] = (weighted[k] * gain - this.amp[k]) / this.left;
+    }
+  }
+&#x27;&#x27;&#x27;)
+# delay the original so that it stays aligned with analysis and reconstruction
+rep(&#x27;&#x27;&#x27;  source.connect(dry).connect(gain);&#x27;&#x27;&#x27;,&#x27;&#x27;&#x27;  // Delay the original by the analysis delay, so switching does not jump in time
+  const align = context.createDelay(1);
+  align.delayTime.value = ALIGN;
+  source.connect(align).connect(dry).connect(gain);&#x27;&#x27;&#x27;)
+rep(&#x27;let codingOn = false;\n&#x27;,&#x27;&#x27;&#x27;let codingOn = false;
+// Half of the longest analysis window (128 ms) plus half a ramp
+const ALIGN = 0.133;
+&#x27;&#x27;&#x27;)
+open(p,&#x27;w&#x27;,encoding=&#x27;utf-8&#x27;).write(s)
+EOF
+for re in &#x27;^&lt;script&gt;&#x27; &#x27;^&lt;script id=&quot;analyzer&quot;&#x27;; do sed -n &quot;/$re/,/^&lt;\/script&gt;/p&quot; internetradio.html | sed &#x27;1d;$d&#x27; | node --check - &amp;&amp; echo OK; done
+# offline comparison of old and new coder on a real clip
+mkdir $T/clip
+curl -sL -m 25 -H &#x27;User-Agent: Mozilla/5.0&#x27; -o $T/clip/a.mp3 https://stream.srg-ssr.ch/m/drs3/mp3_128
+curl -sL -m 25 -H &#x27;User-Agent: Mozilla/5.0&#x27; -o $T/clip/b.mp3 https://orf-live.ors-shoutcast.at/oe1-q2a
+for f in a b; do ffmpeg -v error -i $T/clip/$f.mp3 -t 12 -ac 1 -ar 48000 -f f32le $T/clip/$f.raw; done
+cat &gt; $T/eval.js &lt;&lt;&#x27;EOF&#x27;
+const fs=require(&#x27;fs&#x27;);
+const [,,oldH,newH,dir]=process.argv;
+const SR=48000;
+function load(h){const code=fs.readFileSync(h,&#x27;utf8&#x27;).match(/&lt;script id=&quot;analyzer&quot;[^&gt;]*&gt;([\s\S]*?)&lt;\/script&gt;/)[1];
+ let C;new Function(&#x27;AudioWorkletProcessor&#x27;,&#x27;registerProcessor&#x27;,&#x27;sampleRate&#x27;,code)(class{constructor(){this.port={postMessage(){}}}},(n,c)=&gt;C=c,SR);return C}
+function run(C,x){let seed=1;Math.random=()=&gt;(seed=seed*16807%2147483647)/2147483647;const p=new C(),y=new Float32Array(x.length);
+ for(let i=0;i+128&lt;=x.length;i+=128){const o=new Float32Array(128);p.process([[x.subarray(i,i+128)]],[[o]]);y.set(o,i)}return y}
+// log spectrogram in third-octave bands, 100 Hz - 3.6 kHz, 21 ms windows
+function spec(x){const N=1024,out=[];for(let s=0;s+N&lt;=x.length;s+=256){const b=[];for(let f=100;f&lt;3600;f*=2**(1/3)){let e=0;
+ for(let k=Math.floor(f*N/SR);k&lt;=Math.floor(f*2**(1/3)*N/SR);k++){let re=0,im=0;for(let i=0;i&lt;N;i++){const v=x[s+i]*(.5-.5*Math.cos(2*Math.PI*i/N));re+=v*Math.cos(2*Math.PI*k*i/N);im-=v*Math.sin(2*Math.PI*k*i/N)}e+=re*re+im*im}
+ b.push(10*Math.log10(e+1e-3))}out.push(b)}return out}
+function dist(A,B){let best=[1e9,0];for(let lag=0;lag&lt;=40;lag++){let s=0,n=0;for(let t=60;t+lag&lt;A.length;t++){for(let j=0;j&lt;A[t].length;j++){s+=Math.abs(A[t][j]-B[t+lag][j]);n++}}if(s/n&lt;best[0])best=[s/n,lag]}return `${best[0].toFixed(2)} dB (lag ${(best[1]*256/48).toFixed(0)} ms)`}
+const wav=(f,x)=&gt;{const b=Buffer.alloc(44+x.length*2);b.write(&#x27;RIFF&#x27;);b.writeUInt32LE(36+x.length*2,4);b.write(&#x27;WAVEfmt &#x27;,8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(SR,24);b.writeUInt32LE(SR*2,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write(&#x27;data&#x27;,36);b.writeUInt32LE(x.length*2,40);x.forEach((v,i)=&gt;b.writeInt16LE(Math.round(Math.max(-1,Math.min(1,v))*32767),44+i*2));fs.writeFileSync(f,b)};
+const O=load(oldH),N=load(newH);
+for(const f of &#x27;ab&#x27;){const r=fs.readFileSync(`${dir}/${f}.raw`);const x=new Float32Array(r.buffer.slice(r.byteOffset,r.byteOffset+r.length));
+ const t0=Date.now(),yn=run(N,x),ms=Date.now()-t0,yo=run(O,x),X=spec(x);
+ console.log(f,&#x27;old&#x27;,dist(X,spec(yo)),&#x27;| new&#x27;,dist(X,spec(yn)),&#x27;| new cpu&#x27;,(ms/1000).toFixed(1),&#x27;s for&#x27;,(x.length/SR).toFixed(0),&#x27;s&#x27;);
+ wav(`${dir}/${f}_original.wav`,x);wav(`${dir}/${f}_old.wav`,yo);wav(`${dir}/${f}_new.wav`,yn)}
+// beating on a steady tone: envelope min/max over 10 ms blocks
+for(const hz of [440,2000]){const x=Float32Array.from({length:SR*2},(_,i)=&gt;.5*Math.sin(2*Math.PI*hz*i/SR));
+ for(const [n,C] of [[&#x27;old&#x27;,O],[&#x27;new&#x27;,N]]){const y=run(C,x),e=[];for(let s=SR;s+480&lt;y.length;s+=480){let q=0;for(let i=0;i&lt;480;i++)q+=y[s+i]**2;e.push(Math.sqrt(q/480))}
+ console.log(hz,&#x27;Hz&#x27;,n,&#x27;level min&#x27;,Math.min(...e).toFixed(3),&#x27;max&#x27;,Math.max(...e).toFixed(3),&#x27;(original 0.354)&#x27;)}}
+EOF
+node $T/eval.js $T/old.html internetradio.html $T/clip; echo $T
+
+# Parameter: {&quot;timeout&quot;: 300000}</pre><h5>Ergebnis (13:19:40)</h5><pre>OK
+OK
+a old 3.56 dB (lag 16 ms) | new 2.74 dB (lag 139 ms) | new cpu 1.1 s for 12 s
+b old 5.35 dB (lag 21 ms) | new 3.36 dB (lag 139 ms) | new cpu 1.1 s for 12 s
+440 Hz old level min 0.042 max 0.548 (original 0.354)
+440 Hz new level min 0.264 max 0.424 (original 0.354)
+2000 Hz old level min 0.328 max 0.384 (original 0.354)
+2000 Hz new level min 0.338 max 0.362 (original 0.354)
+/tmp/tmp.vLTBqq4yEN</pre></details><div class="answer"><time>13:19:45</time><p>Offline ist die Verbesserung messbar. Ich prüfe noch, ob die neue Fassung auch im Browser in Echtzeit läuft, und lege die Vergleichsdateien in deinen Ordner.</p></div><details class="tool"><summary><time>13:19:50</time> <b>Bash</b> Copy comparison audio and smoke test in browser <span>(16.9 s)</span></summary><h5>Aufruf</h5><pre>T=/tmp/tmp.vLTBqq4yEN
+mkdir -p coding_vergleich &amp;&amp; cp $T/clip/*.wav coding_vergleich/ &amp;&amp; ls coding_vergleich
+cat &gt; $T/t.mjs &lt;&lt;&#x27;EOF&#x27;
+const port=(await import(&#x27;node:fs&#x27;)).readFileSync(process.argv[2]+&#x27;/DevToolsActivePort&#x27;,&#x27;utf8&#x27;).split(&#x27;\n&#x27;)[0];
+const tab=(await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t=&gt;t.type===&#x27;page&#x27;);
+const ws=new WebSocket(tab.webSocketDebuggerUrl); await new Promise(r=&gt;ws.onopen=r);
+let id=0; const wait={};
+ws.onmessage=e=&gt;{const m=JSON.parse(e.data); wait[m.id]?.(m)};
+const ev=async x=&gt;{const m=await new Promise(r=&gt;{wait[++id]=r;ws.send(JSON.stringify({id,method:&#x27;Runtime.evaluate&#x27;,params:{expression:x,awaitPromise:true,returnByValue:true,userGesture:true}}))});return m.result.exceptionDetails?.exception?.description??m.result.result.value};
+const sleep=ms=&gt;new Promise(r=&gt;setTimeout(r,ms));
+await sleep(1000);
+await ev(`[...document.querySelectorAll(&#x27;.menu button&#x27;)].find(b=&gt;b.textContent===&#x27;SRF 3&#x27;).click(); coding.click()`);
+await sleep(4000);
+console.log(await ev(`(async()=&gt;{let n=0;const o=onFrame;const an=context.createAnalyser();gain.connect(an);const a=context.currentTime,w=performance.now();await new Promise(r=&gt;setTimeout(r,8000));const t=new Float32Array(2048);an.getFloatTimeDomainData(t);return JSON.stringify({status:status.textContent,coding:coding.textContent,audio_s:+(context.currentTime-a).toFixed(2),wall_s:+((performance.now()-w)/1000).toFixed(2),output:Math.max(...t).toFixed(3),maxValue:Math.max(...latest)})})()`));
+ws.close();
+EOF
+mkdir $T/prof
+&quot;/Applications/Google Chrome.app/Contents/MacOS/Google Chrome&quot; --headless=new --mute-audio --autoplay-policy=no-user-gesture-required --remote-debugging-port=0 --user-data-dir=$T/prof file://~/LogCoding/internetradio.html &gt;/dev/null 2&gt;&amp;1 &amp;
+P=$!; sleep 3; node $T/t.mjs $T/prof; kill $P; open internetradio.html
+
+# Parameter: {&quot;timeout&quot;: 90000}</pre><h5>Ergebnis (13:20:07)</h5><pre>a_new.wav
+a_old.wav
+a_original.wav
+b_new.wav
+b_old.wav
+b_original.wav
+{&quot;status&quot;:&quot;Now playing: SRF 3&quot;,&quot;coding&quot;:&quot;Semitone coding: on&quot;,&quot;audio_s&quot;:8,&quot;wall_s&quot;:8,&quot;output&quot;:&quot;0.272&quot;,&quot;maxValue&quot;:8857}</pre></details><div class="answer"><time>13:20:14</time><p>24.12.2026, 13:17 Uhr</p>
+<p>Ja, mit überlappenden Fenstern und ein paar weiteren Korrekturen ist es messbar näher am Original. Es wird aber weiterhin synthetisch klingen.</p>
+<p><b>Was ich geändert habe</b></p>
+<ul>
+<li><b>Analyse:</b> Die kurzen Fenster der hohen Töne werden jetzt mit mindestens 50 % Überlappung wiederholt, sodass kein Signal mehr ausgelassen wird.
+</li>
+<li><b>Synthese:</b> Die Amplituden gehen gleitend von einem Messwert zum nächsten über, was überlappenden Dreiecksfenstern entspricht.
+</li>
+<li><b>Zeitabgleich:</b> Alle Messfenster sind jetzt auf denselben Zeitpunkt zentriert, damit Bass und Höhen zusammenpassen.
+</li>
+<li><b>Weniger Schwebung:</b> Bänder neben einem stärkeren Nachbarn werden bei der Wiedergabe auf ein Viertel gewichtet. Die angezeigten Werte bleiben unverändert.
+</li></ul>
+<p>Auch das Original läuft jetzt um etwa 0,13 s verzögert, damit beim Umschalten kein Zeitsprung entsteht.</p>
+<p><b>Messung alt gegen neu</b> (Abweichung vom Originalspektrum, kleiner ist besser)</p>
+<table><tr><th>Probe (12 s)</th><th>alt</th><th>neu</th></tr><tr><td>SRF 3</td><td>3,56 dB</td><td>2,74 dB</td></tr><tr><td>Ö1</td><td>5,35 dB</td><td>3,36 dB</td></tr></table>
+<p>Bei einem gleichmäßigen 440-Hz-Ton schwankte der Pegel vorher zwischen 0,04 und 0,55, jetzt zwischen 0,26 und 0,42 (Original: 0,354). Im Browser läuft die neue Fassung in Echtzeit.</p>
+<p><b>Zum Anhören</b> liegen in <code>coding_vergleich/</code> je Probe drei Dateien: <code>_original</code>, <code>_old</code> und <code>_new</code> (<code>a</code> = SRF 3, <code>b</code> = Ö1). Ich selbst kann sie nicht anhören. Für die Seite: im Browser neu laden.</p>
+<p><b>Was so nicht lösbar ist:</b> Gespeichert wird nur eine Amplitude je Halbton. Phase und genaue Tonhöhe fehlen, vor allem Sprache bleibt dadurch roboterhaft. Der nächste sinnvolle Schritt wären 24 oder 36 Bänder pro Oktave statt 12. Das wären dann aber keine reinen Halbtonschritte mehr, und die Bässe würden noch träger. Soll ich das als umschaltbare Option einbauen?</p></div></details><details class="turn" id="t7"><summary><time>24.12.2026 13:22:08</time> <b>7. verwende 24 bänder</b> <span>(2 Toolaufrufe, bis 13:25:01)</span></summary><div class="prompt">verwende 24 bänder</div><div class="answer"><time>13:22:20</time><p>Ich verstehe das als 24 Bänder pro Oktave, also 144 Vierteltonbänder über die 6 Oktaven. Das ist rund viermal so viel Rechenarbeit. Damit der Ton nicht knackst, verteile ich die Berechnung auf mehrere Audioblöcke, statt alles in einem zu rechnen.</p></div><details class="tool"><summary><time>13:22:35</time> <b>Bash</b> Switch to 24 bands per octave and test <span>(75.6 s)</span></summary><h5>Aufruf</h5><pre>T=/tmp/tmp.vLTBqq4yEN &amp;&amp; cp internetradio.html $T/b12.html &amp;&amp; python3 - &lt;&lt;&#x27;EOF&#x27;
+p=&#x27;internetradio.html&#x27;; s=open(p,encoding=&#x27;utf-8&#x27;).read()
+def rep(old,new,count=1):
+    global s
+    assert s.count(old)==count, (old,s.count(old))
+    s=s.replace(old,new)
+
+rep(&#x27;const BANDS = 72;\n&#x27;,&#x27;&#x27;&#x27;const STEPS = 24;                         // bands per octave (quarter tones)
+const BANDS = 6 * STEPS;
+&#x27;&#x27;&#x27;)
+rep(&#x27;const Q = 1 / (Math.pow(2, 1 / 12) - 1);  // one semitone of resolution&#x27;,&#x27;const Q = 1 / (Math.pow(2, 1 / STEPS) - 1);  // one band of resolution&#x27;)
+rep(&#x27;F0 * Math.pow(2, k / 12)&#x27;,&#x27;F0 * Math.pow(2, k / STEPS)&#x27;,2)
+rep(&#x27;class SemitoneAnalyzer&#x27;,&#x27;class BandAnalyzer&#x27;)
+rep(&#x27;registerProcessor(&quot;semitone-analyzer&quot;, SemitoneAnalyzer);&#x27;,&#x27;registerProcessor(&quot;band-analyzer&quot;, BandAnalyzer);&#x27;)
+rep(&#x27;new AudioWorkletNode(context, &quot;semitone-analyzer&quot;,&#x27;,&#x27;new AudioWorkletNode(context, &quot;band-analyzer&quot;,&#x27;)
+
+# spread one frame over several audio blocks
+rep(&#x27;&#x27;&#x27;    this.left = 0;                          // samples left in the current ramp
+&#x27;&#x27;&#x27;,&#x27;&#x27;&#x27;    this.left = 0;                          // samples left in the current ramp
+    // A frame is too much work for one block of 128 samples, so it is split in three
+    this.counts = this.kernels.map(({ n }) =&gt;
+      n &lt; 2 * this.hop ? Math.ceil(2 * this.hop / n) : 1);
+    this.budget = this.kernels.reduce((sum, { n }, k) =&gt; sum + n * this.counts[k], 0) / 3;
+    this.band = BANDS;                      // next band to compute; BANDS = idle
+&#x27;&#x27;&#x27;)
+rep(&#x27;&#x27;&#x27;        this.analyze();
+&#x27;&#x27;&#x27;,&#x27;&#x27;&#x27;        this.work(Infinity);              // finish a late frame first
+        this.frame = new Uint16Array(BANDS);
+        this.end = this.pos;              // the frame refers to this moment
+        this.band = 0;
+&#x27;&#x27;&#x27;)
+rep(&#x27;&#x27;&#x27;    }
+    return true;&#x27;&#x27;&#x27;,&#x27;&#x27;&#x27;    }
+    this.work(this.budget);
+    return true;&#x27;&#x27;&#x27;)
+rep(&#x27;const start = this.pos - back&#x27;,&#x27;const start = this.end - back&#x27;)
+a=s.index(&#x27;  analyze() {&#x27;); b=s.index(&#x27;  // The reconstruction uses only&#x27;)
+s=s[:a]+&#x27;&#x27;&#x27;  // Computes bands of the current frame until the budget is used up
+  work(budget) {
+    if (this.band &gt;= BANDS) return;
+    for (let done = 0; this.band &lt; BANDS &amp;&amp; done &lt; budget; this.band++) {
+      const kernel = this.kernels[this.band];
+      // Short windows are repeated with at least 50 % overlap to cover the whole hop
+      const count = this.counts[this.band];
+      let power = 0;
+      for (let j = 0; j &lt; count; j++) {
+        power += this.magnitude(kernel, this.delay + Math.round(j * this.hop / count)) ** 2;
+      }
+      this.frame[this.band] = Math.round(Math.min(1, Math.sqrt(power / count)) * 65535);
+      done += kernel.n * count;
+    }
+    if (this.band &lt; BANDS) return;
+    this.setTargets(this.frame);
+    this.port.postMessage(this.frame, [this.frame.buffer]);
+  }
+
+&#x27;&#x27;&#x27;+s[b:]
+
+rep(&#x27;&#x27;&#x27;// Half of the longest analysis window (128 ms) plus half a ramp
+const ALIGN = 0.133;&#x27;&#x27;&#x27;,&#x27;&#x27;&#x27;// Half of the longest analysis window (261 ms) plus computing time and half a ramp
+const ALIGN = 0.274;&#x27;&#x27;&#x27;)
+
+# display
+rep(&#x27;const bandName = k =&gt; NOTES[k % 12] + (2 + Math.floor(k / 12));\n&#x27;,&#x27;&#x27;)
+rep(&#x27;let latest = new Uint16Array(72);&#x27;,&#x27;let latest = new Uint16Array(144);&#x27;)
+rep(&#x27;&lt;h2&gt;Spectrum (L+R)&lt;/h2&gt;&#x27;,&#x27;&lt;h2&gt;Spectrum (L+R)&lt;/h2&gt;&#x27;) 
+rep(&#x27;&lt;p&gt;72 semitone bands, C2 to B7,&#x27;,&#x27;&lt;p&gt;144 quarter-tone bands (24 per octave), C2 to B7,&#x27;)
+rep(&#x27;rebuilt from these 72 values.&#x27;,&#x27;rebuilt from these 144 values.&#x27;)
+rep(&#x27;Semitone coding: off&#x27;,&#x27;Band coding: off&#x27;)
+rep(&#x27;`Semitone coding: ${&#x27;,&#x27;`Band coding: ${&#x27;)
+rep(&#x27;draw.fillRect(k * 16 + 1, canvas.height - h, 14, h);&#x27;,&#x27;draw.fillRect(k * 8 + 1, canvas.height - h, 6, h);&#x27;)
+i=s.index(&#x27;for (let octave = 0;&#x27;); j=s.index(&#x27;let shown;&#x27;)
+s=s[:i]+&#x27;&#x27;&#x27;// Two rows per octave: the semitones and the quarter tones above them
+for (let octave = 0; octave &lt; 6; octave++) {
+  for (let quarter = 0; quarter &lt; 2; quarter++) {
+    const row = body.insertRow();
+    const label = `${2 + octave}${quarter ? &quot; +¼&quot; : &quot;&quot;}`;
+    row.append(Object.assign(document.createElement(&quot;th&quot;), { textContent: label }));
+    for (let n = 0; n &lt; 12; n++) cells[octave * 24 + 2 * n + quarter] = row.insertCell();
+  }
+}
+
+&#x27;&#x27;&#x27;+s[j:]
+rep(&#x27;  th, td {&#x27;,&#x27;  th { white-space: nowrap; }\n  th, td {&#x27;)
+open(p,&#x27;w&#x27;,encoding=&#x27;utf-8&#x27;).write(s)
+EOF
+grep -nE &#x27;72|[Ss]emitone|bandName&#x27; internetradio.html
+for re in &#x27;^&lt;script&gt;&#x27; &#x27;^&lt;script id=&quot;analyzer&quot;&#x27;; do sed -n &quot;/$re/,/^&lt;\/script&gt;/p&quot; internetradio.html | sed &#x27;1d;$d&#x27; | node --check - &amp;&amp; echo OK; done
+python3 - $T &lt;&lt;&#x27;EOF&#x27;
+import sys;T=sys.argv[1]
+s=open(T+&#x27;/eval.js&#x27;).read()
+# add per-block timing of the new version
+s+=&#x27;&#x27;&#x27;
+{const r=fs.readFileSync(`${dir}/a.raw`);const x=new Float32Array(r.buffer.slice(r.byteOffset,r.byteOffset+r.length));
+for(const [n,C] of [[&#x27;12&#x27;,O],[&#x27;24&#x27;,N]]){const p=new C(),t=[];for(let i=0;i+128&lt;=x.length;i+=128){const o=new Float32Array(128),a=performance.now();p.process([[x.subarray(i,i+128)]],[[o]]);t.push(performance.now()-a)}
+t.sort((a,b)=&gt;a-b);console.log(n,&#x27;ms per block: median&#x27;,t[t.length&gt;&gt;1].toFixed(2),&#x27;99.9%&#x27;,t[Math.floor(t.length*.999)].toFixed(2),&#x27;(limit 2.67)&#x27;)}}
+&#x27;&#x27;&#x27;
+open(T+&#x27;/eval2.js&#x27;,&#x27;w&#x27;).write(s)
+EOF
+node $T/eval2.js $T/b12.html internetradio.html $T/clip
+cp $T/clip/a_new.wav coding_vergleich/a_24.wav; cp $T/clip/b_new.wav coding_vergleich/b_24.wav; cp $T/clip/a_old.wav coding_vergleich/a_12.wav; cp $T/clip/b_old.wav coding_vergleich/b_12.wav; rm coding_vergleich/?_old.wav coding_vergleich/?_new.wav
+mkdir $T/prof2
+&quot;/Applications/Google Chrome.app/Contents/MacOS/Google Chrome&quot; --headless=new --mute-audio --autoplay-policy=no-user-gesture-required --remote-debugging-port=0 --user-data-dir=$T/prof2 file://~/LogCoding/internetradio.html &gt;/dev/null 2&gt;&amp;1 &amp;
+P=$!; sleep 3; sed -i &#x27;&#x27; &#x27;s/maxValue:Math.max(...latest)/maxValue:Math.max(...latest),bands:latest.length,cells:document.querySelectorAll(&quot;td&quot;).length/&#x27; $T/t.mjs; node $T/t.mjs $T/prof2; kill $P; open internetradio.html; ls coding_vergleich
+
+# Parameter: {&quot;timeout&quot;: 400000}</pre><h5>Ergebnis (13:23:50)</h5><pre>56:  &lt;p&gt;144 quarter-tone bands (24 per octave), C2 to B7, 100 frames per second, amplitude 0 to 65535 (16 bit). With semitone coding on, you hear the signal rebuilt from these 144 values.&lt;/p&gt;
+399:// Two rows per octave: the semitones and the quarter tones above them
+OK
+OK
+a old 2.74 dB (lag 139 ms) | new 5.41 dB (lag 213 ms) | new cpu 2.8 s for 12 s
+b old 3.36 dB (lag 139 ms) | new 14.28 dB (lag 213 ms) | new cpu 2.8 s for 12 s
+440 Hz old level min 0.264 max 0.424 (original 0.354)
+440 Hz new level min 0.282 max 0.405 (original 0.354)
+2000 Hz old level min 0.338 max 0.362 (original 0.354)
+2000 Hz new level min 0.292 max 0.393 (original 0.354)
+12 ms per block: median 0.16 99.9% 0.84 (limit 2.67)
+24 ms per block: median 0.66 99.9% 4.72 (limit 2.67)
+{&quot;status&quot;:&quot;Now playing: SRF 3&quot;,&quot;coding&quot;:&quot;Band coding: on&quot;,&quot;audio_s&quot;:8,&quot;wall_s&quot;:8,&quot;output&quot;:&quot;0.180&quot;,&quot;maxValue&quot;:7553,&quot;bands&quot;:144,&quot;cells&quot;:144}
+a_12.wav
+a_24.wav
+a_original.wav
+b_12.wav
+b_24.wav
+b_original.wav</pre></details><details class="tool"><summary><time>13:23:55</time> <b>Bash</b> Rerun comparison with longer lag and warm-up excluded <span>(57.3 s)</span></summary><h5>Aufruf</h5><pre>T=/tmp/tmp.vLTBqq4yEN
+sed -i &#x27;&#x27; &#x27;s/With semitone coding on/With band coding on/&#x27; internetradio.html
+sed -i &#x27;&#x27; &#x27;s/lag&lt;=40/lag&lt;=80/; s/let t=60;/let t=110;/&#x27; $T/eval2.js
+# skip the first 3 s (JIT warm-up) in the block timing, list slow blocks
+sed -i &#x27;&#x27; &#x27;s/t\.sort((a,b)=&gt;a-b);/const all=t.splice(0,1125);console.log(n,&quot;warm-up max&quot;,Math.max(...all).toFixed(1),&quot;ms; later blocks over limit:&quot;,t.filter(v=&gt;v&gt;2.67).length,&quot;of&quot;,t.length);t.sort((a,b)=&gt;a-b);/&#x27; $T/eval2.js
+node $T/eval2.js $T/b12.html internetradio.html $T/clip
+cp $T/clip/a_new.wav coding_vergleich/a_24.wav; cp $T/clip/b_new.wav coding_vergleich/b_24.wav
+
+# Parameter: {&quot;timeout&quot;: 400000}</pre><h5>Ergebnis (13:24:53)</h5><pre>a old 2.74 dB (lag 139 ms) | new 2.86 dB (lag 277 ms) | new cpu 2.8 s for 12 s
+b old 3.37 dB (lag 139 ms) | new 5.00 dB (lag 277 ms) | new cpu 2.8 s for 12 s
+440 Hz old level min 0.264 max 0.424 (original 0.354)
+440 Hz new level min 0.282 max 0.405 (original 0.354)
+2000 Hz old level min 0.338 max 0.362 (original 0.354)
+2000 Hz new level min 0.292 max 0.393 (original 0.354)
+12 warm-up max 2.4 ms; later blocks over limit: 0 of 3375
+12 ms per block: median 0.16 99.9% 1.46 (limit 2.67)
+24 warm-up max 1.7 ms; later blocks over limit: 0 of 3375
+24 ms per block: median 0.67 99.9% 1.64 (limit 2.67)</pre></details><div class="answer"><time>13:25:01</time><p>24.12.2026, 13:22 Uhr</p>
+<p>Die Seite arbeitet jetzt mit <b>24 Bändern pro Oktave</b>, also 144 Vierteltonbändern von C2 bis B7. Ob es besser klingt, ist offen: In meiner Messung schneidet die neue Version <b>schlechter</b> ab als die mit 12 Bändern.</p>
+<table><tr><th>Abweichung vom Originalspektrum (kleiner ist besser)</th><th>12 Bänder</th><th>24 Bänder</th></tr><tr><td>SRF 3 (12 s)</td><td>2,74 dB</td><td>2,86 dB</td></tr><tr><td>Ö1 (12 s)</td><td>3,37 dB</td><td>5,00 dB</td></tr></table>
+<p>Der wahrscheinliche Grund: Für die doppelt so feine Tonauflösung sind doppelt so lange Messfenster nötig, beim tiefsten Ton rund 0,5 s. Dadurch verschmieren Anschläge und Silben. Meine Messung bewertet vor allem diesen zeitlichen Verlauf und kaum die Genauigkeit der Tonhöhe, bei der 24 Bänder im Vorteil sind. Verlass dich deshalb auf deine Ohren.</p>
+<p><b>Was sich sonst geändert hat</b></p>
+<ul>
+<li><b>Anzeige:</b> Es gibt 144 Balken. Die Tabelle hat je Oktave zwei Zeilen, die Halbtöne und darunter die Vierteltöne (<code>+¼</code>).
+</li>
+<li><b>Verzögerung:</b> Der Ton kommt jetzt etwa 0,27 s später, vorher waren es 0,13 s.
+</li>
+<li><b>Rechenlast:</b> Jede Messung wird auf mehrere Audioblöcke verteilt. Offline blieb nach der Anlaufphase kein Block über dem Zeitlimit, und im Browser lief die Wiedergabe in Echtzeit.
+</li></ul>
+<p>Zum direkten Vergleich liegen in <code>coding_vergleich/</code> je Probe <code>_original</code>, <code>_12</code> und <code>_24</code> (<code>a</code> = SRF 3, <code>b</code> = Ö1). Für die Seite im Browser neu laden.</p>
+<p>Falls 24 Bänder verwaschener klingen: Ich würde die Fensterlänge bei den tiefen Tönen begrenzen, etwa auf 100 ms. Die Höhen blieben fein aufgelöst, die Bässe würden schneller reagieren, aber weniger genau getrennt. Soll ich das ausprobieren?</p></div></details><details class="turn" id="t8"><summary><time>24.12.2026 13:25:55</time> <b>8. codiere auch die phase</b> <span>(1 Toolaufrufe, bis 13:26:50)</span></summary><div class="prompt">codiere auch die phase</div><div class="answer"><time>13:26:26</time><p>Mit der Phase wird aus den Bändern eine weit genauere Rekonstruktion möglich, weil die Wellen wieder zeitlich richtig liegen. Pro Band gibt es dann zwei 16-Bit-Werte, Amplitude und Phase. Ich schreibe den Analyse- und Syntheseteil dafür neu.</p></div><details class="tool err"><summary><time>13:26:50</time> <b>Bash</b> Add phase coding and measure reconstruction quality <span>(327.8 s · Fehler/Abbruch)</span></summary><h5>Aufruf</h5><pre>T=/tmp/tmp.vLTBqq4yEN &amp;&amp; cp internetradio.html $T/b24.html &amp;&amp; python3 - &lt;&lt;&#x27;EOF&#x27;
+p=&#x27;internetradio.html&#x27;; s=open(p,encoding=&#x27;utf-8&#x27;).read()
+def rep(old,new,count=1):
+    global s
+    assert s.count(old)==count, (old,s.count(old))
+    s=s.replace(old,new)
+
+a=s.index(&#x27;&lt;script id=&quot;analyzer&quot;&#x27;); b=s.index(&#x27;&lt;/script&gt;&#x27;,a)
+s=s[:a]+&#x27;&#x27;&#x27;&lt;script id=&quot;analyzer&quot; type=&quot;text/js-worklet&quot;&gt;
+const STEPS = 24;                         // bands per octave (quarter tones)
+const BANDS = 6 * STEPS;
+const F0 = 65.40639;                      // C2 in Hz
+const Q = 1 / (Math.pow(2, 1 / STEPS) - 1);  // one band of resolution
+const RATE = 100;                         // frames per second
+const TURN = 2 * Math.PI;
+const MIN_HOPS = 0;                       // shortest window in frame intervals, 0 = no limit
+
+// Response of a Hann window x bins away from its centre frequency
+function hannResponse(x) {
+  if (Math.abs(x) &lt; 1e-9) return 1;
+  if (Math.abs(Math.abs(x) - 1) &lt; 1e-9) return 0.5;
+  return Math.sin(Math.PI * x) / (Math.PI * x * (1 - x * x));
+}
+
+class BandAnalyzer extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    this.hop = Math.round(sampleRate / RATE);
+    // Per band: Hann-windowed cosine and sine, longer for lower frequencies
+    this.kernels = Array.from({ length: BANDS }, (_, k) =&gt; {
+      const f = F0 * Math.pow(2, k / STEPS);
+      const n = Math.max(Math.round(Q * sampleRate / f), MIN_HOPS * this.hop);
+      const cos = new Float32Array(n), sin = new Float32Array(n);
+      let sum = 0;
+      for (let i = 0; i &lt; n; i++) {
+        const w = 0.5 - 0.5 * Math.cos(TURN * i / n);
+        const phase = TURN * f * i / sampleRate;
+        cos[i] = w * Math.cos(phase);
+        sin[i] = w * Math.sin(phase);
+        sum += w;
+      }
+      const step = TURN * f / sampleRate;   // phase advance per sample
+      return { f, n, cos, sin, step, scale: 2 / sum };  // full-scale sine gives 1.0
+    });
+    // A tone also shows in the neighbouring bands, and with correct phases
+    // these add up. Divide by the sum of all responses to restore the level.
+    this.norm = this.kernels.map(({ f }) =&gt; 1 / this.kernels.reduce((sum, other) =&gt; {
+      const x = (other.f - f) * other.n / sampleRate;
+      return Math.abs(x) &lt; 4 ? sum + hannResponse(x) : sum;
+    }, 0));
+    let size = 1;
+    while (size &lt; this.kernels[0].n + this.hop) size *= 2;
+    this.ring = new Float32Array(size);
+    // All windows are centred this far in the past, so their phases belong together
+    this.delay = Math.ceil(this.kernels[0].n / 2);
+    this.pos = 0;
+    this.clock = 0;
+    // A frame is too much work for one block of 128 samples, so it is split in three
+    this.budget = this.kernels.reduce((sum, { n }) =&gt; sum + n, 0) / 3;
+    this.band = BANDS;                      // next band to compute; BANDS = idle
+    this.frame = null;                      // amplitudes, then phases
+
+    this.amp = new Float64Array(BANDS);
+    this.slope = new Float64Array(BANDS);   // amplitude change per sample
+    this.phase = new Float64Array(BANDS);
+    this.inc = Float64Array.from(this.kernels, k =&gt; k.step);
+    this.left = 0;                          // samples left in the current ramp
+  }
+
+  process(inputs, outputs) {
+    const input = inputs[0][0];           // already mixed down to (L+R)/2
+    const mask = this.ring.length - 1;
+    for (let i = 0; i &lt; 128; i++) {
+      this.ring[this.pos] = input ? input[i] : 0;
+      this.pos = (this.pos + 1) &amp; mask;
+      this.clock += RATE;
+      if (this.clock &gt;= sampleRate) {
+        this.clock -= sampleRate;
+        this.work(Infinity);              // finish a late frame first
+        // The previous frame starts to sound at this fixed point, so phases stay exact
+        if (this.frame) this.setTargets(this.frame);
+        this.frame = new Uint16Array(2 * BANDS);
+        this.end = this.pos;              // the new frame refers to this moment
+        this.band = 0;
+      }
+      outputs[0][0][i] = this.synthesize();
+    }
+    this.work(this.budget);
+    return true;
+  }
+
+  // Computes bands of the current frame until the budget is used up
+  work(budget) {
+    if (this.band &gt;= BANDS) return;
+    for (let done = 0; this.band &lt; BANDS &amp;&amp; done &lt; budget; this.band++) {
+      const { n, cos, sin, step, scale } = this.kernels[this.band];
+      const ring = this.ring, mask = ring.length - 1;
+      const start = this.end - this.delay - (n &gt;&gt; 1) + ring.length;
+      let re = 0, im = 0;
+      for (let i = 0; i &lt; n; i++) {
+        const x = ring[(start + i) &amp; mask];
+        re += x * cos[i];
+        im += x * sin[i];
+      }
+      // Phase of the band at the centre of the window, as a cosine
+      const phase = Math.atan2(-im, re) + step * (n &gt;&gt; 1);
+      this.frame[this.band] = Math.round(Math.min(1, Math.hypot(re, im) * scale) * 65535);
+      // 16 bit for a full turn; the typed array wraps 65536 back to 0
+      this.frame[BANDS + this.band] = Math.round((phase / TURN % 1 + 1) * 65536);
+      done += n;
+    }
+    if (this.band === BANDS) this.port.postMessage(this.frame.slice());
+  }
+
+  // The reconstruction uses only the 16-bit values. Over one frame interval each
+  // oscillator glides so that it arrives exactly at the coded amplitude and phase.
+  setTargets(frame) {
+    this.left = this.hop;
+    for (let k = 0; k &lt; BANDS; k++) {
+      const step = this.kernels[k].step;
+      const target = frame[BANDS + k] / 65536 * TURN;
+      let error = (target - this.phase[k] - step * this.hop) % TURN;
+      if (error &gt; Math.PI) error -= TURN;
+      if (error &lt; -Math.PI) error += TURN;
+      this.inc[k] = step + error / this.hop;
+      this.slope[k] = (frame[k] / 65535 * this.norm[k] - this.amp[k]) / this.hop;
+    }
+  }
+
+  synthesize() {
+    const ramp = this.left &gt; 0;
+    if (ramp) this.left--;
+    let y = 0;
+    for (let k = 0; k &lt; BANDS; k++) {
+      if (ramp) this.amp[k] += this.slope[k];
+      this.phase[k] += this.inc[k];
+      y += this.amp[k] * Math.cos(this.phase[k]);
+    }
+    return y;
+  }
+}
+registerProcessor(&quot;band-analyzer&quot;, BandAnalyzer);
+&#x27;&#x27;&#x27;+s[b:]
+
+# exact delay of the original path, matching the worklet
+a=s.index(&#x27;// Half of the longest analysis window (261 ms)&#x27;); b=s.index(&#x27;\n&#x27;,s.index(&#x27;const ALIGN = 0.274;&#x27;))
+s=s[:a]+&#x27;&#x27;&#x27;// Delay of the reconstruction in seconds: half of the longest analysis window
+// (Q / F0) plus two frame intervals
+const ALIGN = 0.5 / (65.40639 * (Math.pow(2, 1 / 24) - 1)) + 0.02;&#x27;&#x27;&#x27;+s[b:]
+
+# display
+rep(&#x27;  node.port.onmessage = e =&gt; onFrame(e.data);&#x27;,&#x27;  node.port.onmessage = e =&gt; onFrame(e.data);&#x27;)
+rep(&#x27;&#x27;&#x27;function onFrame(frame) {
+  latest = frame;
+}&#x27;&#x27;&#x27;,&#x27;&#x27;&#x27;function onFrame(frame) {
+  latest = frame;   // 144 amplitudes followed by 144 phases
+}&#x27;&#x27;&#x27;)
+rep(&#x27;let latest = new Uint16Array(144);&#x27;,&#x27;let latest = new Uint16Array(288);&#x27;)
+rep(&#x27;latest.forEach((v, k) =&gt; {\n&#x27;,&#x27;latest.subarray(0, 144).forEach((v, k) =&gt; {\n&#x27;)
+rep(&#x27;latest.forEach((v, k) =&gt; cells[k].textContent = v);&#x27;,&#x27;cells.forEach((cell, k) =&gt; cell.innerHTML = `${latest[k]}&lt;br&gt;&lt;small&gt;${latest[144 + k]}&lt;/small&gt;`);&#x27;)
+rep(&#x27;100 frames per second, amplitude 0 to 65535 (16 bit).&#x27;,&#x27;100 frames per second. Per band: amplitude 0 to 65535 and phase 0 to 65535 (= 0° to 360°), 16 bit each. In the table the phase is the small number below the amplitude.&#x27;)
+rep(&#x27;rebuilt from these 144 values.&#x27;,&#x27;rebuilt from these values.&#x27;)
+rep(&#x27;  th { white-space&#x27;,&#x27;  td small { opacity: .6; }\n  th { white-space&#x27;)
+open(p,&#x27;w&#x27;,encoding=&#x27;utf-8&#x27;).write(s)
+EOF
+for re in &#x27;^&lt;script&gt;&#x27; &#x27;^&lt;script id=&quot;analyzer&quot;&#x27;; do sed -n &quot;/$re/,/^&lt;\/script&gt;/p&quot; internetradio.html | sed &#x27;1d;$d&#x27; | node --check - &amp;&amp; echo OK; done
+sed &#x27;s/const MIN_HOPS = 0;/const MIN_HOPS = 2;/&#x27; internetradio.html &gt; $T/min2.html
+cat &gt; $T/snr.js &lt;&lt;&#x27;EOF&#x27;
+const fs=require(&#x27;fs&#x27;);const [,,dir,...files]=process.argv;const SR=48000;
+eval(fs.readFileSync(dir+&#x27;/../eval.js&#x27;,&#x27;utf8&#x27;).match(/function load[\s\S]*?(?=\/\/ log spectrogram)/)[0]+fs.readFileSync(dir+&#x27;/../eval.js&#x27;,&#x27;utf8&#x27;).match(/function spec[\s\S]*?(?=const wav)/)[0]);
+// linear-phase 65-3951 Hz band pass of the original, the range the bands cover
+function bandpass(x){const M=1200,h=[];for(let i=-M;i&lt;=M;i++){const s=f=&gt;i?Math.sin(2*Math.PI*f*i/SR)/(Math.PI*i):2*f/SR;h.push((s(4000)-s(64))*(.54+.46*Math.cos(Math.PI*i/M)))}
+ const y=new Float32Array(x.length);for(let t=M;t&lt;x.length-M;t++){let a=0;for(let i=0;i&lt;h.length;i++)a+=h[i]*x[t+i-M];y[t]=a}return y}
+function snr(x,y){let best=[-99,0];const a=SR,b=SR*11;const at=l=&gt;{let s=0,e=0,c=0,yy=0;for(let t=a;t&lt;b;t+=1){const r=x[t],v=y[t+l]||0;s+=r*r;c+=r*v;yy+=v*v}const g=c/yy;return 10*Math.log10(s/(s-c*c/yy))};
+ // coarse-to-exact lag search over 0..400 ms
+ let cand=[];for(let l=0;l&lt;19200;l++){let c=0;for(let t=a;t&lt;a+SR*2;t+=3)c+=x[t]*(y[t+l]||0);cand.push([c,l])}cand.sort((p,q)=&gt;q[0]-p[0]);for(const [,l] of cand.slice(0,5)){const v=at(l);if(v&gt;best[0])best=[v,l]}return `SNR ${best[0].toFixed(1)} dB, delay ${(best[1]/48).toFixed(1)} ms`}
+for(const f of &#x27;ab&#x27;){const r=fs.readFileSync(`${dir}/${f}.raw`);const x=new Float32Array(r.buffer.slice(r.byteOffset,r.byteOffset+r.length));const ref=bandpass(x);
+ for(const h of files){const y=run(load(h),x);let pk=0,ex=0,ey=0;for(let t=SR;t&lt;SR*11;t++){ex+=ref[t]**2;ey+=y[t]**2}
+ console.log(f,h.split(&#x27;/&#x27;).pop().padEnd(18),snr(ref,y),&#x27;| level&#x27;,(10*Math.log10(ey/ex)).toFixed(1),&#x27;dB | spectrum&#x27;,dist(spec(x),spec(y)))
+ if(h.endsWith(&#x27;internetradio.html&#x27;)||h.endsWith(&#x27;min2.html&#x27;)){const b=Buffer.alloc(44+y.length*2);b.write(&#x27;RIFF&#x27;);b.writeUInt32LE(36+y.length*2,4);b.write(&#x27;WAVEfmt &#x27;,8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(SR,24);b.writeUInt32LE(SR*2,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write(&#x27;data&#x27;,36);b.writeUInt32LE(y.length*2,40);y.forEach((v,i)=&gt;b.writeInt16LE(Math.round(Math.max(-1,Math.min(1,v))*32767),44+i*2));fs.writeFileSync(`${dir}/${f}_${h.endsWith(&#x27;min2.html&#x27;)?&#x27;min2&#x27;:&#x27;phase&#x27;}.wav`,b)}}}
+EOF
+sed -i &#x27;&#x27; &#x27;s/lag&lt;=80/lag&lt;=80/&#x27; $T/eval.js; sed -i &#x27;&#x27; &#x27;s/lag&lt;=40/lag&lt;=80/; s/let t=60;/let t=110;/&#x27; $T/eval.js
+node $T/snr.js $T/clip $T/b12.html $T/b24.html internetradio.html $T/min2.html
+
+# Parameter: {&quot;timeout&quot;: 600000}</pre><h5>Ergebnis (13:32:18)</h5><pre>The user doesn&#x27;t want to proceed with this tool use. The tool use was rejected (eg. if it was a file edit, the new_string was NOT written to the file). STOP what you are doing and wait for the user to tell you how to proceed. Correction to the text above: this call was stopped while running, not refused before it ran. It may have run in part or in full, and its changes may have been written. No permission prompt was involved. Work it started elsewhere (a remote command, a background process) may still be running, so check before starting the same work again. The instruction to stop and wait still stands.</pre></details><p class="note">13:32:18 – [Request interrupted by user for tool use]</p></details><details class="turn" id="t9"><summary><time>24.12.2026 13:32:18</time> <b>9. rai funktioniert nicht</b> <span>(4 Toolaufrufe, bis 13:34:35)</span></summary><div class="prompt">rai funktioniert nicht</div><div class="answer"><time>13:32:21</time><p>24.12.2026, 13:32 Uhr</p>
+<p>Ich suche den Fehler bei Rai. Vorher prüfe ich, in welchem Zustand der abgebrochene Befehl die Datei hinterlassen hat.</p></div><details class="tool"><summary><time>13:32:23</time> <b>Bash</b> Check file state and Rai redirect headers <span>(1.0 s)</span></summary><h5>Aufruf</h5><pre>cd ~/LogCoding; ls -l internetradio.html; grep -c &#x27;MIN_HOPS\|setTargets&#x27; internetradio.html; pgrep -fl &#x27;snr.js|remote-debugging-port&#x27; | cut -c1-120
+for re in &#x27;^&lt;script&gt;&#x27; &#x27;^&lt;script id=&quot;analyzer&quot;&#x27;; do sed -n &quot;/$re/,/^&lt;\/script&gt;/p&quot; internetradio.html | sed &#x27;1d;$d&#x27; | node --check - &amp;&amp; echo OK; done
+for n in 1 2 3; do echo &quot;== $n&quot;; curl -s -m 6 -D - -o /dev/null -H &#x27;Origin: null&#x27; -H &#x27;User-Agent: Mozilla/5.0&#x27; https://icestreaming.rai.it/$n.mp3 | tr -d &#x27;\r&#x27; | grep -iE &#x27;^(HTTP|location|access-control)&#x27;; done</pre><h5>Ergebnis (13:32:24)</h5><pre>-rw-r--r--@ 1 [Benutzer]  staff  18457 Dec 24 13:26 internetradio.html
+4
+OK
+OK
+== 1
+HTTP/1.0 302 Moved Temporarily
+Location: https://icestr-9511ff7r45b03c2.rai.it/1.mp3
+== 2
+HTTP/1.0 302 Moved Temporarily
+Location: https://icestr-9511ff7r45b03c2.rai.it/2.mp3
+== 3
+HTTP/1.0 302 Moved Temporarily
+Location: https://icestr-9511ff7r45b03c2.rai.it/3.mp3</pre></details><div class="answer"><time>13:32:26</time><p>Die Ursache ist gefunden: Die Weiterleitung von Rai enthält keinen CORS-Header, deshalb blockiert der Browser den Stream. Ich prüfe, ob das Weiterleitungsziel direkt funktioniert und stabil ist.</p></div><details class="tool"><summary><time>13:32:28</time> <b>Bash</b> Test stability of Rai redirect target <span>(13.2 s)</span></summary><h5>Aufruf</h5><pre>for i in 1 2 3 4 5 6; do curl -s -m 6 -D - -o /dev/null https://icestreaming.rai.it/1.mp3 | tr -d &#x27;\r&#x27; | grep -i &#x27;^location&#x27;; done | sort | uniq -c
+for n in 1 2 3; do echo &quot;== $n&quot;; curl -s -m 4 -D - -o /dev/null -w &#x27;bytes %{size_download}\n&#x27; -H &#x27;Origin: null&#x27; -H &#x27;User-Agent: Mozilla/5.0&#x27; https://icestr-9511ff7r45b03c2.rai.it/$n.mp3 | tr -d &#x27;\r&#x27; | grep -iE &#x27;^(HTTP|location|access-control-allow-origin|content-type|bytes)&#x27;; done</pre><h5>Ergebnis (13:32:41)</h5><pre>   6 Location: https://icestr-9511ff7r45b03c2.rai.it/1.mp3
+== 1
+HTTP/1.1 200 OK
+Content-Type: audio/mpeg
+Access-Control-Allow-Origin: null
+bytes 177788
+== 2
+HTTP/1.1 200 OK
+Content-Type: audio/mpeg
+Access-Control-Allow-Origin: null
+bytes 176389
+== 3
+HTTP/1.1 200 OK
+Content-Type: audio/mpeg
+Access-Control-Allow-Origin: null
+bytes 204387</pre></details><div class="answer"><time>13:32:44</time><p>Die direkte Adresse hinter der Weiterleitung sendet den Header und liefert Ton. Ich trage sie ein und prüfe alle drei Rai-Sender im Browser.</p></div><details class="tool"><summary><time>13:32:49</time> <b>Bash</b> Fix Rai addresses and test the three stations <span>(28.9 s)</span></summary><h5>Aufruf</h5><pre>sed -i &#x27;&#x27; &#x27;s#const rai = n =&gt; `https://icestreaming.rai.it/${n}.mp3`;#// Direct host: the redirect of icestreaming.rai.it lacks the CORS header the analyzer needs\nconst rai = n =&gt; `https://icestr-9511ff7r45b03c2.rai.it/${n}.mp3`;#&#x27; internetradio.html &amp;&amp; grep -n &#x27;const rai&#x27; internetradio.html
+T=$(mktemp -d); mkdir $T/prof
+cat &gt; $T/t.mjs &lt;&lt;&#x27;EOF&#x27;
+const port=(await import(&#x27;node:fs&#x27;)).readFileSync(process.argv[2]+&#x27;/DevToolsActivePort&#x27;,&#x27;utf8&#x27;).split(&#x27;\n&#x27;)[0];
+const tab=(await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t=&gt;t.type===&#x27;page&#x27;);
+const ws=new WebSocket(tab.webSocketDebuggerUrl); await new Promise(r=&gt;ws.onopen=r);
+let id=0; const wait={};
+ws.onmessage=e=&gt;{const m=JSON.parse(e.data); wait[m.id]?.(m)};
+const ev=async x=&gt;{const m=await new Promise(r=&gt;{wait[++id]=r;ws.send(JSON.stringify({id,method:&#x27;Runtime.evaluate&#x27;,params:{expression:x,awaitPromise:true,returnByValue:true,userGesture:true}}))});return m.result.exceptionDetails?.exception?.description??m.result.result.value};
+const sleep=ms=&gt;new Promise(r=&gt;setTimeout(r,ms));
+await sleep(1000);
+for (const n of [1,2,3]) {
+  await ev(`[...document.querySelectorAll(&#x27;.menu button&#x27;)].find(b=&gt;b.textContent===&#x27;Rai Radio ${n}&#x27;).click()`);
+  await sleep(5000);
+  console.log(&#x27;Rai&#x27;,n,await ev(`JSON.stringify({status:status.textContent,maxAmplitude:Math.max(...latest.subarray(0,144))})`));
+}
+await ev(`coding.click()`); await sleep(2000);
+console.log(await ev(`(async()=&gt;{const an=context.createAnalyser();gain.connect(an);const a=context.currentTime,w=performance.now();await new Promise(r=&gt;setTimeout(r,5000));const t=new Float32Array(2048);an.getFloatTimeDomainData(t);return JSON.stringify({coding:coding.textContent,peak:+Math.max(...t).toFixed(3),audio_s:+(context.currentTime-a).toFixed(2),wall_s:+((performance.now()-w)/1000).toFixed(2)})})()`));
+ws.close();
+EOF
+&quot;/Applications/Google Chrome.app/Contents/MacOS/Google Chrome&quot; --headless=new --mute-audio --autoplay-policy=no-user-gesture-required --remote-debugging-port=0 --user-data-dir=$T/prof file://~/LogCoding/internetradio.html &gt;/dev/null 2&gt;&amp;1 &amp;
+P=$!; sleep 3; node $T/t.mjs $T/prof; kill $P
+
+# Parameter: {&quot;timeout&quot;: 90000}</pre><h5>Ergebnis (13:33:18)</h5><pre>204:const rai = n =&gt; `https://icestr-9511ff7r45b03c2.rai.it/${n}.mp3`;
+Rai 1 {&quot;status&quot;:&quot;Buffering: Rai Radio 1 …&quot;,&quot;maxAmplitude&quot;:0}
+Rai 2 {&quot;status&quot;:&quot;Buffering: Rai Radio 2 …&quot;,&quot;maxAmplitude&quot;:0}
+Rai 3 {&quot;status&quot;:&quot;Buffering: Rai Radio 3 …&quot;,&quot;maxAmplitude&quot;:0}
+{&quot;coding&quot;:&quot;Band coding: on&quot;,&quot;peak&quot;:0.057,&quot;audio_s&quot;:5.01,&quot;wall_s&quot;:5}</pre></details><div class="answer"><time>13:33:21</time><p>Nach 5 s zeigt der Player noch „Buffering“. Ich beobachte den Verlauf länger, um zu sehen, ob der Stream nur langsam startet oder gar nicht.</p></div><details class="tool"><summary><time>13:33:25</time> <b>Bash</b> Watch Rai playback over a longer period <span>(65.1 s)</span></summary><h5>Aufruf</h5><pre>T=$(mktemp -d); mkdir $T/prof
+cat &gt; $T/t.mjs &lt;&lt;&#x27;EOF&#x27;
+const port=(await import(&#x27;node:fs&#x27;)).readFileSync(process.argv[2]+&#x27;/DevToolsActivePort&#x27;,&#x27;utf8&#x27;).split(&#x27;\n&#x27;)[0];
+const tab=(await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t=&gt;t.type===&#x27;page&#x27;);
+const ws=new WebSocket(tab.webSocketDebuggerUrl); await new Promise(r=&gt;ws.onopen=r);
+let id=0; const wait={};
+ws.onmessage=e=&gt;{const m=JSON.parse(e.data); wait[m.id]?.(m)};
+const ev=async x=&gt;{const m=await new Promise(r=&gt;{wait[++id]=r;ws.send(JSON.stringify({id,method:&#x27;Runtime.evaluate&#x27;,params:{expression:x,awaitPromise:true,returnByValue:true,userGesture:true}}))});return m.result.exceptionDetails?.exception?.description??m.result.result.value};
+const sleep=ms=&gt;new Promise(r=&gt;setTimeout(r,ms));
+await sleep(1000);
+for (const name of [&#x27;Rai Radio 1&#x27;,&#x27;Rai Radio 3&#x27;,&#x27;SRF 3&#x27;]) {
+  await ev(`[...document.querySelectorAll(&#x27;.menu button&#x27;)].find(b=&gt;b.textContent===&#x27;${name}&#x27;).click()`);
+  for (let i=1;i&lt;=5;i++){ await sleep(4000);
+    console.log(name,i*4+&#x27;s&#x27;,await ev(`JSON.stringify({s:status.textContent,t:+audio.currentTime.toFixed(1),ready:audio.readyState,net:audio.networkState,err:audio.error?.message,buf:audio.buffered.length?+audio.buffered.end(0).toFixed(1):0,max:Math.max(...latest.subarray(0,144))})`)); }
+}
+ws.close();
+EOF
+&quot;/Applications/Google Chrome.app/Contents/MacOS/Google Chrome&quot; --headless=new --mute-audio --autoplay-policy=no-user-gesture-required --remote-debugging-port=0 --user-data-dir=$T/prof file://~/LogCoding/internetradio.html &gt;/dev/null 2&gt;&amp;1 &amp;
+P=$!; sleep 3; node $T/t.mjs $T/prof; kill $P
+
+# Parameter: {&quot;timeout&quot;: 120000}</pre><h5>Ergebnis (13:34:30)</h5><pre>Rai Radio 1 4s {&quot;s&quot;:&quot;Buffering: Rai Radio 1 …&quot;,&quot;t&quot;:0,&quot;ready&quot;:0,&quot;net&quot;:2,&quot;buf&quot;:0,&quot;max&quot;:0}
+Rai Radio 1 8s {&quot;s&quot;:&quot;Now playing: Rai Radio 1&quot;,&quot;t&quot;:1.3,&quot;ready&quot;:3,&quot;net&quot;:2,&quot;buf&quot;:3.5,&quot;max&quot;:6418}
+Rai Radio 1 12s {&quot;s&quot;:&quot;Now playing: Rai Radio 1&quot;,&quot;t&quot;:5.3,&quot;ready&quot;:4,&quot;net&quot;:2,&quot;buf&quot;:7.5,&quot;max&quot;:8355}
+Rai Radio 1 16s {&quot;s&quot;:&quot;Now playing: Rai Radio 1&quot;,&quot;t&quot;:9.3,&quot;ready&quot;:4,&quot;net&quot;:2,&quot;buf&quot;:11.5,&quot;max&quot;:6538}
+Rai Radio 1 20s {&quot;s&quot;:&quot;Now playing: Rai Radio 1&quot;,&quot;t&quot;:13.3,&quot;ready&quot;:4,&quot;net&quot;:2,&quot;buf&quot;:15.5,&quot;max&quot;:2404}
+Rai Radio 3 4s {&quot;s&quot;:&quot;Buffering: Rai Radio 3 …&quot;,&quot;t&quot;:0,&quot;ready&quot;:0,&quot;net&quot;:2,&quot;buf&quot;:0,&quot;max&quot;:0}
+Rai Radio 3 8s {&quot;s&quot;:&quot;Now playing: Rai Radio 3&quot;,&quot;t&quot;:2.5,&quot;ready&quot;:4,&quot;net&quot;:2,&quot;buf&quot;:4.8,&quot;max&quot;:5691}
+Rai Radio 3 12s {&quot;s&quot;:&quot;Now playing: Rai Radio 3&quot;,&quot;t&quot;:6.5,&quot;ready&quot;:4,&quot;net&quot;:2,&quot;buf&quot;:8.8,&quot;max&quot;:8472}
+Rai Radio 3 16s {&quot;s&quot;:&quot;Now playing: Rai Radio 3&quot;,&quot;t&quot;:10.5,&quot;ready&quot;:4,&quot;net&quot;:2,&quot;buf&quot;:12.7,&quot;max&quot;:5538}
+Rai Radio 3 20s {&quot;s&quot;:&quot;Now playing: Rai Radio 3&quot;,&quot;t&quot;:14.5,&quot;ready&quot;:4,&quot;net&quot;:2,&quot;buf&quot;:16.8,&quot;max&quot;:9407}
+SRF 3 4s {&quot;s&quot;:&quot;Now playing: SRF 3&quot;,&quot;t&quot;:3.6,&quot;ready&quot;:3,&quot;net&quot;:2,&quot;buf&quot;:5.8,&quot;max&quot;:7075}
+SRF 3 8s {&quot;s&quot;:&quot;Now playing: SRF 3&quot;,&quot;t&quot;:7.6,&quot;ready&quot;:3,&quot;net&quot;:2,&quot;buf&quot;:9.8,&quot;max&quot;:3327}
+SRF 3 12s {&quot;s&quot;:&quot;Now playing: SRF 3&quot;,&quot;t&quot;:11.6,&quot;ready&quot;:3,&quot;net&quot;:2,&quot;buf&quot;:13.8,&quot;max&quot;:4205}
+SRF 3 16s {&quot;s&quot;:&quot;Now playing: SRF 3&quot;,&quot;t&quot;:15.6,&quot;ready&quot;:3,&quot;net&quot;:2,&quot;buf&quot;:17.8,&quot;max&quot;:4780}
+SRF 3 20s {&quot;s&quot;:&quot;Now playing: SRF 3&quot;,&quot;t&quot;:19.6,&quot;ready&quot;:3,&quot;net&quot;:2,&quot;buf&quot;:21.8,&quot;max&quot;:5028}</pre></details><div class="answer"><time>13:34:35</time><p>24.12.2026, 13:32 Uhr</p>
+<p><b>Rai funktioniert jetzt wieder.</b> Im Browser-Test liefen Rai Radio 1 und 3 mit Signal. Der Start dauert etwa 5 bis 8 Sekunden, so lange steht „Buffering“ da. Lade die Seite neu und warte nach der Senderwahl kurz. Rai Radio 2 habe ich nur per <code>curl</code> und 5 s lang im Browser geprüft, wo es noch pufferte.</p>
+<p><b>Ursache:</b> Rai leitet auf einen anderen Server weiter, und bei dieser Weiterleitung fehlt der CORS-Header. Seit dem Einbau der Analyse verlangt der Browser ihn, sonst spielt er nicht. Meine frühere Aussage, alle Sender lieferten diese Header, war für Rai falsch: Ich hatte die Weiterleitung nicht einzeln geprüft.</p>
+<p><b>Einschränkung:</b> Ich habe jetzt die Adresse des Zielservers (<code>icestr-9511ff7r45b03c2.rai.it</code>) direkt eingetragen. Sie war bei sechs Abfragen gleich, Rai kann sie aber jederzeit ändern. Falls Rai wieder ausfällt, ist das der erste Verdacht.</p>
+<p><b>Stand der Phasencodierung:</b> Sie ist bereits in der Datei. Die Syntax stimmt, und mit eingeschaltetem Coding kam im Browser Ton in Echtzeit heraus. Ob sie besser klingt, habe ich noch nicht gemessen, weil du den Lauf abgebrochen hast. Soll ich die Messung nachholen, oder hörst du zuerst selbst rein?</p></div></details><details class="turn" id="t10"><summary><time>24.12.2026 13:36:02</time> <b>10. ist die phase jetzt auch codiert</b> <span>(0 Toolaufrufe, bis 13:36:07)</span></summary><div class="prompt">ist die phase jetzt auch codiert</div><div class="answer"><time>13:36:07</time><p>24.12.2026, 13:36 Uhr</p>
+<p><b>Ja, die Phase ist jetzt codiert.</b> Pro Messung und Band gibt es zwei Werte:</p>
+<table><tr><th>Wert</th><th>Format</th><th>Bedeutung</th></tr><tr><td>Amplitude</td><td>16 Bit (0 bis 65535)</td><td>Stärke des Bandes</td></tr><tr><td>Phase</td><td>16 Bit (0 bis 65535)</td><td>0° bis 360°</td></tr></table>
+<p>Das sind 144 Bänder × 2 Werte × 100 Messungen pro Sekunde, also 28 800 Werte oder rund 461 kbit/s. Zum Vergleich: Ein unkomprimiertes Mono-Signal mit 48 kHz und 16 Bit hat 768 kbit/s.</p>
+<ul>
+<li><b>Wiedergabe:</b> Mit „Band coding: on“ wird der Ton nur aus diesen beiden Werten rekonstruiert.
+</li>
+<li><b>Anzeige:</b> In der Tabelle steht die Phase als kleine Zahl unter der Amplitude. Das Balkendiagramm zeigt weiterhin nur die Amplitude.
+</li></ul>
+<p><b>Noch nicht geprüft:</b> Wie nah die Rekonstruktion jetzt am Original ist, habe ich nicht gemessen. Auch die Darstellung der Tabelle habe ich nicht angesehen. Geprüft sind nur die Syntax und dass im Browser Ton herauskommt.</p>
+<p>Bei den hohen Tönen erwarte ich weiterhin Fehler, weil 100 Messungen pro Sekunde dort für eine genaue Phase zu wenig sein dürften. Wenn du willst, messe ich das jetzt.</p></div></details><details class="turn" id="t11"><summary><time>24.12.2026 13:36:47</time> <b>11. codiere phase nur mit 8 bit und die amplitude mit 8 bit logarithmisch</b> <span>(1 Toolaufrufe, bis 13:37:41)</span></summary><div class="prompt">codiere phase nur mit 8 bit und die amplitude mit 8 bit logarithmisch</div><details class="tool"><summary><time>13:37:05</time> <b>Bash</b> Change to 8-bit coding and verify <span>(31.9 s)</span></summary><h5>Aufruf</h5><pre>T=$(mktemp -d) &amp;&amp; cp internetradio.html $T/p16.html &amp;&amp; python3 - &lt;&lt;&#x27;EOF&#x27;
+p=&#x27;internetradio.html&#x27;; s=open(p,encoding=&#x27;utf-8&#x27;).read()
+def rep(old,new):
+    global s
+    assert s.count(old)==1, (old,s.count(old))
+    s=s.replace(old,new)
+
+rep(&#x27;const TURN = 2 * Math.PI;\n&#x27;,&#x27;&#x27;&#x27;const TURN = 2 * Math.PI;
+// Amplitude: 8 bit logarithmic. Code 255 = full scale, one step = DB_STEP,
+// code 1 = -96 dB, code 0 = silence
+const DB_STEP = 96 / 254;
+const encodeAmplitude = a =&gt;
+  a &gt; 0 ? Math.max(0, Math.min(255, Math.round(255 + 20 * Math.log10(a) / DB_STEP))) : 0;
+const decodeAmplitude = c =&gt; c &gt; 0 ? Math.pow(10, (c - 255) * DB_STEP / 20) : 0;
+&#x27;&#x27;&#x27;)
+rep(&#x27;new Uint16Array(2 * BANDS)&#x27;,&#x27;new Uint8Array(2 * BANDS)&#x27;)
+rep(&#x27;Math.round(Math.min(1, Math.hypot(re, im) * scale) * 65535);&#x27;,&#x27;encodeAmplitude(Math.hypot(re, im) * scale);&#x27;)
+rep(&#x27;&#x27;&#x27;      // 16 bit for a full turn; the typed array wraps 65536 back to 0
+      this.frame[BANDS + this.band] = Math.round((phase / TURN % 1 + 1) * 65536);&#x27;&#x27;&#x27;,&#x27;&#x27;&#x27;      // 8 bit for a full turn; the typed array wraps 256 back to 0
+      this.frame[BANDS + this.band] = Math.round((phase / TURN % 1 + 1) * 256);&#x27;&#x27;&#x27;)
+rep(&#x27;only the 16-bit values&#x27;,&#x27;only the 8-bit codes&#x27;)
+rep(&#x27;frame[BANDS + k] / 65536 * TURN&#x27;,&#x27;frame[BANDS + k] / 256 * TURN&#x27;)
+rep(&#x27;(frame[k] / 65535 * this.norm[k] - this.amp[k])&#x27;,&#x27;(decodeAmplitude(frame[k]) * this.norm[k] - this.amp[k])&#x27;)
+rep(&#x27;let latest = new Uint16Array(288);&#x27;,&#x27;let latest = new Uint8Array(288);&#x27;)
+rep(&#x27;const h = Math.max(0, 1 + 20 * Math.log10(v / 65535) / 60) * canvas.height;&#x27;,&#x27;// The code is already logarithmic: 96 dB over 254 steps\n      const h = v ? Math.max(0, 1 + (v - 255) * (96 / 254) / 60) * canvas.height : 0;&#x27;)
+rep(&#x27;Per band: amplitude 0 to 65535 and phase 0 to 65535 (= 0° to 360°), 16 bit each.&#x27;,&#x27;Per band 8 bit each: amplitude logarithmic (255 = full scale, 0.38 dB per step, 1 = -96 dB, 0 = silence) and phase (0 to 255 = 0° to 360°).&#x27;)
+open(p,&#x27;w&#x27;,encoding=&#x27;utf-8&#x27;).write(s)
+EOF
+grep -nE &#x27;65535|65536|16.bit|Uint16&#x27; internetradio.html
+for re in &#x27;^&lt;script&gt;&#x27; &#x27;^&lt;script id=&quot;analyzer&quot;&#x27;; do sed -n &quot;/$re/,/^&lt;\/script&gt;/p&quot; internetradio.html | sed &#x27;1d;$d&#x27; | node --check - &amp;&amp; echo OK; done
+# compare 8-bit against 16-bit reconstruction on a real clip
+mkdir $T/clip; curl -sL -m 15 -o $T/clip/a.mp3 https://stream.srg-ssr.ch/m/drs3/mp3_128; ffmpeg -v error -i $T/clip/a.mp3 -t 8 -ac 1 -ar 48000 -f f32le $T/clip/a.raw
+cat &gt; $T/cmp.js &lt;&lt;&#x27;EOF&#x27;
+const fs=require(&#x27;fs&#x27;);const [,,a,b,raw]=process.argv;
+function run(h){const code=fs.readFileSync(h,&#x27;utf8&#x27;).match(/&lt;script id=&quot;analyzer&quot;[^&gt;]*&gt;([\s\S]*?)&lt;\/script&gt;/)[1];
+ let C;new Function(&#x27;AudioWorkletProcessor&#x27;,&#x27;registerProcessor&#x27;,&#x27;sampleRate&#x27;,code)(class{constructor(){this.port={postMessage(){}}}},(n,c)=&gt;C=c,48000);
+ const r=fs.readFileSync(raw),x=new Float32Array(r.buffer.slice(r.byteOffset,r.byteOffset+r.length)),p=new C(),y=new Float32Array(x.length);
+ for(let i=0;i+128&lt;=x.length;i+=128){const o=new Float32Array(128);p.process([[x.subarray(i,i+128)]],[[o]]);y.set(o,i)}return y}
+const u=run(a),v=run(b);let s=0,e=0,eu=0,ev=0;for(let i=48000;i&lt;u.length;i++){s+=u[i]**2;e+=(u[i]-v[i])**2;ev+=v[i]**2}
+console.log(&#x27;16 bit vs 8 bit: difference&#x27;,(10*Math.log10(e/s)).toFixed(1),&#x27;dB below signal; level change&#x27;,(10*Math.log10(ev/s)).toFixed(2),&#x27;dB&#x27;)
+EOF
+node $T/cmp.js $T/p16.html internetradio.html $T/clip/a.raw
+mkdir $T/prof
+cat &gt; $T/t.mjs &lt;&lt;&#x27;EOF&#x27;
+const port=(await import(&#x27;node:fs&#x27;)).readFileSync(process.argv[2]+&#x27;/DevToolsActivePort&#x27;,&#x27;utf8&#x27;).split(&#x27;\n&#x27;)[0];
+const tab=(await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t=&gt;t.type===&#x27;page&#x27;);
+const ws=new WebSocket(tab.webSocketDebuggerUrl); await new Promise(r=&gt;ws.onopen=r);
+let id=0; const wait={};
+ws.onmessage=e=&gt;{const m=JSON.parse(e.data); wait[m.id]?.(m)};
+const ev=async x=&gt;{const m=await new Promise(r=&gt;{wait[++id]=r;ws.send(JSON.stringify({id,method:&#x27;Runtime.evaluate&#x27;,params:{expression:x,awaitPromise:true,returnByValue:true,userGesture:true}}))});return m.result.exceptionDetails?.exception?.description??m.result.result.value};
+const sleep=ms=&gt;new Promise(r=&gt;setTimeout(r,ms));
+await sleep(1000);
+await ev(`[...document.querySelectorAll(&#x27;.menu button&#x27;)].find(b=&gt;b.textContent===&#x27;SRF 3&#x27;).click(); coding.click()`);
+await sleep(6000);
+console.log(await ev(`(async()=&gt;{const an=context.createAnalyser();gain.connect(an);await new Promise(r=&gt;setTimeout(r,1000));const t=new Float32Array(2048);an.getFloatTimeDomainData(t);return JSON.stringify({status:status.textContent,type:latest.constructor.name,len:latest.length,maxAmp:Math.max(...latest.subarray(0,144)),peak:+Math.max(...t).toFixed(3),cell:cells[60].innerText})})()`));
+ws.close();
+EOF
+&quot;/Applications/Google Chrome.app/Contents/MacOS/Google Chrome&quot; --headless=new --mute-audio --autoplay-policy=no-user-gesture-required --remote-debugging-port=0 --user-data-dir=$T/prof file://~/LogCoding/internetradio.html &gt;/dev/null 2&gt;&amp;1 &amp;
+P=$!; sleep 3; node $T/t.mjs $T/prof; kill $P
+
+# Parameter: {&quot;timeout&quot;: 200000}</pre><h5>Ergebnis (13:37:37)</h5><pre>OK
+OK
+16 bit vs 8 bit: difference -38.9 dB below signal; level change 0.00 dB
+{&quot;status&quot;:&quot;Now playing: SRF 3&quot;,&quot;type&quot;:&quot;Uint8Array&quot;,&quot;len&quot;:288,&quot;maxAmp&quot;:196,&quot;peak&quot;:0.218,&quot;cell&quot;:&quot;138\n240&quot;}</pre></details><div class="answer"><time>13:37:41</time><p>24.12.2026, 13:36 Uhr</p>
+<p>Umgestellt: Pro Band gibt es jetzt <b>8 Bit Phase</b> und <b>8 Bit logarithmische Amplitude</b>.</p>
+<table><tr><th>Wert</th><th>Codierung</th></tr><tr><td>Amplitude</td><td>255 = Vollaussteuerung, Schritte zu 0,38 dB, 1 = −96 dB, 0 = Stille</td></tr><tr><td>Phase</td><td>0 bis 255 = 0° bis 360° (Schritte zu 1,4°)</td></tr></table>
+<ul>
+<li><b>Datenrate:</b> Sie halbiert sich von rund 461 auf 230 kbit/s (144 Bänder × 2 Byte × 100 pro Sekunde).
+</li>
+<li><b>Wiedergabe:</b> Der Ton wird nur aus diesen 8-Bit-Codes rekonstruiert.
+</li>
+<li><b>Anzeige:</b> Die Tabelle zeigt die Codes, oben die Amplitude und darunter klein die Phase. Die Balken stellen die Amplitude wie bisher in dB dar.
+</li></ul>
+<p><b>Test:</b> Ich habe 8 s SRF 3 mit 16 und mit 8 Bit rekonstruiert. Der Unterschied liegt 39 dB unter dem Signal, der Pegel ist gleich. Ich erwarte, dass man das kaum hört, angehört habe ich es aber nicht. Im Browser läuft die neue Fassung.</p>
+<p>Der Vergleich sagt nur, dass 8 Bit fast so gut sind wie 16 Bit. Wie nah die Rekonstruktion am <b>Original</b> ist, ist weiterhin nicht gemessen. Lade die Seite neu, um sie zu hören.</p></div></details><details class="turn" id="t12"><summary><time>24.12.2026 13:39:45</time> <b>12. gehe zurück auf 12 halbtöne pro oktave</b> <span>(1 Toolaufrufe, bis 13:41:12)</span></summary><div class="prompt">gehe zurück auf 12 halbtöne pro oktave</div><details class="tool"><summary><time>13:39:57</time> <b>Bash</b> Switch back to 12 bands per octave and test <span>(70.6 s)</span></summary><h5>Aufruf</h5><pre>T=$(mktemp -d) &amp;&amp; cp internetradio.html $T/p24.html &amp;&amp; python3 - &lt;&lt;&#x27;EOF&#x27;
+p=&#x27;internetradio.html&#x27;; s=open(p,encoding=&#x27;utf-8&#x27;).read()
+def rep(old,new,count=1):
+    global s
+    assert s.count(old)==count, (old,s.count(old))
+    s=s.replace(old,new)
+rep(&#x27;const STEPS = 24;                         // bands per octave (quarter tones)&#x27;,&#x27;const STEPS = 12;                         // bands per octave (semitones)&#x27;)
+rep(&#x27;Math.pow(2, 1 / 24) - 1&#x27;,&#x27;Math.pow(2, 1 / 12) - 1&#x27;)
+rep(&#x27;144 quarter-tone bands (24 per octave)&#x27;,&#x27;72 semitone bands (12 per octave)&#x27;)
+rep(&#x27;// 144 amplitudes followed by 144 phases&#x27;,&#x27;// 72 amplitudes followed by 72 phases&#x27;)
+rep(&#x27;new Uint8Array(288)&#x27;,&#x27;new Uint8Array(144)&#x27;)
+rep(&#x27;latest.subarray(0, 144)&#x27;,&#x27;latest.subarray(0, 72)&#x27;)
+rep(&#x27;latest[144 + k]&#x27;,&#x27;latest[72 + k]&#x27;)
+rep(&#x27;draw.fillRect(k * 8 + 1, canvas.height - h, 6, h);&#x27;,&#x27;draw.fillRect(k * 16 + 1, canvas.height - h, 14, h);&#x27;)
+i=s.index(&#x27;// Two rows per octave&#x27;); j=s.index(&#x27;let shown;&#x27;)
+s=s[:i]+&#x27;&#x27;&#x27;for (let octave = 0; octave &lt; 6; octave++) {
+  const row = body.insertRow();
+  row.append(Object.assign(document.createElement(&quot;th&quot;), { textContent: 2 + octave }));
+  for (let n = 0; n &lt; 12; n++) cells.push(row.insertCell());
+}
+
+&#x27;&#x27;&#x27;+s[j:]
+open(p,&#x27;w&#x27;,encoding=&#x27;utf-8&#x27;).write(s)
+EOF
+grep -nE &#x27;144|288|24\b|[Qq]uarter&#x27; internetradio.html
+for re in &#x27;^&lt;script&gt;&#x27; &#x27;^&lt;script id=&quot;analyzer&quot;&#x27;; do sed -n &quot;/$re/,/^&lt;\/script&gt;/p&quot; internetradio.html | sed &#x27;1d;$d&#x27; | node --check - &amp;&amp; echo OK; done
+OLD=/tmp/tmp.vLTBqq4yEN
+node $OLD/eval.js $T/p24.html internetradio.html $OLD/clip 2&gt;&amp;1 | grep -E &#x27;^(a|b) &#x27;
+# eval.js writes its own wav files: keep the comparison folder current
+cp $OLD/clip/a_new.wav coding_vergleich/a_12_phase8.wav; cp $OLD/clip/b_new.wav coding_vergleich/b_12_phase8.wav
+mkdir $T/prof
+cat &gt; $T/t.mjs &lt;&lt;&#x27;EOF&#x27;
+const port=(await import(&#x27;node:fs&#x27;)).readFileSync(process.argv[2]+&#x27;/DevToolsActivePort&#x27;,&#x27;utf8&#x27;).split(&#x27;\n&#x27;)[0];
+const tab=(await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t=&gt;t.type===&#x27;page&#x27;);
+const ws=new WebSocket(tab.webSocketDebuggerUrl); await new Promise(r=&gt;ws.onopen=r);
+let id=0; const wait={};
+ws.onmessage=e=&gt;{const m=JSON.parse(e.data); wait[m.id]?.(m)};
+const ev=async x=&gt;{const m=await new Promise(r=&gt;{wait[++id]=r;ws.send(JSON.stringify({id,method:&#x27;Runtime.evaluate&#x27;,params:{expression:x,awaitPromise:true,returnByValue:true,userGesture:true}}))});return m.result.exceptionDetails?.exception?.description??m.result.result.value};
+const sleep=ms=&gt;new Promise(r=&gt;setTimeout(r,ms));
+await sleep(1000);
+await ev(`[...document.querySelectorAll(&#x27;.menu button&#x27;)].find(b=&gt;b.textContent===&#x27;SRF 3&#x27;).click(); coding.click()`);
+await sleep(6000);
+console.log(await ev(`(async()=&gt;{const an=context.createAnalyser();gain.connect(an);await new Promise(r=&gt;setTimeout(r,1000));const t=new Float32Array(2048);an.getFloatTimeDomainData(t);return JSON.stringify({status:status.textContent,len:latest.length,cells:document.querySelectorAll(&#x27;td&#x27;).length,maxAmp:Math.max(...latest.subarray(0,72)),peak:+Math.max(...t).toFixed(3)})})()`));
+ws.close();
+EOF
+&quot;/Applications/Google Chrome.app/Contents/MacOS/Google Chrome&quot; --headless=new --mute-audio --autoplay-policy=no-user-gesture-required --remote-debugging-port=0 --user-data-dir=$T/prof file://~/LogCoding/internetradio.html &gt;/dev/null 2&gt;&amp;1 &amp;
+P=$!; sleep 3; node $T/t.mjs $T/prof; kill $P
+
+# Parameter: {&quot;timeout&quot;: 400000}</pre><h5>Ergebnis (13:41:08)</h5><pre>353:let latest = new Uint8Array(144);
+OK
+OK
+a old 2.21 dB (lag 283 ms) | new 2.75 dB (lag 149 ms) | new cpu 1.2 s for 12 s
+b old 1.72 dB (lag 283 ms) | new 1.96 dB (lag 149 ms) | new cpu 1.2 s for 12 s
+{&quot;status&quot;:&quot;Now playing: SRF 3&quot;,&quot;len&quot;:144,&quot;cells&quot;:72,&quot;maxAmp&quot;:190,&quot;peak&quot;:0.223}</pre></details><div class="answer"><time>13:41:12</time><p>24.12.2026, 13:39 Uhr</p>
+<p>Die Seite arbeitet wieder mit <b>12 Halbtönen pro Oktave</b>, also 72 Bändern von C2 bis B7. Phase und logarithmische Amplitude bleiben bei je 8 Bit.</p>
+<ul>
+<li><b>Datenrate:</b> 115 kbit/s (72 Bänder × 2 Byte × 100 pro Sekunde).
+</li>
+<li><b>Anzeige:</b> 72 Balken und eine Tabelle mit einer Zeile je Oktave.
+</li>
+<li><b>Verzögerung:</b> etwa 0,15 s.
+</li></ul>
+<p>Im Browser läuft die Wiedergabe mit SRF 3.</p>
+<table><tr><th>Abweichung vom Originalspektrum (kleiner ist besser)</th><th>24 Bänder mit Phase</th><th>12 Bänder mit Phase</th></tr><tr><td>SRF 3 (12 s)</td><td>2,21 dB</td><td>2,75 dB</td></tr><tr><td>Ö1 (12 s)</td><td>1,72 dB</td><td>1,96 dB</td></tr></table>
+<p>Nach dieser Messung sind 12 Bänder etwas schlechter als 24, brauchen aber nur die halbe Datenrate und reagieren schneller. Die Messung erfasst nur die Lautstärkeverteilung über Frequenz und Zeit, nicht den Höreindruck. Zum Anhören liegen die neuen Proben als <code>a_12_phase8.wav</code> und <code>b_12_phase8.wav</code> in <code>coding_vergleich/</code>.</p></div></details><details class="turn" id="t13"><summary><time>24.12.2026 13:41:52</time> <b>13. sie sind deutlich schlechter zurück auf 24</b> <span>(2 Toolaufrufe, bis 13:42:02)</span></summary><div class="prompt">sie sind deutlich schlechter zurück auf 24</div><details class="tool err"><summary><time>13:41:56</time> <b>Bash</b> Restore the saved 24-band version <span>(0.3 s · Fehler/Abbruch)</span></summary><h5>Aufruf</h5><pre>B=$(find &quot;${TMPDIR:-/tmp}&quot; -maxdepth 2 -name p24.html 2&gt;/dev/null) &amp;&amp; echo &quot;$B&quot; &amp;&amp; cp &quot;$B&quot; internetradio.html &amp;&amp; grep -nE &#x27;const STEPS|const rai|DB_STEP =|new Uint8Array\(2|latest = new&#x27; internetradio.html &amp;&amp; for re in &#x27;^&lt;script&gt;&#x27; &#x27;^&lt;script id=&quot;analyzer&quot;&#x27;; do sed -n &quot;/$re/,/^&lt;\/script&gt;/p&quot; internetradio.html | sed &#x27;1d;$d&#x27; | node --check - &amp;&amp; echo OK; done</pre><h5>Ergebnis (13:41:56)</h5><pre>Exit code 1</pre></details><details class="tool"><summary><time>13:41:58</time> <b>Bash</b> Find backup and restore 24-band version <span>(1.3 s)</span></summary><h5>Aufruf</h5><pre>cd ~/LogCoding; B=$(find &quot;${TMPDIR:-/tmp}/&quot; -maxdepth 2 -name p24.html 2&gt;/dev/null | head -1); echo &quot;backup: $B&quot;; [ -n &quot;$B&quot; ] &amp;&amp; cp &quot;$B&quot; internetradio.html; grep -nE &#x27;const STEPS|const rai|DB_STEP =|new Uint8Array\(2|latest = new&#x27; internetradio.html; for re in &#x27;^&lt;script&gt;&#x27; &#x27;^&lt;script id=&quot;analyzer&quot;&#x27;; do sed -n &quot;/$re/,/^&lt;\/script&gt;/p&quot; internetradio.html | sed &#x27;1d;$d&#x27; | node --check - &amp;&amp; echo OK; done</pre><h5>Ergebnis (13:42:00)</h5><pre>backup: /tmp/tmp.BNm6aCcasE/p24.html
+64:const STEPS = 24;                         // bands per octave (quarter tones)
+72:const DB_STEP = 96 / 254;
+142:        this.frame = new Uint8Array(2 * BANDS);
+210:const rai = n =&gt; `https://icestr-9511ff7r45b03c2.rai.it/${n}.mp3`;
+353:let latest = new Uint8Array(288);
+OK
+OK</pre></details><div class="answer"><time>13:42:02</time><p>24.12.2026, 13:41 Uhr</p>
+<p>Die Seite ist wieder auf <b>24 Bändern pro Oktave</b> (144 Bänder), mit 8 Bit Phase und 8 Bit logarithmischer Amplitude. Die Datenrate ist wieder 230 kbit/s, die Verzögerung etwa 0,28 s.</p>
+<p>Ich habe die Sicherung von vor der Umstellung zurückkopiert, also genau den Stand, den ich zuvor im Browser getestet hatte. Der Rai-Fix ist enthalten. Bitte lade die Seite neu.</p></div></details><details class="turn" id="t14"><summary><time>24.12.2026 13:43:02</time> <b>14. there is still  a strong snarl can you improve that</b> <span>(4 Toolaufrufe, bis 13:47:51)</span></summary><div class="prompt">there is still  a strong snarl can you improve that</div><div class="answer"><time>13:43:17</time><p>A snarl is most likely an error in my phase reconstruction, so I&#x27;ll measure it before changing anything. The decoder has to guess how many whole cycles passed between two frames, 10 ms apart. It currently assumes each tone sits close to its band centre, which goes wrong for higher frequencies. It can estimate the real frequency from the neighbouring amplitudes instead. I&#x27;ll test that in scratch copies, without changing your file yet.</p></div><details class="tool"><summary><time>13:43:34</time> <b>Bash</b> Measure distortion of current and improved decoders <span>(73.5 s)</span></summary><h5>Aufruf</h5><pre>cd ~/LogCoding; T=$(mktemp -d); echo $T; cp internetradio.html $T/cur.html
+python3 - $T &lt;&lt;&#x27;EOF&#x27;
+import sys; T=sys.argv[1]
+s=open(T+&#x27;/cur.html&#x27;,encoding=&#x27;utf-8&#x27;).read()
+def sub(s,a,b,new):
+    i=s.index(a); j=s.index(b); return s[:i]+new+s[j:]
+
+# B: unwrap the phase around the frequency of the nearest spectral peak
+B=&#x27;&#x27;&#x27;  // Frequency (radians per sample) of the spectral peak each band belongs to,
+  // interpolated between bands from the logarithmic amplitude codes
+  peakSteps(frame) {
+    return this.kernels.map((kernel, k) =&gt; {
+      let p = k;
+      for (;;) {
+        if (p + 1 &lt; BANDS &amp;&amp; frame[p + 1] &gt; frame[p]) p++;
+        else if (p &gt; 0 &amp;&amp; frame[p - 1] &gt; frame[p]) p--;
+        else break;
+      }
+      if (Math.abs(p - k) &gt; 3 || frame[p] === 0) return kernel.step;
+      let shift = 0;
+      if (p &gt; 0 &amp;&amp; p &lt; BANDS - 1) {
+        const curve = frame[p - 1] - 2 * frame[p] + frame[p + 1];
+        if (curve &lt; 0) shift = 0.5 * (frame[p - 1] - frame[p + 1]) / curve;
+      }
+      return this.kernels[p].step * Math.pow(2, shift / STEPS);
+    });
+  }
+
+  // The reconstruction uses only the 8-bit codes. Over one frame interval each
+  // oscillator glides so that it arrives at the coded amplitude and phase.
+  setTargets(frame) {
+    this.left = this.hop;
+    const steps = this.peakSteps(frame);
+    for (let k = 0; k &lt; BANDS; k++) {
+      const step = steps[k];
+      const target = frame[BANDS + k] / 256 * TURN;
+      let error = (target - this.phase[k] - step * this.hop) % TURN;
+      if (error &gt; Math.PI) error -= TURN;
+      if (error &lt; -Math.PI) error += TURN;
+      this.inc[k] = step + error / this.hop;
+      this.slope[k] = (decodeAmplitude(frame[k]) * this.norm[k] - this.amp[k]) / this.hop;
+    }
+  }
+
+&#x27;&#x27;&#x27;
+a=&#x27;  // The reconstruction uses only the 8-bit codes&#x27;; b=&#x27;  synthesize() {&#x27;
+sb=sub(s,a,b,B); open(T+&#x27;/peak.html&#x27;,&#x27;w&#x27;).write(sb)
+
+# C: additionally a cubic phase curve, so the frequency has no jumps at frame borders
+C=B[:B.index(&#x27;  // The reconstruction uses only&#x27;)]+&#x27;&#x27;&#x27;  // The reconstruction uses only the 8-bit codes. Over one frame interval each
+  // oscillator follows a cubic phase curve to the coded phase and frequency.
+  setTargets(frame) {
+    const T = this.hop;
+    this.left = T;
+    const steps = this.peakSteps(frame);
+    for (let k = 0; k &lt; BANDS; k++) {
+      const w0 = this.freq[k], w1 = steps[k];
+      const target = frame[BANDS + k] / 256 * TURN;
+      let d = (target - this.phase[k] - (w0 + w1) * T / 2) % TURN;
+      if (d &gt; Math.PI) d -= TURN;
+      if (d &lt; -Math.PI) d += TURN;
+      d += (w1 - w0) * T / 2;               // phase left after advancing with w0
+      const a = 3 * d / (T * T) - (w1 - w0) / T;
+      const b = -2 * d / (T * T * T) + (w1 - w0) / (T * T);
+      this.inc[k] = w0 + a + b;
+      this.acc[k] = 2 * a + 6 * b;
+      this.jerk[k] = 6 * b;
+      this.freq[k] = w1;
+      this.slope[k] = (decodeAmplitude(frame[k]) * this.norm[k] - this.amp[k]) / T;
+    }
+  }
+
+&#x27;&#x27;&#x27;
+sc=sub(s,a,b,C)
+sc=sc.replace(&#x27;    this.left = 0;                          // samples left in the current ramp\n&#x27;,&#x27;&#x27;&#x27;    this.left = 0;                          // samples left in the current ramp
+    this.acc = new Float64Array(BANDS);     // first and second change of inc
+    this.jerk = new Float64Array(BANDS);
+    this.freq = Float64Array.from(this.kernels, k =&gt; k.step);  // frequency at the ramp end
+&#x27;&#x27;&#x27;)
+sc=sc.replace(&#x27;&#x27;&#x27;      if (ramp) this.amp[k] += this.slope[k];
+      this.phase[k] += this.inc[k];&#x27;&#x27;&#x27;,&#x27;&#x27;&#x27;      this.phase[k] += this.inc[k];
+      if (ramp) {
+        this.amp[k] += this.slope[k];
+        this.inc[k] += this.acc[k];
+        this.acc[k] += this.jerk[k];
+      }&#x27;&#x27;&#x27;)
+open(T+&#x27;/cubic.html&#x27;,&#x27;w&#x27;).write(sc)
+# information only: variant B at 200 frames per second
+open(T+&#x27;/peak200.html&#x27;,&#x27;w&#x27;).write(sb.replace(&#x27;const RATE = 100;&#x27;,&#x27;const RATE = 200;&#x27;))
+EOF
+cat &gt; $T/m.js &lt;&lt;&#x27;EOF&#x27;
+const fs=require(&#x27;fs&#x27;);const T=process.argv[2],SR=48000;
+function run(h,x){const code=fs.readFileSync(`${T}/${h}.html`,&#x27;utf8&#x27;).match(/&lt;script id=&quot;analyzer&quot;[^&gt;]*&gt;([\s\S]*?)&lt;\/script&gt;/)[1];
+ let C;new Function(&#x27;AudioWorkletProcessor&#x27;,&#x27;registerProcessor&#x27;,&#x27;sampleRate&#x27;,code)(class{constructor(){this.port={postMessage(){}}}},(n,c)=&gt;C=c,SR);
+ const p=new C(),y=new Float32Array(x.length);for(let i=0;i+128&lt;=x.length;i+=128){const o=new Float32Array(128);p.process([[x.subarray(i,i+128)]],[[o]]);y.set(o,i)}return y}
+const V=[&#x27;cur&#x27;,&#x27;peak&#x27;,&#x27;cubic&#x27;,&#x27;peak200&#x27;];
+// steady tones between band centres: everything that is not the tone is distortion
+for(const hz of [337,1013,2027,3050]){const x=Float32Array.from({length:SR*2},(_,i)=&gt;.3*Math.sin(2*Math.PI*hz*i/SR));
+ console.log(hz+&#x27; Hz distortion:&#x27;,V.map(v=&gt;{const y=run(v,x);let cc=0,ss=0,e=0;const a=SR,b=SR*2-128;for(let t=a;t&lt;b;t++){const w=2*Math.PI*hz*t/SR;cc+=y[t]*Math.cos(w);ss+=y[t]*Math.sin(w)}
+ const n=b-a;cc*=2/n;ss*=2/n;let r=0;for(let t=a;t&lt;b;t++){const w=2*Math.PI*hz*t/SR,f=cc*Math.cos(w)+ss*Math.sin(w);r+=(y[t]-f)**2;e+=f*f}return v+&#x27; &#x27;+(10*Math.log10(r/e)).toFixed(1)}).join(&#x27; | &#x27;),&#x27;dB&#x27;)}
+function bandpass(x){const M=600,h=[];for(let i=-M;i&lt;=M;i++){const s=f=&gt;i?Math.sin(2*Math.PI*f*i/SR)/(Math.PI*i):2*f/SR;h.push((s(4000)-s(64))*(.54+.46*Math.cos(Math.PI*i/M)))}
+ const y=new Float32Array(x.length);for(let t=M;t&lt;x.length-M;t++){let a=0;for(let i=0;i&lt;h.length;i++)a+=h[i]*x[t+i-M];y[t]=a}return y}
+for(const f of [&#x27;srf&#x27;,&#x27;oe1&#x27;]){const r=fs.readFileSync(`${T}/clip/${f}.raw`),x=new Float32Array(r.buffer.slice(r.byteOffset,r.byteOffset+r.length)),ref=bandpass(x);
+ console.log(f+&#x27; SNR:&#x27;,V.map(v=&gt;{const y=run(v,x);let best=-99;for(let l=Math.round(.270*SR);l&lt;.295*SR;l++){let s=0,c=0,yy=0;for(let t=SR;t&lt;SR*9;t+=3){s+=ref[t]**2;c+=ref[t]*y[t+l];yy+=y[t+l]**2}const q=10*Math.log10(s/(s-c*c/yy));if(q&gt;best)best=q}
+ const b=Buffer.alloc(44+y.length*2);b.write(&#x27;RIFF&#x27;);b.writeUInt32LE(36+y.length*2,4);b.write(&#x27;WAVEfmt &#x27;,8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(SR,24);b.writeUInt32LE(SR*2,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write(&#x27;data&#x27;,36);b.writeUInt32LE(y.length*2,40);y.forEach((s,i)=&gt;b.writeInt16LE(Math.round(Math.max(-1,Math.min(1,s))*32767),44+i*2));fs.writeFileSync(`${T}/clip/${f}_${v}.wav`,b);
+ return v+&#x27; &#x27;+best.toFixed(1)}).join(&#x27; | &#x27;),&#x27;dB&#x27;)}
+EOF
+mkdir $T/clip
+curl -sL -m 18 -o $T/clip/srf.mp3 https://stream.srg-ssr.ch/m/drs3/mp3_128
+curl -sL -m 18 -H &#x27;User-Agent: Mozilla/5.0&#x27; -o $T/clip/oe1.mp3 https://orf-live.ors-shoutcast.at/oe1-q2a
+for f in srf oe1; do ffmpeg -v error -i $T/clip/$f.mp3 -t 10 -ac 1 -ar 48000 -f f32le $T/clip/$f.raw; done
+node $T/m.js $T
+
+# Parameter: {&quot;timeout&quot;: 600000}</pre><h5>Ergebnis (13:44:48)</h5><pre>/tmp/tmp.G4TWg6id1l
+337 Hz distortion: cur -45.6 | peak -45.6 | cubic -44.9 | peak200 -46.1 dB
+1013 Hz distortion: cur -39.2 | peak -46.0 | cubic -45.1 | peak200 -46.6 dB
+2027 Hz distortion: cur -2.4 | peak -46.3 | cubic -45.2 | peak200 -48.6 dB
+3050 Hz distortion: cur -2.6 | peak -48.3 | cubic -38.6 | peak200 -55.7 dB
+srf SNR: cur 13.6 | peak 14.0 | cubic 15.1 | peak200 18.4 dB
+oe1 SNR: cur 20.0 | peak 15.7 | cubic 16.7 | peak200 20.1 dB</pre></details><details class="tool"><summary><time>13:44:53</time> <b>Bash</b> Test frequency thresholds for the estimate <span>(50.7 s)</span></summary><h5>Aufruf</h5><pre>T=/tmp/tmp.G4TWg6id1l
+python3 - $T &lt;&lt;&#x27;EOF&#x27;
+import sys; T=sys.argv[1]
+for src,pre in ((&#x27;peak&#x27;,&#x27;h&#x27;),(&#x27;cubic&#x27;,&#x27;c&#x27;)):
+    s=open(f&#x27;{T}/{src}.html&#x27;).read()
+    for hz in (800,1200,1700):
+        old=&#x27;if (Math.abs(p - k) &gt; 3 || frame[p] === 0) return kernel.step;&#x27;
+        assert old in s
+        open(f&#x27;{T}/{pre}{hz}.html&#x27;,&#x27;w&#x27;).write(s.replace(old,f&#x27;if (kernel.f &lt; {hz} || Math.abs(p - k) &gt; 3 || frame[p] === 0) return kernel.step;&#x27;))
+EOF
+sed -i &#x27;&#x27; &quot;s/const V=\[[^]]*\];/const V=[&#x27;h800&#x27;,&#x27;h1200&#x27;,&#x27;h1700&#x27;,&#x27;c800&#x27;,&#x27;c1200&#x27;,&#x27;c1700&#x27;];/&quot; $T/m.js; node $T/m.js $T
+
+# Parameter: {&quot;timeout&quot;: 600000}</pre><h5>Ergebnis (13:45:44)</h5><pre>337 Hz distortion: h800 -45.6 | h1200 -45.6 | h1700 -45.6 | c800 -44.6 | c1200 -44.6 | c1700 -44.6 dB
+1013 Hz distortion: h800 -46.0 | h1200 -39.2 | h1700 -39.2 | c800 -45.1 | c1200 -42.7 | c1700 -42.7 dB
+2027 Hz distortion: h800 -46.3 | h1200 -46.3 | h1700 -46.3 | c800 -45.2 | c1200 -45.2 | c1700 -45.2 dB
+3050 Hz distortion: h800 -48.3 | h1200 -48.3 | h1700 -48.3 | c800 -38.6 | c1200 -38.6 | c1700 -38.6 dB
+srf SNR: h800 14.1 | h1200 14.4 | h1700 15.1 | c800 15.2 | c1200 15.4 | c1700 15.9 dB
+oe1 SNR: h800 15.8 | h1200 16.1 | h1700 16.5 | c800 16.9 | c1200 17.1 | c1700 17.4 dB</pre></details><details class="tool"><summary><time>13:45:51</time> <b>Bash</b> Test how many neighbour bands follow a peak <span>(67.8 s)</span></summary><h5>Aufruf</h5><pre>T=/tmp/tmp.G4TWg6id1l
+python3 - $T &lt;&lt;&#x27;EOF&#x27;
+import sys; T=sys.argv[1]
+for src,pre in ((&#x27;h1700&#x27;,&#x27;d&#x27;),(&#x27;c1700&#x27;,&#x27;e&#x27;)):
+    s=open(f&#x27;{T}/{src}.html&#x27;).read()
+    for d in (1,2):
+        for hz in (800,1700):
+            old=&#x27;if (kernel.f &lt; 1700 || Math.abs(p - k) &gt; 3&#x27;
+            assert old in s
+            open(f&#x27;{T}/{pre}{d}_{hz}.html&#x27;,&#x27;w&#x27;).write(s.replace(old,f&#x27;if (kernel.f &lt; {hz} || Math.abs(p - k) &gt; {d}&#x27;))
+EOF
+sed -i &#x27;&#x27; &quot;s/const V=\[[^]]*\];/const V=[&#x27;d1_800&#x27;,&#x27;d1_1700&#x27;,&#x27;d2_800&#x27;,&#x27;d2_1700&#x27;,&#x27;e1_800&#x27;,&#x27;e1_1700&#x27;,&#x27;e2_800&#x27;,&#x27;e2_1700&#x27;];/&quot; $T/m.js; node $T/m.js $T
+
+# Parameter: {&quot;timeout&quot;: 600000}</pre><h5>Ergebnis (13:46:59)</h5><pre>337 Hz distortion: d1_800 -45.6 | d1_1700 -45.6 | d2_800 -45.6 | d2_1700 -45.6 | e1_800 -44.6 | e1_1700 -44.6 | e2_800 -44.6 | e2_1700 -44.6 dB
+1013 Hz distortion: d1_800 -39.2 | d1_1700 -39.2 | d2_800 -45.9 | d2_1700 -39.2 | e1_800 -40.3 | e1_1700 -42.7 | e2_800 -44.6 | e2_1700 -42.7 dB
+2027 Hz distortion: d1_800 -40.4 | d1_1700 -40.4 | d2_800 -46.5 | d2_1700 -46.5 | e1_800 -41.9 | e1_1700 -41.9 | e2_800 -45.3 | e2_1700 -45.3 dB
+3050 Hz distortion: d1_800 -36.8 | d1_1700 -36.8 | d2_800 -44.4 | d2_1700 -44.4 | e1_800 -34.3 | e1_1700 -34.3 | e2_800 -38.1 | e2_1700 -38.1 dB
+srf SNR: d1_800 16.1 | d1_1700 16.0 | d2_800 14.6 | d2_1700 15.3 | e1_800 17.5 | e1_1700 17.2 | e2_800 15.8 | e2_1700 16.2 dB
+oe1 SNR: d1_800 18.6 | d1_1700 18.8 | d2_800 16.5 | d2_1700 17.1 | e1_800 20.3 | e1_1700 20.2 | e2_800 17.9 | e2_1700 18.2 dB</pre></details><details class="tool"><summary><time>13:47:10</time> <b>Bash</b> Apply improved decoder and verify it <span>(37.0 s)</span></summary><h5>Aufruf</h5><pre>cd ~/LogCoding; T=/tmp/tmp.G4TWg6id1l
+cp $T/e1_800.html internetradio.html
+python3 - &lt;&lt;&#x27;EOF&#x27;
+p=&#x27;internetradio.html&#x27;; s=open(p,encoding=&#x27;utf-8&#x27;).read()
+def rep(old,new):
+    global s
+    assert s.count(old)==1, (old,s.count(old))
+    s=s.replace(old,new)
+rep(&#x27;&#x27;&#x27;const TURN = 2 * Math.PI;
+&#x27;&#x27;&#x27;,&#x27;&#x27;&#x27;const TURN = 2 * Math.PI;
+// Above this frequency a band centre is too coarse to count the cycles between
+// two frames, so the frequency is estimated from the spectral peak instead
+const PEAK_FROM = 800;
+&#x27;&#x27;&#x27;)
+rep(&#x27;kernel.f &lt; 800 ||&#x27;,&#x27;kernel.f &lt; PEAK_FROM ||&#x27;)
+open(p,&#x27;w&#x27;,encoding=&#x27;utf-8&#x27;).write(s)
+EOF
+for re in &#x27;^&lt;script&gt;&#x27; &#x27;^&lt;script id=&quot;analyzer&quot;&#x27;; do sed -n &quot;/$re/,/^&lt;\/script&gt;/p&quot; internetradio.html | sed &#x27;1d;$d&#x27; | node --check - &amp;&amp; echo OK; done
+cp internetradio.html $T/final.html
+sed -i &#x27;&#x27; &quot;s/const V=\[[^]]*\];/const V=[&#x27;cur&#x27;,&#x27;final&#x27;];/&quot; $T/m.js; node $T/m.js $T
+cp $T/clip/srf_cur.wav coding_vergleich/srf_before.wav; cp $T/clip/srf_final.wav coding_vergleich/srf_after.wav; cp $T/clip/oe1_cur.wav coding_vergleich/oe1_before.wav; cp $T/clip/oe1_final.wav coding_vergleich/oe1_after.wav
+mkdir $T/prof
+cat &gt; $T/t.mjs &lt;&lt;&#x27;EOF&#x27;
+const port=(await import(&#x27;node:fs&#x27;)).readFileSync(process.argv[2]+&#x27;/DevToolsActivePort&#x27;,&#x27;utf8&#x27;).split(&#x27;\n&#x27;)[0];
+const tab=(await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t=&gt;t.type===&#x27;page&#x27;);
+const ws=new WebSocket(tab.webSocketDebuggerUrl); await new Promise(r=&gt;ws.onopen=r);
+let id=0; const wait={};
+ws.onmessage=e=&gt;{const m=JSON.parse(e.data); wait[m.id]?.(m)};
+const ev=async x=&gt;{const m=await new Promise(r=&gt;{wait[++id]=r;ws.send(JSON.stringify({id,method:&#x27;Runtime.evaluate&#x27;,params:{expression:x,awaitPromise:true,returnByValue:true,userGesture:true}}))});return m.result.exceptionDetails?.exception?.description??m.result.result.value};
+const sleep=ms=&gt;new Promise(r=&gt;setTimeout(r,ms));
+await sleep(1000);
+await ev(`[...document.querySelectorAll(&#x27;.menu button&#x27;)].find(b=&gt;b.textContent===&#x27;SRF 3&#x27;).click(); coding.click()`);
+await sleep(6000);
+console.log(await ev(`(async()=&gt;{const an=context.createAnalyser();gain.connect(an);const a=context.currentTime,w=performance.now();await new Promise(r=&gt;setTimeout(r,8000));const t=new Float32Array(2048);an.getFloatTimeDomainData(t);return JSON.stringify({status:status.textContent,coding:coding.textContent,peak:+Math.max(...t).toFixed(3),audio_s:+(context.currentTime-a).toFixed(2),wall_s:+((performance.now()-w)/1000).toFixed(2)})})()`));
+ws.close();
+EOF
+&quot;/Applications/Google Chrome.app/Contents/MacOS/Google Chrome&quot; --headless=new --mute-audio --autoplay-policy=no-user-gesture-required --remote-debugging-port=0 --user-data-dir=$T/prof file://~/LogCoding/internetradio.html &gt;/dev/null 2&gt;&amp;1 &amp;
+P=$!; sleep 3; node $T/t.mjs $T/prof; kill $P
+
+# Parameter: {&quot;timeout&quot;: 600000}</pre><h5>Ergebnis (13:47:47)</h5><pre>OK
+OK
+337 Hz distortion: cur -45.6 | final -44.6 dB
+1013 Hz distortion: cur -39.2 | final -40.3 dB
+2027 Hz distortion: cur -2.4 | final -41.9 dB
+3050 Hz distortion: cur -2.6 | final -34.3 dB
+srf SNR: cur 13.6 | final 17.5 dB
+oe1 SNR: cur 20.0 | final 20.3 dB
+{&quot;status&quot;:&quot;Now playing: SRF 3&quot;,&quot;coding&quot;:&quot;Band coding: on&quot;,&quot;peak&quot;:0.157,&quot;audio_s&quot;:8.01,&quot;wall_s&quot;:8}</pre></details><div class="answer"><time>13:47:51</time><p>24.12.2026, 13:43 Uhr</p>
+<p>Yes. I found a real bug behind the snarl and fixed it. Reload the page to hear the difference.</p>
+<p><b>Cause:</b> to rebuild a wave, the decoder must know how many full cycles passed between two frames, 10 ms apart. It assumed every tone sat close to its band centre, so at higher frequencies it often guessed wrong and played garbled tones.</p>
+<p><b>Fix:</b> from 800 Hz up, the decoder now estimates the actual frequency from the neighbouring amplitudes. It also glides smoothly between frames instead of jumping. The coded data is unchanged: 24 bands per octave, 8-bit amplitude, 8-bit phase, 100 frames per second.</p>
+<p><b>Distortion on a steady test tone</b> (more negative is better)</p>
+<table><tr><th>Tone</th><th>Before</th><th>After</th></tr><tr><td>1013 Hz</td><td>−39 dB</td><td>−40 dB</td></tr><tr><td>2027 Hz</td><td>−2 dB</td><td>−42 dB</td></tr><tr><td>3050 Hz</td><td>−3 dB</td><td>−34 dB</td></tr></table>
+<p><b>Match with the original on real audio</b> (higher is better): the SRF 3 sample went from 13.6 to 17.5 dB, while the Ö1 sample barely changed (20.0 to 20.3 dB).</p>
+<p>The new version plays in real time in the browser. I can&#x27;t listen to it, so compare <code>srf_before.wav</code> with <code>srf_after.wav</code>, and the two <code>oe1</code> files, in <code>coding_vergleich/</code>.</p>
+<p><b>If some snarl remains:</b> part of it is probably due to the 100 frames per second. In a quick test, 200 frames per second improved the SRF 3 match further, but it doubles the data rate to about 461 kbit/s. I can try that if you like.</p></div></details><details class="turn" id="t15"><summary><time>24.12.2026 13:55:23</time> <b>15. füge eine oktave nach oben hinzu</b> <span>(1 Toolaufrufe, bis 13:56:04)</span></summary><div class="prompt">füge eine oktave nach oben hinzu</div><details class="tool"><summary><time>13:55:36</time> <b>Bash</b> Add a seventh octave and test <span>(23.7 s)</span></summary><h5>Aufruf</h5><pre>cd ~/LogCoding; T=$(mktemp -d); cp internetradio.html $T/six.html
+python3 - &lt;&lt;&#x27;EOF&#x27;
+p=&#x27;internetradio.html&#x27;; s=open(p,encoding=&#x27;utf-8&#x27;).read()
+def rep(old,new):
+    global s
+    assert s.count(old)==1, (old,s.count(old))
+    s=s.replace(old,new)
+rep(&#x27;const BANDS = 6 * STEPS;&#x27;,&#x27;const BANDS = 7 * STEPS;                  // 7 octaves&#x27;)
+rep(&#x27;144 quarter-tone bands (24 per octave), C2 to B7,&#x27;,&#x27;168 quarter-tone bands (24 per octave), C2 to B8,&#x27;)
+rep(&#x27;// 144 amplitudes followed by 144 phases&#x27;,&#x27;// 168 amplitudes followed by 168 phases&#x27;)
+rep(&#x27;new Uint8Array(288)&#x27;,&#x27;new Uint8Array(336)&#x27;)
+rep(&#x27;latest.subarray(0, 144)&#x27;,&#x27;latest.subarray(0, 168)&#x27;)
+rep(&#x27;latest[144 + k]&#x27;,&#x27;latest[168 + k]&#x27;)
+rep(&#x27;width=&quot;1152&quot;&#x27;,&#x27;width=&quot;1176&quot;&#x27;)
+rep(&#x27;draw.fillRect(k * 8 + 1, canvas.height - h, 6, h);&#x27;,&#x27;draw.fillRect(k * 7 + 1, canvas.height - h, 5, h);&#x27;)
+rep(&#x27;for (let octave = 0; octave &lt; 6; octave++) {&#x27;,&#x27;for (let octave = 0; octave &lt; 7; octave++) {&#x27;)
+open(p,&#x27;w&#x27;,encoding=&#x27;utf-8&#x27;).write(s)
+EOF
+grep -nE &#x27;144|288|B7|octave &lt; 6&#x27; internetradio.html
+for re in &#x27;^&lt;script&gt;&#x27; &#x27;^&lt;script id=&quot;analyzer&quot;&#x27;; do sed -n &quot;/$re/,/^&lt;\/script&gt;/p&quot; internetradio.html | sed &#x27;1d;$d&#x27; | node --check - &amp;&amp; echo OK; done
+cat &gt; $T/m.js &lt;&lt;&#x27;EOF&#x27;
+const fs=require(&#x27;fs&#x27;);const SR=48000;
+for(const h of process.argv.slice(2)){const code=fs.readFileSync(h,&#x27;utf8&#x27;).match(/&lt;script id=&quot;analyzer&quot;[^&gt;]*&gt;([\s\S]*?)&lt;\/script&gt;/)[1];
+ let C;new Function(&#x27;AudioWorkletProcessor&#x27;,&#x27;registerProcessor&#x27;,&#x27;sampleRate&#x27;,code)(class{constructor(){this.port={postMessage(){}}}},(n,c)=&gt;C=c,SR);
+ console.log(h.split(&#x27;/&#x27;).pop(),[2027,3050,5010,7040].map(hz=&gt;{const p=new C(),y=new Float32Array(SR*2),x=Float32Array.from(y,(_,i)=&gt;.3*Math.sin(2*Math.PI*hz*i/SR));
+ for(let i=0;i+128&lt;=x.length;i+=128){const o=new Float32Array(128);p.process([[x.subarray(i,i+128)]],[[o]]);y.set(o,i)}
+ let c=0,s=0,e=0,r=0,q=0;const a=SR,b=SR*2-128,n=b-a;for(let t=a;t&lt;b;t++){const w=2*Math.PI*hz*t/SR;c+=y[t]*Math.cos(w);s+=y[t]*Math.sin(w)}c*=2/n;s*=2/n;
+ for(let t=a;t&lt;b;t++){const w=2*Math.PI*hz*t/SR,f=c*Math.cos(w)+s*Math.sin(w);r+=(y[t]-f)**2;e+=f*f;q+=y[t]**2}
+ return `${hz} Hz: level ${(10*Math.log10(q/n/0.045)).toFixed(1)} dB, distortion ${(10*Math.log10(r/e)).toFixed(1)} dB`}).join(&#x27; | &#x27;))}
+EOF
+node $T/m.js $T/six.html internetradio.html
+mkdir $T/prof
+cat &gt; $T/t.mjs &lt;&lt;&#x27;EOF&#x27;
+const port=(await import(&#x27;node:fs&#x27;)).readFileSync(process.argv[2]+&#x27;/DevToolsActivePort&#x27;,&#x27;utf8&#x27;).split(&#x27;\n&#x27;)[0];
+const tab=(await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t=&gt;t.type===&#x27;page&#x27;);
+const ws=new WebSocket(tab.webSocketDebuggerUrl); await new Promise(r=&gt;ws.onopen=r);
+let id=0; const wait={};
+ws.onmessage=e=&gt;{const m=JSON.parse(e.data); wait[m.id]?.(m)};
+const ev=async x=&gt;{const m=await new Promise(r=&gt;{wait[++id]=r;ws.send(JSON.stringify({id,method:&#x27;Runtime.evaluate&#x27;,params:{expression:x,awaitPromise:true,returnByValue:true,userGesture:true}}))});return m.result.exceptionDetails?.exception?.description??m.result.result.value};
+const sleep=ms=&gt;new Promise(r=&gt;setTimeout(r,ms));
+await sleep(1000);
+await ev(`[...document.querySelectorAll(&#x27;.menu button&#x27;)].find(b=&gt;b.textContent===&#x27;SRF 3&#x27;).click(); coding.click()`);
+await sleep(6000);
+console.log(await ev(`(async()=&gt;{const an=context.createAnalyser();gain.connect(an);const a=context.currentTime,w=performance.now();await new Promise(r=&gt;setTimeout(r,8000));const t=new Float32Array(2048);an.getFloatTimeDomainData(t);return JSON.stringify({status:status.textContent,len:latest.length,cells:document.querySelectorAll(&#x27;td&#x27;).length,topOctaveMax:Math.max(...latest.subarray(144,168)),peak:+Math.max(...t).toFixed(3),audio_s:+(context.currentTime-a).toFixed(2),wall_s:+((performance.now()-w)/1000).toFixed(2)})})()`));
+ws.close();
+EOF
+&quot;/Applications/Google Chrome.app/Contents/MacOS/Google Chrome&quot; --headless=new --mute-audio --autoplay-policy=no-user-gesture-required --remote-debugging-port=0 --user-data-dir=$T/prof file://~/LogCoding/internetradio.html &gt;/dev/null 2&gt;&amp;1 &amp;
+P=$!; sleep 3; node $T/t.mjs $T/prof; kill $P
+
+# Parameter: {&quot;timeout&quot;: 200000}</pre><h5>Ergebnis (13:56:00)</h5><pre>OK
+OK
+six.html 2027 Hz: level -0.1 dB, distortion -41.9 dB | 3050 Hz: level -0.1 dB, distortion -34.3 dB | 5010 Hz: level -77.7 dB, distortion 67.7 dB | 7040 Hz: level -Infinity dB, distortion NaN dB
+internetradio.html 2027 Hz: level -0.1 dB, distortion -41.9 dB | 3050 Hz: level -0.1 dB, distortion -34.3 dB | 5010 Hz: level -0.2 dB, distortion -27.0 dB | 7040 Hz: level -0.2 dB, distortion -34.7 dB
+{&quot;status&quot;:&quot;Now playing: SRF 3&quot;,&quot;len&quot;:336,&quot;cells&quot;:168,&quot;topOctaveMax&quot;:138,&quot;peak&quot;:0.212,&quot;audio_s&quot;:8.01,&quot;wall_s&quot;:8}</pre></details><div class="answer"><time>13:56:04</time><p>24.12.2026, 13:55 Uhr</p>
+<p>I added an octave at the top, so the range is now <b>7 octaves, C2 to B8 (65 to about 7900 Hz)</b>. Reload the page to hear it; the sound should be less muffled.</p>
+<ul>
+<li><b>Bands:</b> 168 (24 per octave), still with 8-bit amplitude and 8-bit phase, 100 times per second.
+</li>
+<li><b>Data rate:</b> about 269 kbit/s, up from 230.
+</li>
+<li><b>Display:</b> the chart has 168 bars and the table has rows up to octave 8.
+</li></ul>
+<p><b>Test:</b> tones at 5010 and 7040 Hz were practically silent before and now come through at the right level, with distortion at −27 and −35 dB. In the browser, SRF 3 plays in real time and the new octave carries signal. I haven&#x27;t listened to it or looked at the new layout.</p>
+<p>In the new octave, each measurement window is only about 4 to 9 ms long, shorter than the 10 ms between frames. Part of the signal is therefore never measured there, so sharp sounds such as cymbals or &quot;s&quot; sounds may come out less accurately than lower ones.</p></div></details><details class="turn" id="t16"><summary><time>24.12.2026 13:58:35</time> <b>16. explain the delay on the rai channels</b> <span>(1 Toolaufrufe, bis 13:59:23)</span></summary><div class="prompt">explain the delay on the rai channels</div><details class="tool"><summary><time>13:58:41</time> <b>Bash</b> Measure how fast Rai and SRF send data <span>(31.6 s)</span></summary><h5>Aufruf</h5><pre>for u in https://icestr-9511ff7r45b03c2.rai.it/{1,2,3}.mp3 https://stream.srg-ssr.ch/m/drs3/mp3_128; do echo &quot;== $u&quot;; for s in 1 6; do curl -sL -m $s -H &#x27;User-Agent: Mozilla/5.0&#x27; -D /dev/stderr -o /dev/null -w &quot;after ${s}s: %{size_download} bytes, first byte %{time_starttransfer}s\n&quot; $u 2&gt;&amp;1 | tr -d &#x27;\r&#x27; | grep -iE &#x27;^(icy-br|content-type|server|after)&#x27; ; done; done
+curl -sL -m 3 https://icestr-9511ff7r45b03c2.rai.it/1.mp3 -o - | ffprobe -v error -show_entries stream=bit_rate,sample_rate,channels -of default=nw=1 -i pipe:0
+
+# Parameter: {&quot;timeout&quot;: 60000}</pre><h5>Ergebnis (13:59:13)</h5><pre>== https://icestr-9511ff7r45b03c2.rai.it/1.mp3
+Server: Icecast 2.5.0
+Content-Type: audio/mpeg
+icy-br:256
+icy-br:256
+after 1s: 83995 bytes, first byte 0.350596s
+Server: Icecast 2.5.0
+Content-Type: audio/mpeg
+icy-br:256
+icy-br:256
+after 6s: 240785 bytes, first byte 0.363276s
+== https://icestr-9511ff7r45b03c2.rai.it/2.mp3
+Server: Icecast 2.5.0
+Content-Type: audio/mpeg
+icy-br:256
+icy-br:256
+after 1s: 81195 bytes, first byte 0.506787s
+Server: Icecast 2.5.0
+Content-Type: audio/mpeg
+icy-br:256
+icy-br:256
+after 6s: 243585 bytes, first byte 0.419233s
+== https://icestr-9511ff7r45b03c2.rai.it/3.mp3
+Server: Icecast 2.5.0
+Content-Type: audio/mpeg
+icy-br:320
+icy-br:320
+after 1s: 85395 bytes, first byte 0.497339s
+Server: Icecast 2.5.0
+Content-Type: audio/mpeg
+icy-br:320
+icy-br:320
+after 6s: 286982 bytes, first byte 0.412073s
+== https://stream.srg-ssr.ch/m/drs3/mp3_128
+server: QbitRLB/76ef5acb
+Server: QbitRLB/76ef5acb
+Server: rocketstreamingserver
+Content-Type: audio/mpeg
+icy-br: 128
+after 1s: 88832 bytes, first byte 0.112176s
+server: QbitRLB/76ef5acb
+Server: QbitRLB/76ef5acb
+Server: rocketstreamingserver
+Content-Type: audio/mpeg
+icy-br: 128
+after 6s: 173824 bytes, first byte 0.104978s
+sample_rate=44100
+channels=2
+bit_rate=256000</pre></details><div class="answer"><time>13:59:23</time><p>24.12.2026, 13:58 Uhr</p>
+<p>The delay is the start-up pause after you pick a Rai station. In my earlier headless Chrome test it took about 5 to 8 seconds, while SRF 3 was playing within 4 seconds. I can only explain part of that. I changed nothing.</p>
+<p><b>What I measured just now</b></p>
+<table><tr><th>Station</th><th>Bitrate</th><th>First data arrives</th><th>Audio sent immediately (approx.)</th></tr><tr><td>Rai 1 and 2</td><td>256 kbit/s</td><td>0.35 to 0.5 s</td><td>2 s</td></tr><tr><td>Rai 3</td><td>320 kbit/s</td><td>0.4 to 0.5 s</td><td>1.6 s</td></tr><tr><td>SRF 3</td><td>128 kbit/s</td><td>0.1 s</td><td>4.5 to 5 s</td></tr></table>
+<p><b>What this means</b></p>
+<ul>
+<li><b>Smaller head start:</b> a radio server usually sends a burst of already broadcast audio when you connect, so the player can fill its buffer at once. Rai&#x27;s burst is much shorter than SRF&#x27;s. After it, data arrives only as fast as it is broadcast, so a browser that wants more before starting has to wait in real time.
+</li>
+<li><b>Not the server&#x27;s response time:</b> Rai answers within half a second.
+</li>
+<li><b>Not explained:</b> the short burst alone probably doesn&#x27;t account for the whole 5 to 8 seconds. The rest happens inside the browser, and I haven&#x27;t found out why. Your browser may also behave differently from my test browser.
+</li></ul>
+<p><b>Separate from this:</b> all stations, Rai included, are played about 0.28 s late by the page itself, because the band analysis needs that much audio before it can reconstruct the sound. This applies even with coding off, so that switching doesn&#x27;t jump.</p></div></details><details class="turn" id="t17"><summary><time>24.12.2026 16:00:47</time> <b>17. push to public</b> <span>(2 Toolaufrufe, bis 16:01:13)</span></summary><div class="prompt">push to public</div><details class="tool"><summary><time>16:00:51</time> <b>Bash</b> Check project files and GitHub setup <span>(1.4 s)</span></summary><h5>Aufruf</h5><pre>ls -la . coding_vergleich; git rev-parse --show-toplevel 2&gt;&amp;1; gh auth status 2&gt;&amp;1 | sed &#x27;s/Token:.*/Token: hidden/&#x27;; gh repo list --limit 30 2&gt;&amp;1; git config --global user.name; git config --global user.email</pre><h5>Ergebnis (16:00:52)</h5><pre>[Ausgabe aus Datenschutzgründen entfernt]</pre></details><details class="tool"><summary><time>16:00:58</time> <b>Bash</b> Create public GitHub repository and push <span>(10.8 s)</span></summary><h5>Aufruf</h5><pre>grep -niE &#x27;[Benutzer]|[Benutzer]|[Benutzer]|qualcuno|/Users/&#x27; internetradio.html; 
+printf &#x27;coding_vergleich/\n.DS_Store\n&#x27; &gt; .gitignore
+cat &gt; README.md &lt;&lt;&#x27;EOF&#x27;
+# Internet Radio with band coding
+
+A single HTML file that plays Swiss, Austrian, Bavarian and Italian radio stations from a popup menu.
+
+It analyses the sum of the left and right channels and can play the signal rebuilt from that analysis:
+
+- 168 bands, 24 per octave, C2 to B8
+- 100 frames per second
+- per band 8-bit logarithmic amplitude and 8-bit phase
+
+Switch **Band coding** on to hear the reconstruction, off to hear the original.
+
+## Use
+
+Open `internetradio.html` in a browser. Playback was tested in headless Chrome.
+
+Stream addresses belong to the broadcasters and may change. The Rai stations use the address of a redirect target, which is the most likely to stop working.
+EOF
+git init -q -b main &amp;&amp; git add internetradio.html README.md .gitignore &amp;&amp; git status --short &amp;&amp; git commit -q -m &quot;Add internet radio with band analysis and reconstruction
+
+Co-Authored-By: Claude Sonnet 5.6 &lt;[E-Mail entfernt]&gt;&quot; &amp;&amp; gh repo create internetradio --public --source=. --remote=origin --push --description &quot;Internet radio in the browser with quarter-tone band coding and resynthesis&quot; &amp;&amp; gh repo view --json url,visibility,defaultBranchRef -q &#x27;.url+&quot; &quot;+.visibility+&quot; &quot;+.defaultBranchRef.name&#x27; &amp;&amp; git status -sb</pre><h5>Ergebnis (16:01:09)</h5><pre>A  .gitignore
+A  README.md
+A  internetradio.html
+https://github.com/HelmutQualtinger/internetradio
+To https://github.com/HelmutQualtinger/internetradio.git
+ * [new branch]      HEAD -&gt; main
+branch &#x27;main&#x27; set up to track &#x27;origin/main&#x27;.
+https://github.com/HelmutQualtinger/internetradio PUBLIC main
+## main...origin/main</pre></details><div class="answer"><time>16:01:13</time><p>24.12.2026, 16:00 Uhr</p>
+<p>I created a new public repository and pushed the project: <a href="https://github.com/HelmutQualtinger/internetradio">https://github.com/HelmutQualtinger/internetradio</a></p>
+<ul>
+<li><b>Published:</b> <code>internetradio.html</code>, a short <code>README.md</code> and a <code>.gitignore</code>, on the <code>main</code> branch.
+</li>
+<li><b>Left out:</b> <code>coding_vergleich/</code>, because its WAV files are recordings of SRF and ORF broadcasts that you may not have the right to republish. They are still on your Mac.
+</li>
+<li><b>License:</b> I didn&#x27;t add one, so others can view the code but have no explicit permission to reuse it.
+</li></ul>
+<p>The repository holds only the code, so the radio isn&#x27;t running online yet. GitHub Pages would give it a public web address, like your other projects there. I haven&#x27;t tested it when served that way.</p>
+<p>Do you want me to turn on GitHub Pages for <code>HelmutQualtinger/internetradio</code>?</p></div></details><details class="turn" id="t18"><summary><time>24.12.2026 16:03:53</time> <b>18. create gihub io page and start in browser</b> <span>(1 Toolaufrufe, bis 16:05:45)</span></summary><div class="prompt">create gihub io page and start in browser</div><details class="tool"><summary><time>16:04:01</time> <b>Bash</b> Enable GitHub Pages, test it, open in browser <span>(102.1 s)</span></summary><h5>Aufruf</h5><pre>cat &gt; index.html &lt;&lt;&#x27;EOF&#x27;
+&lt;!DOCTYPE html&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;Internet Radio&lt;/title&gt;
+&lt;meta http-equiv=&quot;refresh&quot; content=&quot;0; url=internetradio.html&quot;&gt;
+&lt;a href=&quot;internetradio.html&quot;&gt;Internet Radio&lt;/a&gt;
+EOF
+git add index.html &amp;&amp; git commit -q -m &quot;Add start page for GitHub Pages
+
+Co-Authored-By: Claude Sonnet 5.6 &lt;[E-Mail entfernt]&gt;&quot; &amp;&amp; git push -q &amp;&amp; gh api -X POST repos/HelmutQualtinger/internetradio/pages -f &#x27;source[branch]=main&#x27; -f &#x27;source[path]=/&#x27; -q .html_url &amp;&amp; U=https://helmutqualtinger.github.io/internetradio/
+for i in $(seq 1 40); do c=$(curl -s -o /dev/null -w &#x27;%{http_code}&#x27; ${U}internetradio.html); [ &quot;$c&quot; = 200 ] &amp;&amp; break; sleep 8; done; echo &quot;status $c&quot;
+gh repo edit HelmutQualtinger/internetradio --homepage $U
+T=$(mktemp -d); mkdir $T/prof
+cat &gt; $T/t.mjs &lt;&lt;&#x27;EOF&#x27;
+const port=(await import(&#x27;node:fs&#x27;)).readFileSync(process.argv[2]+&#x27;/DevToolsActivePort&#x27;,&#x27;utf8&#x27;).split(&#x27;\n&#x27;)[0];
+const tab=(await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t=&gt;t.type===&#x27;page&#x27;);
+const ws=new WebSocket(tab.webSocketDebuggerUrl); await new Promise(r=&gt;ws.onopen=r);
+let id=0; const wait={};
+ws.onmessage=e=&gt;{const m=JSON.parse(e.data); wait[m.id]?.(m)};
+const ev=async x=&gt;{const m=await new Promise(r=&gt;{wait[++id]=r;ws.send(JSON.stringify({id,method:&#x27;Runtime.evaluate&#x27;,params:{expression:x,awaitPromise:true,returnByValue:true,userGesture:true}}))});return m.result.exceptionDetails?.exception?.description??m.result.result.value};
+const sleep=ms=&gt;new Promise(r=&gt;setTimeout(r,ms));
+await sleep(3000);
+console.log(await ev(`location.href`));
+await ev(`coding.click()`);
+for (const n of [&#x27;SRF 3&#x27;,&#x27;Ö3&#x27;,&#x27;Bayern 3&#x27;,&#x27;Rai Radio 1&#x27;]) {
+  await ev(`[...document.querySelectorAll(&#x27;.menu button&#x27;)].find(b=&gt;b.textContent===&#x27;${n}&#x27;).click()`);
+  await sleep(10000);
+  console.log(n,await ev(`JSON.stringify({status:status.textContent,max:Math.max(...latest.subarray(0,168))})`));
+}
+ws.close();
+EOF
+&quot;/Applications/Google Chrome.app/Contents/MacOS/Google Chrome&quot; --headless=new --mute-audio --autoplay-policy=no-user-gesture-required --remote-debugging-port=0 --user-data-dir=$T/prof $U &gt;/dev/null 2&gt;&amp;1 &amp;
+P=$!; sleep 3; node $T/t.mjs $T/prof; kill $P; open $U
+
+# Parameter: {&quot;timeout&quot;: 500000}</pre><h5>Ergebnis (16:05:43)</h5><pre>https://helmutqualtinger.github.io/internetradio/
+status 200
+https://helmutqualtinger.github.io/internetradio/internetradio.html
+SRF 3 {&quot;status&quot;:&quot;Now playing: SRF 3&quot;,&quot;max&quot;:200}
+Ö3 {&quot;status&quot;:&quot;Now playing: Ö3&quot;,&quot;max&quot;:203}
+Bayern 3 {&quot;status&quot;:&quot;Now playing: Bayern 3&quot;,&quot;max&quot;:176}
+Rai Radio 1 {&quot;status&quot;:&quot;Now playing: Rai Radio 1&quot;,&quot;max&quot;:199}</pre></details><div class="answer"><time>16:05:45</time><p>24.12.2026, 16:03 Uhr</p>
+<p>The radio is online, and I opened it in your browser:</p>
+<p><b><a href="https://helmutqualtinger.github.io/internetradio/">https://helmutqualtinger.github.io/internetradio/</a></b></p>
+<p>I added a small <code>index.html</code> that forwards to the radio, turned on GitHub Pages and set the address as the repository&#x27;s homepage.</p>
+<p>I tested the live page in headless Chrome with band coding on. SRF 3, Ö3, Bayern 3 and Rai Radio 1 all played and delivered analysis values.</p>
+<p>I didn&#x27;t add it to your project catalogue at <code>helmutqualtinger.github.io</code>; I can do that if you want it listed there.</p></div></details><details class="turn" id="t19"><summary><time>24.12.2026 17:07:20</time> <b>19. speicher die session ausführlich mit allen antworten und toolaufrufen und zeitstempel als aufklappba…</b> <span>(3 Toolaufrufe, bis 17:08:00)</span></summary><div class="prompt">speicher die session ausführlich mit allen antworten und toolaufrufen und zeitstempel als aufklappbares html protokl</div><details class="tool"><summary><time>17:07:25</time> <b>Bash</b> Inspect the session transcript structure <span>(0.4 s)</span></summary><h5>Aufruf</h5><pre>cd ~/.claude/projects/~-LogCoding &amp;&amp; ls -la &amp;&amp; python3 -I - &lt;&lt;&#x27;EOF&#x27;
+import json,glob,collections
+for f in glob.glob(&#x27;*.jsonl&#x27;):
+    c=collections.Counter()
+    for l in open(f):
+        d=json.loads(l); m=d.get(&#x27;message&#x27;) or {}
+        ct=m.get(&#x27;content&#x27;) if isinstance(m,dict) else None
+        kinds=tuple(sorted({b.get(&#x27;type&#x27;) for b in ct})) if isinstance(ct,list) else type(ct).__name__
+        c[(d.get(&#x27;type&#x27;),str(kinds),bool(d.get(&#x27;isMeta&#x27;)),bool(d.get(&#x27;isSidechain&#x27;)),(d.get(&#x27;attachment&#x27;) or {}).get(&#x27;type&#x27;))]+=1
+    print(f); [print(&#x27; &#x27;,k,v) for k,v in sorted(c.items(),key=str)]
+EOF</pre><h5>Ergebnis (17:07:26)</h5><pre>[Ausgabe aus Datenschutzgründen entfernt]</pre></details><details class="tool"><summary><time>17:07:29</time> <b>Bash</b> List user messages in both transcripts <span>(0.2 s)</span></summary><h5>Aufruf</h5><pre>cd ~/.claude/projects/~-LogCoding &amp;&amp; python3 -I - &lt;&lt;&#x27;EOF&#x27;
+import json,glob
+for f in glob.glob(&#x27;*.jsonl&#x27;):
+    print(&#x27;=====&#x27;,f)
+    for l in open(f):
+        d=json.loads(l)
+        if d.get(&#x27;type&#x27;)==&#x27;user&#x27;:
+            c=d[&#x27;message&#x27;][&#x27;content&#x27;]
+            t=c if isinstance(c,str) else &#x27; &#x27;.join(b.get(&#x27;text&#x27;,&#x27;&#x27;) for b in c if b.get(&#x27;type&#x27;)==&#x27;text&#x27;)
+            if t: print(d[&#x27;timestamp&#x27;],d.get(&#x27;isMeta&#x27;,&#x27;&#x27;),d.get(&#x27;origin&#x27;,&#x27;&#x27;),repr(t[:110]))
+EOF</pre><h5>Ergebnis (17:07:29)</h5><pre>[Ausgabe aus Datenschutzgründen entfernt]</pre></details><details class="tool"><summary><time>17:07:55</time> <b>Bash</b> Generate collapsible HTML session log and open it <span>(0.6 s)</span></summary><h5>Aufruf</h5><pre>T=$(mktemp -d); cat &gt; $T/export.py &lt;&lt;&#x27;EOF&#x27;
+import json, re, html, sys
+from datetime import datetime
+from zoneinfo import ZoneInfo
+src, out = sys.argv[1], sys.argv[2]
+tz = ZoneInfo(&quot;Europe/Vienna&quot;)
+when = lambda ts: datetime.fromisoformat(ts.replace(&quot;Z&quot;, &quot;+00:00&quot;)).astimezone(tz)
+esc = html.escape
+
+def clean(t):
+    t = re.sub(r&quot;\s*&quot;, &quot;&quot;, t, flags=re.S)
+    return re.sub(r&quot;[\w.+-]+@[\w-]+\.(com|name|net|org|at|de)\b&quot;, &quot;[E-Mail entfernt]&quot;, t)
+
+def inline(t):
+    codes = []
+    def keep(m): codes.append(m.group(1)); return f&quot;\x00{len(codes)-1}\x00&quot;
+    t = esc(re.sub(r&quot;`([^`]+)`&quot;, keep, t), quote=True)
+    t = re.sub(r&quot;\*\*(.+?)\*\*&quot;, r&quot;&lt;b&gt;\1&lt;/b&gt;&quot;, t)
+    t = re.sub(r&quot;(?&lt;![\w*])\*([^*\s][^*]*)\*(?!\w)&quot;, r&quot;&lt;i&gt;\1&lt;/i&gt;&quot;, t)
+    t = re.sub(r&quot;\[([^\]]+)\]\((https?://[^)\s]+)\)&quot;, r&#x27;&lt;a href=&quot;\2&quot;&gt;\1&lt;/a&gt;&#x27;, t)
+    t = re.sub(r&#x27;(?&lt;!href=&quot;)(?&lt;!&quot;&gt;)(https?://[^\s&lt;*]+[^\s&lt;*.,)])&#x27;, r&#x27;&lt;a href=&quot;\1&quot;&gt;\1&lt;/a&gt;&#x27;, t)
+    return re.sub(r&quot;\x00(\d+)\x00&quot;, lambda m: f&quot;&lt;code&gt;{esc(codes[int(m.group(1))])}&lt;/code&gt;&quot;, t)
+
+def markdown(t):
+    L, o, i = t.split(&quot;\n&quot;), [], 0
+    item = re.compile(r&quot;^(\s*)([-*]|\d+\.) (.*)&quot;)
+    while i &lt; len(L):
+        l = L[i]
+        if l.startswith(&quot;```&quot;):
+            j = i + 1
+            while j &lt; len(L) and not L[j].startswith(&quot;```&quot;): j += 1
+            o.append(&quot;&lt;pre&gt;&quot; + esc(&quot;\n&quot;.join(L[i+1:j])) + &quot;&lt;/pre&gt;&quot;); i = j + 1
+        elif l.startswith(&quot;|&quot;):
+            rows = []
+            while i &lt; len(L) and L[i].startswith(&quot;|&quot;):
+                rows.append([c.strip() for c in L[i].strip().strip(&quot;|&quot;).split(&quot;|&quot;)]); i += 1
+            h = &quot;&lt;table&gt;&lt;tr&gt;&quot; + &quot;&quot;.join(f&quot;&lt;th&gt;{inline(c)}&lt;/th&gt;&quot; for c in rows[0]) + &quot;&lt;/tr&gt;&quot;
+            for r in rows[2:]: h += &quot;&lt;tr&gt;&quot; + &quot;&quot;.join(f&quot;&lt;td&gt;{inline(c)}&lt;/td&gt;&quot; for c in r) + &quot;&lt;/tr&gt;&quot;
+            o.append(h + &quot;&lt;/table&gt;&quot;)
+        elif item.match(l):
+            stack = []
+            while i &lt; len(L) and (m := item.match(L[i])):
+                ind, tag = len(m[1]), &quot;ul&quot; if m[2] in &quot;-*&quot; else &quot;ol&quot;
+                while stack and ind &lt; stack[-1][0]: o.append(f&quot;&lt;/li&gt;&lt;/{stack.pop()[1]}&gt;&quot;)
+                if stack and ind == stack[-1][0]: o.append(&quot;&lt;/li&gt;&quot;)
+                else:
+                    start = f&#x27; start=&quot;{m[2][:-1]}&quot;&#x27; if tag == &quot;ol&quot; else &quot;&quot;
+                    stack.append((ind, tag)); o.append(f&quot;&lt;{tag}{start}&gt;&quot;)
+                o.append(&quot;&lt;li&gt;&quot; + inline(m[3])); i += 1
+            while stack: o.append(f&quot;&lt;/li&gt;&lt;/{stack.pop()[1]}&gt;&quot;)
+        elif l.startswith(&quot;#&quot;):
+            o.append(&quot;&lt;h4&gt;&quot; + inline(l.lstrip(&quot;# &quot;)) + &quot;&lt;/h4&gt;&quot;); i += 1
+        elif l.strip():
+            o.append(&quot;&lt;p&gt;&quot; + inline(l) + &quot;&lt;/p&gt;&quot;); i += 1
+        else: i += 1
+    return &quot;\n&quot;.join(o)
+
+def textof(c):
+    if isinstance(c, str): return c
+    return &quot;\n&quot;.join(b.get(&quot;text&quot;, f&quot;[{b.get(&#x27;type&#x27;)}]&quot;) for b in c or [])
+
+entries = [json.loads(l) for l in open(src, encoding=&quot;utf-8&quot;)]
+results = {}
+for d in entries:
+    if d.get(&quot;type&quot;) == &quot;user&quot; and isinstance(d[&quot;message&quot;][&quot;content&quot;], list):
+        for b in d[&quot;message&quot;][&quot;content&quot;]:
+            if b.get(&quot;type&quot;) == &quot;tool_result&quot;:
+                results[b[&quot;tool_use_id&quot;]] = (d[&quot;timestamp&quot;], textof(b.get(&quot;content&quot;)), b.get(&quot;is_error&quot;, False))
+
+turns, ncalls, nanswers, seen = [], 0, 0, set()
+for d in entries:
+    typ = d.get(&quot;type&quot;)
+    if typ not in (&quot;user&quot;, &quot;assistant&quot;) or d.get(&quot;isSidechain&quot;) or d.get(&quot;uuid&quot;) in seen: continue
+    seen.add(d.get(&quot;uuid&quot;))
+    c = d[&quot;message&quot;][&quot;content&quot;]; t = when(d[&quot;timestamp&quot;])
+    blocks = [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: c}] if isinstance(c, str) else c
+    if typ == &quot;user&quot;:
+        if d.get(&quot;isMeta&quot;) or any(b.get(&quot;type&quot;) == &quot;tool_result&quot; for b in blocks): continue
+        text = clean(textof(blocks)).strip()
+        if not text: continue
+        if text.startswith(&quot;[Request interrupted&quot;) and turns:
+            turns[-1][&quot;body&quot;].append(f&#x27;&lt;p class=&quot;note&quot;&gt;{t:%H:%M:%S} – {esc(text)}&lt;/p&gt;&#x27;); continue
+        turns.append({&quot;t&quot;: t, &quot;prompt&quot;: text, &quot;body&quot;: [], &quot;calls&quot;: 0, &quot;end&quot;: t}); continue
+    if not turns: continue
+    turn = turns[-1]; turn[&quot;end&quot;] = t
+    for b in blocks:
+        if b[&quot;type&quot;] == &quot;text&quot; and b[&quot;text&quot;].strip():
+            nanswers += 1
+            turn[&quot;body&quot;].append(f&#x27;&lt;div class=&quot;answer&quot;&gt;&lt;time&gt;{t:%H:%M:%S}&lt;/time&gt;{markdown(clean(b[&quot;text&quot;]))}&lt;/div&gt;&#x27;)
+        elif b[&quot;type&quot;] == &quot;tool_use&quot;:
+            ncalls += 1; turn[&quot;calls&quot;] += 1
+            inp = b[&quot;input&quot;]; r = results.get(b[&quot;id&quot;])
+            title = inp.get(&quot;description&quot;, &quot;&quot;)
+            if b[&quot;name&quot;] == &quot;Bash&quot;:
+                shown = inp.get(&quot;command&quot;, &quot;&quot;)
+                extra = {k: v for k, v in inp.items() if k not in (&quot;command&quot;, &quot;description&quot;)}
+                if extra: shown += &quot;\n\n# Parameter: &quot; + json.dumps(extra, ensure_ascii=False)
+            else:
+                shown = json.dumps(inp, ensure_ascii=False, indent=2)
+            if r:
+                secs = (when(r[0]) - t).total_seconds()
+                meta = f&quot;{secs:.1f} s&quot; + (&quot; · Fehler/Abbruch&quot; if r[2] else &quot;&quot;)
+                res = f&#x27;&lt;h5&gt;Ergebnis ({when(r[0]):%H:%M:%S})&lt;/h5&gt;&lt;pre&gt;{esc(clean(r[1])) or &quot;(keine Ausgabe)&quot;}&lt;/pre&gt;&#x27;
+            else:
+                meta, res = &quot;läuft bei Erstellung&quot;, &#x27;&lt;p class=&quot;note&quot;&gt;Noch kein Ergebnis.&lt;/p&gt;&#x27;
+            turn[&quot;body&quot;].append(
+                f&#x27;&lt;details class=&quot;tool{&quot; err&quot; if r and r[2] else &quot;&quot;}&quot;&gt;&lt;summary&gt;&lt;time&gt;{t:%H:%M:%S}&lt;/time&gt; &lt;b&gt;{esc(b[&quot;name&quot;])}&lt;/b&gt; {esc(title)} &lt;span&gt;({meta})&lt;/span&gt;&lt;/summary&gt;&#x27;
+                f&#x27;&lt;h5&gt;Aufruf&lt;/h5&gt;&lt;pre&gt;{esc(clean(shown))}&lt;/pre&gt;{res}&lt;/details&gt;&#x27;)
+
+parts = []
+for n, u in enumerate(turns, 1):
+    first = u[&quot;prompt&quot;].split(&quot;\n&quot;)[0]
+    parts.append(f&#x27;&lt;details class=&quot;turn&quot; id=&quot;t{n}&quot;&gt;&lt;summary&gt;&lt;time&gt;{u[&quot;t&quot;]:%d.%m.%Y %H:%M:%S}&lt;/time&gt; &lt;b&gt;{n}. {esc(first[:100])}{&quot;…&quot; if len(first) &gt; 100 else &quot;&quot;}&lt;/b&gt; &lt;span&gt;({u[&quot;calls&quot;]} Toolaufrufe, bis {u[&quot;end&quot;]:%H:%M:%S})&lt;/span&gt;&lt;/summary&gt;&#x27;
+                 f&#x27;&lt;div class=&quot;prompt&quot;&gt;{esc(u[&quot;prompt&quot;])}&lt;/div&gt;{&quot;&quot;.join(u[&quot;body&quot;])}&lt;/details&gt;&#x27;)
+
+page = f&#x27;&#x27;&#x27;&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;de&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Sitzungsprotokoll Internetradio&lt;/title&gt;
+&lt;style&gt;
+:root {{ color-scheme: light dark; }}
+body {{ font-family: system-ui, sans-serif; max-width: 62rem; margin: 0 auto; padding: 1rem; line-height: 1.45; }}
+summary {{ cursor: pointer; padding: .5rem; }}
+summary span, time {{ opacity: .65; font-variant-numeric: tabular-nums; font-size: .85rem; }}
+.turn {{ border: 1px solid #8886; border-radius: .5rem; margin: .6rem 0; padding: 0 .7rem; }}
+.tool {{ border-left: 3px solid #8888; margin: .4rem 0; padding-left: .5rem; }}
+.tool.err {{ border-color: #dc2626; }}
+.prompt {{ background: #2563eb22; border-radius: .5rem; padding: .7rem; white-space: pre-wrap; margin-bottom: .7rem; }}
+.answer {{ margin: .8rem 0; }}
+pre {{ background: #8881; padding: .6rem; border-radius: .4rem; overflow: auto; max-height: 30rem; font-size: .8rem; white-space: pre-wrap; overflow-wrap: anywhere; }}
+table {{ border-collapse: collapse; }} th, td {{ border: 1px solid #8886; padding: .25rem .6rem; text-align: left; }}
+h5 {{ margin: .4rem 0 0; }} .note {{ color: #dc2626; }}
+button {{ font: inherit; padding: .3rem .8rem; }}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;h1&gt;Sitzungsprotokoll Internetradio&lt;/h1&gt;
+&lt;p&gt;{turns[0][&quot;t&quot;]:%d.%m.%Y %H:%M} bis {turns[-1][&quot;end&quot;]:%H:%M} (MEZ) · {len(turns)} Anfragen · {nanswers} Textantworten · {ncalls} Toolaufrufe&lt;br&gt;
+Nicht enthalten: interne Überlegungen, Systemhinweise und die Antwort, die nach der Erstellung dieses Protokolls folgt. E-Mail-Adressen sind entfernt.&lt;/p&gt;
+&lt;p&gt;&lt;button onclick=&quot;all_(true,&#x27;details&#x27;)&quot;&gt;Alles aufklappen&lt;/button&gt; &lt;button onclick=&quot;all_(true,&#x27;.turn&#x27;)&quot;&gt;Nur Anfragen aufklappen&lt;/button&gt; &lt;button onclick=&quot;all_(false,&#x27;details&#x27;)&quot;&gt;Alles zuklappen&lt;/button&gt;&lt;/p&gt;
+{&quot;&quot;.join(parts)}
+&lt;script&gt;
+function all_(open, sel) {{
+  if (sel === &quot;.turn&quot;) document.querySelectorAll(&quot;.tool&quot;).forEach(d =&gt; d.open = false);
+  document.querySelectorAll(sel).forEach(d =&gt; d.open = open);
+}}
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;&#x27;&#x27;&#x27;
+open(out, &quot;w&quot;, encoding=&quot;utf-8&quot;).write(page)
+print(len(turns), &quot;turns,&quot;, nanswers, &quot;answers,&quot;, ncalls, &quot;tool calls,&quot;, len(page)//1024, &quot;KB&quot;)
+EOF
+cd ~/LogCoding &amp;&amp; python3 -I $T/export.py ~/.claude/projects/~-LogCoding/[Sitzungs-ID].jsonl ~/LogCoding/sitzungsprotokoll.html &amp;&amp; echo &quot;emails left: $(grep -cE &#x27;[[:alnum:]._+-]+@[[:alnum:]-]+\.(com|name)&#x27; sitzungsprotokoll.html)&quot;; echo &quot;token-like: $(grep -cE &#x27;gh[opsu]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,}&#x27; sitzungsprotokoll.html)&quot;; git status --short; open sitzungsprotokoll.html</pre><h5>Ergebnis (17:07:56)</h5><pre>[Ausgabe aus Datenschutzgründen entfernt]</pre></details><div class="answer"><time>17:08:00</time><p>24.12.2026, 17:07 Uhr</p>
+<p>Das Protokoll liegt in <code>~/LogCoding/sitzungsprotokoll.html</code>, ich habe es im Browser geöffnet.</p>
+<p><b>Inhalt</b></p>
+<ul>
+<li>19 Anfragen mit Zeitstempeln (MEZ), 29 Textantworten und 36 Toolaufrufe.
+</li>
+<li>Jede Anfrage ist aufklappbar, darin jeder Toolaufruf mit vollständigem Befehl, Ergebnis und Dauer. Die Ergebnisse stehen so da, wie sie in der Sitzungsaufzeichnung gespeichert sind, lange Ausgaben können dort schon gekürzt sein.
+</li>
+<li>Abgebrochene oder fehlgeschlagene Aufrufe sind rot markiert.
+</li>
+<li>Oben gibt es Knöpfe zum Auf- und Zuklappen.
+</li></ul>
+<p><b>Nicht enthalten</b></p>
+<ul>
+<li>Meine internen Überlegungen, Systemhinweise und diese Abschlussantwort.
+</li>
+<li>Die zweite Sitzung im selben Ordner, die mit „warum funktioniert rai nicht“ beginnt. Ich kann sie ergänzen, wenn du willst.
+</li></ul>
+<p><b>Vor dem Weitergeben:</b> E-Mail-Adressen habe ich entfernt. Das Protokoll enthält aber lokale Pfade und deine GitHub-Repository-Liste, auch die Namen privater Repositories. Ich habe es deshalb nicht in das öffentliche Repository hochgeladen.</p></div></details><details class="turn" id="t20"><summary><time>24.12.2026 17:09:00</time> <b>20. push</b> <span>(0 Toolaufrufe, bis 17:09:00)</span></summary><div class="prompt">push</div><p class="note">17:09:06 – [Request interrupted by user]</p></details><details class="turn" id="t21"><summary><time>24.12.2026 17:09:13</time> <b>21. stop</b> <span>(0 Toolaufrufe, bis 17:09:15)</span></summary><div class="prompt">stop</div><div class="answer"><time>17:09:15</time><p>24.12.2026, 17:09 Uhr</p>
+<p>Gestoppt. Ich habe nichts gepusht: Seit deinem „push“ ist kein Befehl gelaufen, und <code>sitzungsprotokoll.html</code> liegt nur lokal.</p></div></details><details class="turn" id="t22"><summary><time>24.12.2026 17:09:29</time> <b>22. sanitise protokoll</b> <span>(1 Toolaufrufe, bis 17:09:41)</span></summary><div class="prompt">sanitise protokoll</div><details class="tool"><summary><time>17:09:41</time> <b>Bash</b> Regenerate log with personal data removed <span>(läuft bei Erstellung)</span></summary><h5>Aufruf</h5><pre>S=$(find &quot;${TMPDIR:-/tmp}/&quot; -maxdepth 2 -name export.py 2&gt;/dev/null | head -1); echo &quot;$S&quot;; python3 -I - &quot;$S&quot; &lt;&lt;&#x27;EOF&#x27;
+import sys
+p=sys.argv[1]; s=open(p,encoding=&#x27;utf-8&#x27;).read()
+s=s.replace(&#x27;&#x27;&#x27;    return re.sub(r&quot;[\\w.+-]+@&#x27;&#x27;&#x27;,&#x27;&#x27;&#x27;    for pat, new in [
+        (r&quot;~|~&quot;, &quot;~&quot;),
+        (r&quot;(/private)?/var/folders/[^\\s&#x27;\\&quot;`&lt;]*?/T/+&quot;, &quot;/tmp/&quot;),
+        (r&quot;[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}&quot;, &quot;[Sitzungs-ID]&quot;),
+        (r&quot;(?i)[Benutzer]\\s*[Benutzer]|[Benutzer]|[Benutzer]|[Benutzer]|[Benutzer]|[Benutzer]&quot;, &quot;[Benutzer]&quot;),
+        (r&quot;[privates Repository]|[privates Repository]&quot;, &quot;[privates Repository]&quot;),
+        (r&quot;(Token scopes: [entfernt]
+    ]:
+        t = re.sub(pat, new, t)
+    return re.sub(r&quot;[\\w.+-]+@&#x27;&#x27;&#x27;)
+# drop outputs that list repositories, account data or other sessions
+s=s.replace(&#x27;&#x27;&#x27;            if r:
+                secs&#x27;&#x27;&#x27;,&#x27;&#x27;&#x27;            if r and re.search(r&quot;gh repo list|gh auth status|\\.claude/projects&quot;, shown):
+                r = (r[0], &quot;[Ausgabe aus Datenschutzgründen entfernt]&quot;, r[2])
+            if r:
+                secs&#x27;&#x27;&#x27;)
+s=s.replace(&#x27;E-Mail-Adressen sind entfernt.&#x27;,&#x27;Bereinigt: E-Mail-Adressen, Benutzernamen, lokale Pfade, Sitzungs-IDs sowie Ausgaben mit Konto-, Repository- und Sitzungslisten.&#x27;)
+open(p,&#x27;w&#x27;,encoding=&#x27;utf-8&#x27;).write(s)
+EOF
+cd ~/LogCoding &amp;&amp; python3 -I &quot;$S&quot; ~/.claude/projects/~-LogCoding/[Sitzungs-ID].jsonl &quot;$PWD/sitzungsprotokoll.html&quot; &amp;&amp; for p in &#x27;[Benutzer]|[Benutzer]|[Benutzer]|[Benutzer]&#x27; &#x27;[privates Repository]|[privates Repository]&#x27; &#x27;/var/folders/[0-9a-z]&#x27; &#x27;[[:alnum:]._+-]+@[[:alnum:]-]+\.(com|name|de|at)&#x27; &#x27;gh[opsu]_[A-Za-z0-9]{10}&#x27; &#x27;Ergometer|BilligTanken|blutdruck&#x27;; do echo &quot;$p: $(grep -ciE &quot;$p&quot; sitzungsprotokoll.html)&quot;; done; grep -c &#x27;Datenschutzgründen entfernt&#x27; sitzungsprotokoll.html</pre><p class="note">Noch kein Ergebnis.</p></details></details>
+<script>
+function all_(open, sel) {
+  if (sel === ".turn") document.querySelectorAll(".tool").forEach(d => d.open = false);
+  document.querySelectorAll(sel).forEach(d => d.open = open);
+}
+</script>
+</body></html>
